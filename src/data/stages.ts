@@ -1,0 +1,120 @@
+import type { StageDefinition, StageId } from '../engine/types';
+
+export const STAGES: readonly StageDefinition[] = [
+  {
+    id: 'stage_01',
+    index: 0,
+    age: 8,
+    season: 'spring_1',
+    seasonLabel: '봄',
+    scene: 'room',
+    startTimeOfDay: 0.34, // clear morning
+    category: 'firstTeacher',
+    topic: '첫 번째 스승',
+    prompt: '여덟 살 봄, 아이 곁에 처음 머물 어른을 고릅니다.',
+    propSlot: 'slot_1',
+    supportsTension: false,
+  },
+  {
+    id: 'stage_02',
+    index: 1,
+    age: 10,
+    season: 'summer_1',
+    seasonLabel: '여름',
+    scene: 'room',
+    startTimeOfDay: 0.48, // bright midday
+    category: 'firstBook',
+    topic: '처음 선물할 책',
+    prompt: '열 살 여름, 선풍기 바람 앞에서 처음 건넬 책 한 권.',
+    propSlot: 'slot_2',
+    supportsTension: false,
+  },
+  {
+    id: 'stage_03',
+    index: 2,
+    age: 12,
+    season: 'autumn_1',
+    seasonLabel: '가을',
+    scene: 'room',
+    startTimeOfDay: 0.64, // drowsy afternoon
+    category: 'hobby',
+    topic: '오래 즐길 취미',
+    prompt: '열두 살 가을, 해가 짧아지는 오후에 손에 쥐어줄 취미.',
+    propSlot: 'slot_3',
+    supportsTension: false,
+  },
+  {
+    id: 'stage_04',
+    index: 3,
+    age: 14,
+    season: 'winter_1',
+    seasonLabel: '겨울',
+    scene: 'exterior_vacation',
+    startTimeOfDay: 0.56, // overcast snowy day
+    category: 'vacation',
+    topic: '방학을 보내는 방법',
+    prompt: '열네 살 겨울, 창밖으로 처음 길게 나서는 방학입니다.',
+    propSlot: 'slot_4',
+    supportsTension: false,
+  },
+  {
+    id: 'stage_05',
+    index: 4,
+    age: 16,
+    season: 'spring_2',
+    seasonLabel: '봄',
+    scene: 'room',
+    startTimeOfDay: 0.68, // late afternoon
+    category: 'secondTeacher',
+    topic: '두 번째 스승',
+    prompt: '열여섯 살 봄, 이제는 어른의 말에 고개를 갸웃거리기 시작합니다.',
+    propSlot: 'slot_5',
+    supportsTension: true,
+  },
+  {
+    id: 'stage_06',
+    index: 5,
+    age: 18,
+    season: 'summer_2',
+    seasonLabel: '여름',
+    scene: 'room',
+    startTimeOfDay: 0.78, // dusk rain into night
+    category: 'hardshipAdvice',
+    topic: '시련에 대한 조언',
+    prompt: '열여덟 살 소나기 내리는 밤, 처음 크게 흔들린 아이에게 건넬 말.',
+    propSlot: 'slot_6',
+    supportsTension: true,
+  },
+  {
+    id: 'stage_07',
+    index: 6,
+    age: 20,
+    season: 'autumn_2',
+    seasonLabel: '가을',
+    scene: 'exterior_world',
+    startTimeOfDay: 0.73, // red sunset into evening
+    category: 'worldExperience',
+    topic: '세상을 경험하는 방법',
+    prompt: '스무 살 가을, 붉은 석양 아래 더 넓은 바깥으로 걸어 나갑니다.',
+    propSlot: null,
+    supportsTension: false,
+  },
+  {
+    id: 'stage_08',
+    index: 7,
+    age: 24,
+    season: 'winter_2',
+    seasonLabel: '겨울',
+    scene: 'room',
+    startTimeOfDay: 0.92, // deep night toward dawn
+    category: 'finalQuestion',
+    topic: '삶에 관한 마지막 질문',
+    prompt: '스물네 살 눈 내리는 밤, 방 안의 물건들 사이에서 마지막 질문을 건넵니다.',
+    propSlot: null,
+    supportsTension: false,
+  },
+] as const;
+
+export const STAGES_BY_ID: Readonly<Record<StageId, StageDefinition>> = Object.fromEntries(
+  STAGES.map((stage) => [stage.id, stage]),
+) as Readonly<Record<StageId, StageDefinition>>;
