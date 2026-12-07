@@ -177,13 +177,54 @@
       "palette_locked": true
     },
     {
+      "path": "public/pixel/faces/child_0_curious.png",
+      "size": [
+        160,
+        160
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of the same Korean-European child of 8 with short messy chestnut hair, green cardigan, white collar, curious slightly raised eyebrows, lips parted as if asking a question, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
       "path": "public/pixel/faces/child_0_neutral.png",
       "size": [
         160,
         160
       ],
-      "source": "legacy-conversion",
-      "from": "public/portraits/portrait_stage_0.jpg",
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of the same Korean-European child of 8 with short messy chestnut hair, green cardigan, white collar, calm attentive face looking at the viewer, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/faces/child_0_pushback.png",
+      "size": [
+        160,
+        160
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of the same Korean-European child of 8 with short messy chestnut hair, green cardigan, white collar, frowning slightly, unconvinced, chin lowered, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/faces/child_1_curious.png",
+      "size": [
+        160,
+        160
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of the same Korean-European child of 12 with short messy chestnut hair, ochre knit sweater, satchel strap, curious slightly raised eyebrows, lips parted as if asking a question, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
       "palette": "HOPPER_40",
       "palette_locked": true
     },
@@ -193,8 +234,36 @@
         160,
         160
       ],
-      "source": "legacy-conversion",
-      "from": "public/portraits/portrait_stage_1.jpg",
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of the same Korean-European child of 12 with short messy chestnut hair, ochre knit sweater, satchel strap, calm attentive face looking at the viewer, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/faces/child_1_pushback.png",
+      "size": [
+        160,
+        160
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of the same Korean-European child of 12 with short messy chestnut hair, ochre knit sweater, satchel strap, frowning slightly, unconvinced, chin lowered, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/faces/child_2_curious.png",
+      "size": [
+        160,
+        160
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of the same Korean-European adult of 30 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, curious slightly raised eyebrows, lips parted as if asking a question, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
       "palette": "HOPPER_40",
       "palette_locked": true
     },
@@ -204,8 +273,36 @@
         160,
         160
       ],
-      "source": "legacy-conversion",
-      "from": "public/portraits/portrait_stage_2.jpg",
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of the same Korean-European adult of 30 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, calm attentive face looking at the viewer, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/faces/child_2_pushback.png",
+      "size": [
+        160,
+        160
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of the same Korean-European adult of 30 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, frowning slightly, unconvinced, chin lowered, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/faces/child_3_curious.png",
+      "size": [
+        160,
+        160
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of the same Korean-European young adult of 20 with short messy chestnut hair, tan jacket over white shirt, curious slightly raised eyebrows, lips parted as if asking a question, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
       "palette": "HOPPER_40",
       "palette_locked": true
     },
@@ -215,8 +312,23 @@
         160,
         160
       ],
-      "source": "legacy-conversion",
-      "from": "public/portraits/portrait_stage_3.jpg",
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of the same Korean-European young adult of 20 with short messy chestnut hair, tan jacket over white shirt, calm attentive face looking at the viewer, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/faces/child_3_pushback.png",
+      "size": [
+        160,
+        160
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of the same Korean-European young adult of 20 with short messy chestnut hair, tan jacket over white shirt, frowning slightly, unconvinced, chin lowered, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
       "palette": "HOPPER_40",
       "palette_locked": true
     },

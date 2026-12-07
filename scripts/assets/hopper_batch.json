@@ -103,145 +103,205 @@
    "name": "child_0_neutral",
    "category": "faces",
    "out": "public/pixel/faces/child_0_neutral.png",
-   "width": 160,
-   "height": 160,
-   "init": "public/pixel/faces/child_0_neutral.png",
-   "init_strength": 250,
+   "width": 192,
+   "height": 192,
+   "init": null,
+   "init_strength": null,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European child of 8 with short messy chestnut hair, green cardigan, white collar, calm attentive face looking at the viewer, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+   "description": "head-and-shoulders portrait of the same Korean-European child of 8 with short messy chestnut hair, green cardigan, white collar, calm attentive face looking at the viewer, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "ship_size": [
+    160,
+    160
+   ],
+   "fit": true
   },
   {
    "name": "child_0_curious",
    "category": "faces",
    "out": "public/pixel/faces/child_0_curious.png",
-   "width": 160,
-   "height": 160,
-   "init": "public/pixel/faces/child_0_neutral.png",
-   "init_strength": 350,
+   "width": 192,
+   "height": 192,
+   "init": "assets-raw/cand/child_0_neutral__b.png",
+   "init_strength": 300,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European child of 8 with short messy chestnut hair, green cardigan, white collar, curious slightly raised eyebrows, lips parted as if asking a question, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+   "description": "head-and-shoulders portrait of the same Korean-European child of 8 with short messy chestnut hair, green cardigan, white collar, curious slightly raised eyebrows, lips parted as if asking a question, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "ship_size": [
+    160,
+    160
+   ],
+   "fit": true
   },
   {
    "name": "child_0_pushback",
    "category": "faces",
    "out": "public/pixel/faces/child_0_pushback.png",
-   "width": 160,
-   "height": 160,
-   "init": "public/pixel/faces/child_0_neutral.png",
-   "init_strength": 350,
+   "width": 192,
+   "height": 192,
+   "init": "assets-raw/cand/child_0_neutral__b.png",
+   "init_strength": 300,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European child of 8 with short messy chestnut hair, green cardigan, white collar, frowning slightly, unconvinced, chin lowered, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+   "description": "head-and-shoulders portrait of the same Korean-European child of 8 with short messy chestnut hair, green cardigan, white collar, frowning slightly, unconvinced, chin lowered, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "ship_size": [
+    160,
+    160
+   ],
+   "fit": true
   },
   {
    "name": "child_1_neutral",
    "category": "faces",
    "out": "public/pixel/faces/child_1_neutral.png",
-   "width": 160,
-   "height": 160,
-   "init": "public/pixel/faces/child_1_neutral.png",
-   "init_strength": 250,
+   "width": 192,
+   "height": 192,
+   "init": null,
+   "init_strength": null,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European child of 12 with short messy chestnut hair, ochre knit sweater, satchel strap, calm attentive face looking at the viewer, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+   "description": "head-and-shoulders portrait of the same Korean-European child of 12 with short messy chestnut hair, ochre knit sweater, satchel strap, calm attentive face looking at the viewer, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "ship_size": [
+    160,
+    160
+   ],
+   "fit": true
   },
   {
    "name": "child_1_curious",
    "category": "faces",
    "out": "public/pixel/faces/child_1_curious.png",
-   "width": 160,
-   "height": 160,
-   "init": "public/pixel/faces/child_1_neutral.png",
-   "init_strength": 350,
+   "width": 192,
+   "height": 192,
+   "init": "assets-raw/cand/child_1_neutral__b.png",
+   "init_strength": 300,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European child of 12 with short messy chestnut hair, ochre knit sweater, satchel strap, curious slightly raised eyebrows, lips parted as if asking a question, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+   "description": "head-and-shoulders portrait of the same Korean-European child of 12 with short messy chestnut hair, ochre knit sweater, satchel strap, curious slightly raised eyebrows, lips parted as if asking a question, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "ship_size": [
+    160,
+    160
+   ],
+   "fit": true
   },
   {
    "name": "child_1_pushback",
    "category": "faces",
    "out": "public/pixel/faces/child_1_pushback.png",
-   "width": 160,
-   "height": 160,
-   "init": "public/pixel/faces/child_1_neutral.png",
-   "init_strength": 350,
+   "width": 192,
+   "height": 192,
+   "init": "assets-raw/cand/child_1_neutral__b.png",
+   "init_strength": 300,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European child of 12 with short messy chestnut hair, ochre knit sweater, satchel strap, frowning slightly, unconvinced, chin lowered, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+   "description": "head-and-shoulders portrait of the same Korean-European child of 12 with short messy chestnut hair, ochre knit sweater, satchel strap, frowning slightly, unconvinced, chin lowered, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "ship_size": [
+    160,
+    160
+   ],
+   "fit": true
   },
   {
    "name": "child_2_neutral",
    "category": "faces",
    "out": "public/pixel/faces/child_2_neutral.png",
-   "width": 160,
-   "height": 160,
-   "init": "public/pixel/faces/child_2_neutral.png",
-   "init_strength": 250,
+   "width": 192,
+   "height": 192,
+   "init": null,
+   "init_strength": null,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European young adult of 20 with short messy chestnut hair, tan jacket over white shirt, calm attentive face looking at the viewer, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+   "description": "head-and-shoulders portrait of the same Korean-European young adult of 20 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, calm attentive face looking at the viewer, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "ship_size": [
+    160,
+    160
+   ],
+   "fit": true
   },
   {
    "name": "child_2_curious",
    "category": "faces",
    "out": "public/pixel/faces/child_2_curious.png",
-   "width": 160,
-   "height": 160,
-   "init": "public/pixel/faces/child_2_neutral.png",
-   "init_strength": 350,
+   "width": 192,
+   "height": 192,
+   "init": "assets-raw/cand/child_3_neutral__b.png",
+   "init_strength": 300,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European young adult of 20 with short messy chestnut hair, tan jacket over white shirt, curious slightly raised eyebrows, lips parted as if asking a question, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+   "description": "head-and-shoulders portrait of the same Korean-European young adult of 20 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, curious slightly raised eyebrows, lips parted as if asking a question, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "ship_size": [
+    160,
+    160
+   ],
+   "fit": true
   },
   {
    "name": "child_2_pushback",
    "category": "faces",
    "out": "public/pixel/faces/child_2_pushback.png",
-   "width": 160,
-   "height": 160,
-   "init": "public/pixel/faces/child_2_neutral.png",
-   "init_strength": 350,
+   "width": 192,
+   "height": 192,
+   "init": "assets-raw/cand/child_3_neutral__b.png",
+   "init_strength": 300,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European young adult of 20 with short messy chestnut hair, tan jacket over white shirt, frowning slightly, unconvinced, chin lowered, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+   "description": "head-and-shoulders portrait of the same Korean-European young adult of 20 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, frowning slightly, unconvinced, chin lowered, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "ship_size": [
+    160,
+    160
+   ],
+   "fit": true
   },
   {
    "name": "child_3_neutral",
    "category": "faces",
    "out": "public/pixel/faces/child_3_neutral.png",
-   "width": 160,
-   "height": 160,
-   "init": "public/pixel/faces/child_3_neutral.png",
-   "init_strength": 250,
+   "width": 192,
+   "height": 192,
+   "init": null,
+   "init_strength": null,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European adult of 30 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, calm attentive face looking at the viewer, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+   "description": "head-and-shoulders portrait of the same Korean-European adult of 30 with short messy chestnut hair, tan jacket over white shirt, calm attentive face looking at the viewer, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "ship_size": [
+    160,
+    160
+   ],
+   "fit": true
   },
   {
    "name": "child_3_curious",
    "category": "faces",
    "out": "public/pixel/faces/child_3_curious.png",
-   "width": 160,
-   "height": 160,
-   "init": "public/pixel/faces/child_3_neutral.png",
-   "init_strength": 350,
+   "width": 192,
+   "height": 192,
+   "init": "assets-raw/cand/child_2_neutral__b.png",
+   "init_strength": 300,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European adult of 30 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, curious slightly raised eyebrows, lips parted as if asking a question, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+   "description": "head-and-shoulders portrait of the same Korean-European adult of 30 with short messy chestnut hair, tan jacket over white shirt, curious slightly raised eyebrows, lips parted as if asking a question, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "ship_size": [
+    160,
+    160
+   ],
+   "fit": true
   },
   {
    "name": "child_3_pushback",
    "category": "faces",
    "out": "public/pixel/faces/child_3_pushback.png",
-   "width": 160,
-   "height": 160,
-   "init": "public/pixel/faces/child_3_neutral.png",
-   "init_strength": 350,
+   "width": 192,
+   "height": 192,
+   "init": "assets-raw/cand/child_2_neutral__b.png",
+   "init_strength": 300,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European adult of 30 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, frowning slightly, unconvinced, chin lowered, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+   "description": "head-and-shoulders portrait of the same Korean-European adult of 30 with short messy chestnut hair, tan jacket over white shirt, frowning slightly, unconvinced, chin lowered, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "ship_size": [
+    160,
+    160
+   ],
+   "fit": true
   },
   {
    "name": "ending_garden",
