@@ -252,15 +252,16 @@ export async function renderResultCardCanvas(
     ctx.fillText(line, centerX, quoteStartY + idx * 42);
   });
 
-  // 10. Small row of the real philosophers this ending resembles (48px busts ×2, name only)
+  // 10. Small row of the real philosophers this ending resembles (96px portraits ×2, name only)
   y += quoteBoxH + 58;
   ctx.textAlign = 'center';
   ctx.fillStyle = '#9D9689';
   ctx.font = '500 22px "Pretendard Variable", pretendard, system-ui, sans-serif';
   ctx.fillText('닮은 길을 걸었던 철학자들', centerX, y);
   y += 26;
-  const bust = 96;
-  const gap = 64;
+  // ×2 when the row and its names clear the footer; otherwise 1:1 (still an integer scale)
+  const bust = y + 192 + 56 <= padY + cardH - 72 ? 192 : 96;
+  const gap = 48;
   const rowW = philosophers.length * bust + (philosophers.length - 1) * gap;
   philosophers.forEach((p, idx) => {
     const bx = centerX - rowW / 2 + idx * (bust + gap);

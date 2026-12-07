@@ -118,4 +118,4 @@ Citation format: author, work, section (by the original's chapter/section scheme
 ## 3. 표기 원칙
 - Names follow common Korean usage in published translations (e.g., 메를로퐁티, 키르케고르).
 - When a thinker's exact words can't be checked against an established translation, don't use quotation marks; restate the idea in the guardian's voice instead. Choice labels are the guardian's speech, which a child can follow. The original source appears only as the small `source` note under the child's reaction.
-- Portraits are 48×48 Hopper-palette pixel busts, created for this game by PixelLab. They are not copies of any particular painting or photograph.
+- Portraits are 96×96 Hopper-palette pixel portraits, created for this game by PixelLab. They are not copies of any particular painting or photograph.

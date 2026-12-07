@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * PixelLab batch generator for the Hopper-palette pixel art (scenes, dialogue faces, endings, philosopher busts).
- * Adapted from ihateovertime's plan → run → pick flow. Reads PIXL_API_KEY from the shell or .env (never logged).
+ * Adapted from ihateovertime's plan → run → pick flow. Reads PIXL_API_KEY or PIXELLAB_API_KEY from the shell or .env (never logged).
  *
  *   node scripts/generate-pixellab-hopper.mjs plan [--category faces]
  *       Lists what would be generated and how many paid calls it takes. Spends nothing.
@@ -33,11 +33,12 @@ const flag = (name) => {
 };
 
 function loadKey() {
-  if (process.env.PIXL_API_KEY) return process.env.PIXL_API_KEY;
+  const names = ['PIXL_API_KEY', 'PIXELLAB_API_KEY'];
+  for (const n of names) if (process.env[n]) return process.env[n];
   const envPath = path.join(ROOT, '.env');
   if (!fs.existsSync(envPath)) return null;
   for (const raw of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
-    const m = raw.match(/^\s*PIXL_API_KEY\s*=\s*['"]?([^'"]+)['"]?\s*$/);
+    const m = raw.match(/^\s*(?:PIXL_API_KEY|PIXELLAB_API_KEY)\s*=\s*['"]?([^'"]+)['"]?\s*$/);
     if (m) return m[1];
   }
   return null;
@@ -136,7 +137,7 @@ function pick() {
   const ship = item.ship_size ?? [item.width, item.height];
   // Downscale by an integer factor with nearest-neighbour; otherwise (400px pixflux cap → 480px plates)
   // refit with Lanczos and re-snap so every plate shares the same pixel density.
-  const integer = item.width % ship[0] === 0 && item.height % ship[1] === 0;
+  const integer = !item.fit && item.width % ship[0] === 0 && item.height % ship[1] === 0;   // fit: painterly items resample like the endings
   const mode = integer ? '--size' : '--fit';
   execFileSync('python3', ['scripts/assets/quantize_2d.py', staged, '--out', outDir, mode, ship.join('x')], {
     cwd: ROOT,

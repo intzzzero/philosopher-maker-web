@@ -106,7 +106,7 @@ export interface PhilosopherDefinition {
   readonly id: PhilosopherId;
   readonly nameKo: string;
   readonly nameEn: string;
-  /** 48×48 pixel bust used in the ending portrait row (null when not shown in any ending) */
+  /** 96×96 pixel portrait used in the ending portrait row (null when not shown in any ending) */
   readonly portraitPath: string | null;
 }
 

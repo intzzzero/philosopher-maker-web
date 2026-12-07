@@ -34,3 +34,4 @@ art/pixelcore/**/shots/
 art/pixelcore/**/rounds/
 # Pixelcore engine copied into each experiment by new-project.mjs (the skill keeps the source)
 art/pixelcore/*/engine/
+__pycache__/

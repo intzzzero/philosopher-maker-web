@@ -221,6 +221,435 @@
       "palette_locked": true
     },
     {
+      "path": "public/pixel/philosophers/adorno.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of 20th-century German man, bald head, round glasses, suit and tie, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/arendt.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of 20th-century German-American woman, short dark hair, cigarette in hand, dark suit, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/aristotle.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of ancient Greek man, short curly hair, trimmed beard, draped chiton, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/buddha.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of serene Indian monk, ushnisha topknot, elongated earlobes, simple saffron robe, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/cicero.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of ancient Roman statesman, short receding hair, clean-shaven, toga, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/confucius.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of elderly Chinese scholar, long grey beard, scholar cap, dark robe, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/descartes.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of 17th-century French man, shoulder-length dark hair, thin moustache, white collar, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/dewey.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of early 20th-century American man, white moustache, round glasses, suit, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/emerson.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of 19th-century New England man, long face, side-parted hair, dark coat, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/epictetus.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of ancient Greek former slave, beard, plain rough tunic, walking staff, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/epicurus.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of ancient Greek man, long beard, calm face, simple cloak, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/hume.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of 18th-century Scottish man, round face, powdered wig, embroidered coat, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/husserl.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of early 20th-century German professor, full white beard, round glasses, suit, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/kierkegaard.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of 19th-century Danish man, tall swept-up hair, thin face, high collar and cravat, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/laozi.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of very old Chinese sage, long white beard, bald crown, plain robe, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/leibniz.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of 17th-century German man, large curly dark wig, coat with lace jabot, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/locke.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of 17th-century English man, long greying hair, thin face, dark coat, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/lucretius.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of ancient Roman man, short hair, clean-shaven, toga, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/marcus_aurelius.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of Roman emperor, curly hair and full curly beard, military cloak, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/marx.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of 19th-century German man, large bushy grey beard and hair, dark frock coat, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/mencius.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of Chinese scholar, black beard, scholar cap, robe, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/merleau_ponty.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of 20th-century French man, receding hair, gentle face, suit, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/montaigne.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of 16th-century French nobleman, balding, short beard, white ruff collar, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/pyrrho.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of ancient Greek elder, long white beard, serene expressionless face, plain cloak, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/rousseau.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of 18th-century Genevan man, fur cap, dark coat, gentle face, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/sartre.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of 20th-century French man, round thick glasses, pipe, suit and tie, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/seneca.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of ancient Roman man, balding, short scruffy beard, toga, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/sextus_empiricus.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of Greco-Roman physician, short beard, plain tunic, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/socrates.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of ancient Greek man, bald head, snub nose, full curly grey beard, plain himation, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/spinoza.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "head-and-shoulders portrait of 17th-century Dutch man, long dark curly hair, dark coat, plain white collar, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/thoreau.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of 19th-century New England man, neck beard without moustache, plain coat, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/william_james.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of 19th-century American man, trimmed beard, bow tie, tweed jacket, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/philosophers/zhuangzi.png",
+      "size": [
+        96,
+        96
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "head-and-shoulders portrait of Chinese hermit sage, loose topknot, thin beard, light robe, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
       "path": "public/pixel/scenes/scene_forest.png",
       "size": [
         480,
