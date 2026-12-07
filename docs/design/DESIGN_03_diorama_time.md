@@ -1,7 +1,8 @@
 # DESIGN_03 — 연속 시간 시계, 2단 템포, 8중 레이어드 2D 디오라마 규격
 
 > 기준 기획안: [../plan/PLAN_v2.md](../plan/PLAN_v2.md) (§3, §4, §8, §9)  
-> 구현 위치: `src/diorama/` (`clock.ts`, `lighting.ts`, `hitboxes.ts`, `compositor.ts`, `card-renderer.ts`)
+> 구현 위치: `src/diorama/` (`clock.ts`, `lighting.ts`, `hitboxes.ts`, `compositor.ts`, `card-renderer.ts`)  
+> **현재 상태 주의:** `clock.ts` · `lighting.ts` · `hitboxes.ts`의 시간/조명/좌표 코어는 구현·검증되었으나, 현재 `compositor.ts`는 도형(`fillRect`) 기반의 **레이아웃·시간 검증용 임시 시제품**이다. 최종 비주얼은 반드시 실제 16비트 회화적 픽셀 아트 에셋(Pixelcore 검증 결과 포함)으로 교체해야 한다.
 
 ---
 

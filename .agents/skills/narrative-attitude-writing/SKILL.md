@@ -19,9 +19,13 @@ description: >-
 
 ## 1. Non-Negotiable Narrative Rules
 
-1. **No Bad Endings, No Right Answers, No Personality Diagnosis**:
+1. **Virtual Child Raising & Unconscious Projection (Princess Maker-Style)**:
+   - The character is **NOT the player**—it is a **virtual child** whom the player raises from age 8 to 30.
+   - At each milestone, **the child asks the player a genuine philosophical question** (in age-appropriate voice). **The player chooses an answer/guidance**, unconsciously projecting their own standards and values while thinking they are simply answering for the child.
+   - Post-choice reactions must be **the child speaking back to the player** (not a self-insert 1st-person narrator diary), evolving from childlike wonder (8–12) to questioning/pushback (16–18) to reflective independence (24–30).
+2. **No Bad Endings, No Right Answers, No Personality Diagnosis**:
    - Every choice must feel humanly understandable and defensible. Never write a "lazy", "foolish", or "morally inferior" trap choice.
-   - Endings tell **the life and attitude of the philosopher grown from the player's choices**, never a psychological label diagnosing the player (ban *"당신은 ~한 사람입니다"*, *"~유형"*).
+   - Endings tell **the life and attitude of the philosopher grown from the player's answers**, never a psychological label diagnosing the player (ban *"당신은 ~한 사람입니다"*, *"~유형"*).
 2. **Verbatim 6-Line Common Ending**:
    - Never alter a word, particle, or line break of the 6-line common ending in `docs/plan/PLAN_v2.md §7`.
    - Every individual ending summary must land cleanly right before that 6-line sequence without repeating its thesis word-for-word.

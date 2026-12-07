@@ -23,9 +23,11 @@ Shared workspace instructions for **Antigravity (`agy`)**, **Codex**, **Gemini C
 
 Never violate these rules when writing code, copy, data, or visual assets:
 
-1. **No Bad Endings, No Scores, No Personality Diagnosis**:
+1. **Virtual Child Raising, Unconscious Projection, No Bad Endings or Diagnosis**:
+   - **Princess Maker-style Guardian ↔ Child Relationship**: The protagonist is **NOT the player's self-insert avatar**, but a **virtual child** whom the player raises from age 8 to 30.
+   - **Philosophical Question → Projected Answer**: At each growth milestone, the child turns to the player and asks a genuine philosophical question (or seeks guidance). The player chooses how to answer, advise, or gift as a guardian—**unconsciously projecting their own standards and philosophy** into the answers. The child responds *to the player* (not as a detached self-insert monologue) and gradually forms independent thoughts, even pushing back at ages 16 and 18.
    - Every ending produces a philosopher. There are no bad endings, true endings, right/wrong choices, or philosophy-knowledge scores.
-   - Frame results as **the story of the person grown from the player's choices**, never a psychological label diagnosing the player (*"당신은 ~한 성격입니다"* is forbidden).
+   - Frame results as **the story of the child grown from the player's answers**, never a psychological label diagnosing the player (*"당신은 ~한 성격입니다"* is forbidden). The common ending reveals that the standards the player projected while raising the child were already their own philosophy.
 2. **Verbatim 6-Line Common Ending & Quiet Pause**:
    - After every ending narrative, display the exact 6-line common ending text from [PLAN_v2.md §7](./docs/plan/PLAN_v2.md) with zero wording or line-break alterations:
      ```text
@@ -56,8 +58,8 @@ Never violate these rules when writing code, copy, data, or visual assets:
    - Anchor the journey in one windowed room where choices from ages 8–18 accumulate permanently in **6 prop slots** (and remain inspectable on hover/tap for a one-line diary memory).
    - Only ages 14 (vacation) and 20 (experiencing the world) temporarily step out to exterior scenes before returning to the room; age 30 returns to the exact opening framing with a grown tree and all 6 accumulated props.
    - The **same layered compositor** drives both the live diorama and the personalized 30-year-old result card PNG.
-6. **Dual-Layer Visual Identity (Pixel Diorama + PHILOSOZZY Editorial Sheet)**:
-   - *Inside the diorama*: 16-bit painterly pixel art, Edward Hopper-like quiet light, muted base palette + 4-season lighting variations, integer pixel crispness (`image-rendering: pixelated`), zero mixels.
+6. **Dual-Layer Visual Identity (Painterly Pixel Diorama + PHILOSOZZY Editorial Sheet)**:
+   - *Inside the diorama*: **Real 16-bit painterly pixel art** (Edward Hopper-like quiet light, European classical study textures, rich pixel-art illustration/sprites, muted base palette + 4-season lighting variations, integer pixel crispness `image-rendering: pixelated`, zero mixels). **Do NOT ship crude geometric `fillRect` placeholder shapes as final art**—run genuine hands-on Pixelcore evaluation and/or bespoke high-craft 16-bit pixel-art raster/sprite production before locking the visual pipeline.
    - *Outside the diorama (frame, diary, common ending, result card)*: `PHILOSOZZY` design tokens — Paper `#F5F5F2`, Ink `#111111`, Muted `#6F6F6F`, Line `#D8D8D3`, square geometry (`radius: 0`), **RIDIBatang** (headings/diary/endings) + **Pretendard Variable** (age/season meta/UI), and **Jazz Blue (`#002B72`, dark `#8FB6F2`)** strictly for interactive touchpoints, numbers, and focus rings.
    - **Mandatory Font License Notice**: Whenever RIDIBatang is shipped, preserve its required attribution as an independent sentence in the footer.
 7. **PHILOSOZZY Prose Hygiene & Verified Essay Links**:

@@ -17,7 +17,7 @@
 | 01 | [DESIGN_01_narrative_choices.md](./design/DESIGN_01_narrative_choices.md) | 작성 완료 | 8단계 × 4선택지(32개) 시나리오, 반응 일기, 16·18세 변주 대사, 소품 6슬롯 일기 (MVP 4종 → 최종 16종) |
 | 02 | [DESIGN_02_growth_engine.md](./design/DESIGN_02_growth_engine.md) | 작성 완료 | 6개 성향 축, 경험 태그, 동점 규칙, MVP 4종(최종 16종) 판정 매트릭스 및 `4^8` 검증 기준 |
 | 03 | [DESIGN_03_diorama_time.md](./design/DESIGN_03_diorama_time.md) | 작성 완료 | 연속 시간 시계(`timeOfDay`, `seasonProgress`), 2단 템포, 8중 레이어 좌표·조명 커브, 외부 확장 2컷 |
-| 04 | [DESIGN_04_art_audio_spec.md](./design/DESIGN_04_art_audio_spec.md) | 작성 완료 | 16비트 픽셀 밀도·팔레트·4계절 변주, 인물 4단계·소품 6슬롯 시트, Pixelcore 검증(Canvas 2D 런타임 채택), 재즈 오디오 |
+| 04 | [DESIGN_04_art_audio_spec.md](./design/DESIGN_04_art_audio_spec.md) | 작성 완료 (검증 진행 중) | 16비트 픽셀 밀도·팔레트·4계절 변주, 인물 4단계·소품 6슬롯 시트, Pixelcore 실제 구동 검증(미확정), 재즈 오디오 |
 | 05 | `DESIGN_05_editorial_ui_card.md` | 예정 (Stage 3) | `PHILOSOZZY` 편집 지면 토큰, 공통 엔딩 타이밍, 개인화 결과 카드 Canvas 규격, 공유·접근성 |
 
 ## 3. 원고 및 콘텐츠 매핑 (`docs/content/`)
