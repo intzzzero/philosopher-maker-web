@@ -1,5 +1,10 @@
 export { renderResultCardBlob, renderResultCardCanvas } from './card-renderer';
 export {
+  sampleCharacterMotion,
+  type CharacterMotionSample,
+  type CharacterPose,
+} from './character-ai';
+export {
   AMBIENT_DAY_DURATION_SEC,
   createClockState,
   FAST_SETTLE_REMAINING_SEC,
@@ -18,14 +23,17 @@ export {
   stepClock,
   wrapUnit,
 } from './clock';
-export { getPropSlotTooltipAnchor, renderDioramaFrame } from './compositor';
+export { getPreRenderedBakeMs, renderDioramaFrame } from './compositor';
+export { getLoadedSprite, preloadDioramaSprites, type DioramaSpriteKey } from './sprite-loader';
 export {
   CHARACTER_ANCHOR_RECT,
   DESK_CALENDAR_RECT,
   hitTestPropSlot,
+  isoPoint,
   PROP_SLOT_HITBOXES,
   PROP_SLOT_HITBOXES_BY_ID,
   rectsOverlap,
+  ROOM_WINDOW_POLY,
   ROOM_WINDOW_RECT,
   WALL_CLOCK_CENTER,
 } from './hitboxes';

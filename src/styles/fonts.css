@@ -1,0 +1,16 @@
+/*
+ * PHILOSOZZY Typography Faces — RIDIBatang + Pretendard Variable
+ * Mandatory RIDIBatang attribution is preserved in the page footer.
+ */
+
+@font-face {
+  font-family: ridibatang;
+  src:
+    url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff2')
+      format('woff2'),
+    url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff')
+      format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

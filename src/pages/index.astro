@@ -1,5 +1,8 @@
 ---
+import PhilosopherGame from '../components/PhilosopherGame';
+import '../styles/fonts.css';
 import '../styles/tokens.css';
+import '../styles/game.css';
 ---
 
 <!doctype html>
@@ -12,98 +15,43 @@ import '../styles/tokens.css';
       name="description"
       content="창밖의 계절이 두 바퀴 도는 짧은 선택의 여정 끝에, 한 인간을 철학자로 키워내며 플레이어도 이미 자신만의 철학을 품고 살아가고 있음을 발견하는 픽셀 아트 웹게임."
     />
+    <link rel="canonical" href="https://philosopher.philosozzy.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PHILOSOZZY" />
+    <meta property="og:title" content="철학자 키우기 — PHILOSOZZY" />
+    <meta
+      property="og:description"
+      content="한 사람의 계절을 함께 건너보세요. 여덟 살 봄부터 서른 살까지, 3~5분 픽셀 아트 웹게임."
+    />
+    <meta property="og:url" content="https://philosopher.philosozzy.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      rel="stylesheet"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      rel="stylesheet"
+      crossorigin
+      href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css"
+    />
   </head>
   <body>
-    <main class="shell">
-      <header class="shell__header">
-        <p class="shell__brand">PHILOSOZZY · PHILOSOPHER MAKER</p>
-        <h1 class="shell__title">철학자 키우기</h1>
-        <p class="shell__lead">한 사람의 계절을 함께 건너보세요.</p>
-      </header>
-      <p class="shell__status">
-        Stage 0~2 진행 중 — 성장 판정 엔진(65,536 전수 검증 완료)과 8중 디오라마 시간 시제품이 연결되어 있습니다.
-      </p>
-      <p class="shell__nav">
-        <a href="/prototype/" class="shell__link">Stage 2 디오라마 시간 시제품 열기 →</a>
-      </p>
+    <main class="sheet sheet--stage">
+      <PhilosopherGame client:load />
     </main>
+
+    <footer class="site-footer" aria-label="사이트 정보 및 라이선스">
+      <p class="site-footer__brand">PHILOSOZZY · Jazz thinks. Philosophy listens.</p>
+      <p>철학자 키우기 (Philosopher Maker — Web Edition) · 무료 · 무광고 · 무가입 독립 웹게임</p>
+      <p>이 페이지에는 리디주식회사에서 제공한 리디바탕 글꼴이 사용되어 있습니다.</p>
+    </footer>
   </body>
 </html>
-
-<style>
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    min-height: 100dvh;
-    background: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    line-height: var(--leading-normal);
-  }
-
-  .shell {
-    max-width: var(--measure);
-    margin: 0 auto;
-    padding: var(--space-12) var(--gutter);
-    display: grid;
-    gap: var(--space-6);
-  }
-
-  .shell__header {
-    border-block-end: 1px solid var(--border);
-    padding-block-end: var(--space-6);
-  }
-
-  .shell__brand {
-    margin: 0 0 var(--space-3);
-    font-size: var(--text-meta);
-    font-weight: var(--weight-bold);
-    letter-spacing: var(--tracking-wide);
-    color: var(--primary);
-  }
-
-  .shell__title {
-    margin: 0 0 var(--space-3);
-    font-family: var(--font-serif);
-    font-weight: var(--weight-normal);
-    font-size: var(--text-display);
-    line-height: var(--leading-tight);
-    letter-spacing: var(--tracking-tight);
-  }
-
-  .shell__lead {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-size: var(--text-body);
-    line-height: var(--leading-read);
-    color: var(--muted-foreground);
-  }
-
-  .shell__status {
-    margin: 0;
-    font-size: var(--text-meta);
-    color: var(--muted-foreground);
-  }
-
-  .shell__nav {
-    margin: 0;
-  }
-
-  .shell__link {
-    display: inline-block;
-    font-size: var(--text-ui);
-    font-weight: var(--weight-semibold);
-    color: var(--primary);
-    text-decoration: none;
-    border-block-end: 1px solid var(--primary);
-    padding-block-end: 2px;
-  }
-
-  .shell__link:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 4px;
-  }
-</style>

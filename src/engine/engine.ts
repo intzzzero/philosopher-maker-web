@@ -3,7 +3,6 @@ import {
   CHOICES_BY_STAGE,
   ENDINGS,
   ENDINGS_BY_ID,
-  ESSAYS_BY_ID,
   PROPS_BY_ID,
   STAGES,
 } from '../data/index';
@@ -13,8 +12,10 @@ import {
   TRAIT_IDS,
   type ChoiceDefinition,
   type ChoiceHistoryEntry,
+  type EndingDefinition,
   type EndingEvaluation,
   type EndingId,
+  type EndingProfileFacts,
   type GameState,
   type PersonalizedEnding,
   type RoomPropState,
@@ -28,9 +29,10 @@ import {
 } from './types';
 import { assembleSummary } from './summary';
 
-const TOP_TWO_PAIR_BONUS = 200;
-const HARDSHIP_RESONANCE_BONUS = 150;
-const FINAL_QUESTION_BONUS = 250;
+const TOP_TWO_PAIR_BONUS = 240;
+const HARDSHIP_TRAIT_BONUS = 35;
+const FINAL_QUESTION_TRAIT_BONUS = 55;
+const HARMONY_SYNTHESIS_SCORE = 5000;
 
 function createZeroTraits(): TraitScores {
   return {
@@ -104,10 +106,6 @@ export function rankTraits(
   });
 }
 
-/**
- * Computes the early-childhood (stages 1–4) trait totals to evaluate
- * whether a stage 5 (16yo) or stage 6 (18yo) choice creates narrative tension.
- */
 function getEarlyTraitTotals(history: readonly ChoiceHistoryEntry[]): {
   traits: TraitScores;
   earlyHistory: readonly ChoiceHistoryEntry[];
@@ -124,11 +122,6 @@ function getEarlyTraitTotals(history: readonly ChoiceHistoryEntry[]): {
   return { traits, earlyHistory };
 }
 
-/**
- * Deterministic tension detector for ages 16 (stage_05) and 18 (stage_06).
- * Returns 'pushback' when the choice's primaryTrait diverges from the protagonist's
- * top-2 early traits; returns 'deepen' when it aligns (allowing nuanced variation).
- */
 export function detectTension(state: GameState, choice: ChoiceDefinition): TensionKind {
   const stage = STAGES.find((s) => s.id === choice.stageId);
   if (!stage || !stage.supportsTension) {
@@ -165,9 +158,7 @@ export function applyChoice(state: GameState, choiceId: string): GameState {
 
   const tensionKind = detectTension(state, choice);
   const reactionText =
-    tensionKind === 'pushback' && choice.tensionReactionDiary
-      ? choice.tensionReactionDiary
-      : choice.reactionDiary;
+    tensionKind === 'pushback' && choice.tensionReply ? choice.tensionReply : choice.childReply;
 
   const nextPropSlots = { ...state.propSlots };
   if (stage.propSlot && choice.propId) {
@@ -178,6 +169,7 @@ export function applyChoice(state: GameState, choiceId: string): GameState {
     stageId: stage.id,
     choiceId: choice.id,
     age: stage.age,
+    locationId: choice.locationId,
     experienceCategory: stage.category,
     experienceTag: choice.experienceTag,
     propId: choice.propId,
@@ -246,6 +238,7 @@ export function deriveRoomState(state: GameState): RoomState {
       age: 30,
       seasonProgress: 8,
       scene: 'room',
+      locationId: 'study',
       props: placedProps,
       treeGrowthStage: 4,
       characterGrowthStage: 3,
@@ -256,12 +249,13 @@ export function deriveRoomState(state: GameState): RoomState {
   const treeGrowthStage: 0 | 1 | 2 | 3 | 4 =
     stage.index <= 1 ? 0 : stage.index <= 3 ? 1 : stage.index <= 5 ? 2 : 3;
   const characterGrowthStage: 0 | 1 | 2 | 3 =
-    stage.age <= 12 ? 0 : stage.age <= 18 ? 1 : 2;
+    stage.age <= 10 ? 0 : stage.age <= 14 ? 1 : 2;
 
   return {
     age: stage.age,
     seasonProgress: stage.index,
     scene: stage.scene,
+    locationId: stage.locationId,
     props: placedProps,
     treeGrowthStage,
     characterGrowthStage,
@@ -288,18 +282,38 @@ function resolveTie(
 ): { endingId: EndingId; reason: TieBreakReason } {
   const tiedSet = new Set<EndingId>(tiedIds);
 
-  // Tier 1: 24yo final question resonance
+  // Tier 1: 24yo final question primary/secondary trait match
   const stage8Entry = state.history.find((h) => h.stageId === 'stage_08');
   const stage8Choice = stage8Entry ? CHOICES_BY_ID[stage8Entry.choiceId] : undefined;
-  if (stage8Choice?.endingResonance && tiedSet.has(stage8Choice.endingResonance)) {
-    return { endingId: stage8Choice.endingResonance, reason: 'final_question' };
+  if (stage8Choice) {
+    const exact8 = tiedIds.filter((id) => {
+      const [a, b] = ENDINGS_BY_ID[id].signatureTraits;
+      return (
+        (a === stage8Choice.primaryTrait && b === stage8Choice.secondaryTrait) ||
+        (b === stage8Choice.primaryTrait && a === stage8Choice.secondaryTrait)
+      );
+    });
+    if (exact8.length === 1) {
+      return { endingId: exact8[0]!, reason: 'final_question' };
+    }
+    const primary8 = tiedIds.filter((id) =>
+      ENDINGS_BY_ID[id].signatureTraits.includes(stage8Choice.primaryTrait),
+    );
+    if (primary8.length === 1) {
+      return { endingId: primary8[0]!, reason: 'final_question' };
+    }
   }
 
-  // Tier 2: 18yo hardship advice resonance
+  // Tier 2: 18yo hardship advice primary trait match
   const stage6Entry = state.history.find((h) => h.stageId === 'stage_06');
   const stage6Choice = stage6Entry ? CHOICES_BY_ID[stage6Entry.choiceId] : undefined;
-  if (stage6Choice?.endingResonance && tiedSet.has(stage6Choice.endingResonance)) {
-    return { endingId: stage6Choice.endingResonance, reason: 'hardship_advice' };
+  if (stage6Choice) {
+    const primary6 = tiedIds.filter((id) =>
+      ENDINGS_BY_ID[id].signatureTraits.includes(stage6Choice.primaryTrait),
+    );
+    if (primary6.length === 1) {
+      return { endingId: primary6[0]!, reason: 'hardship_advice' };
+    }
   }
 
   // Tier 3: Most recently reinforced primary trait across stages 8 -> 1
@@ -340,30 +354,31 @@ export function evaluateEnding(state: GameState): EndingEvaluation {
   const stage8Entry = state.history.find((h) => h.stageId === 'stage_08');
   const stage8Choice = stage8Entry ? CHOICES_BY_ID[stage8Entry.choiceId] : undefined;
 
-  const scores: Record<EndingId, number> = {
-    ending_garden: 0,
-    ending_solitude: 0,
-    ending_reason: 0,
-    ending_everyday: 0,
-  };
+  const maxTraitVal = state.traits[rankedTraits[0]!];
+  const minTraitVal = state.traits[rankedTraits[5]!];
+  const isBalancedHarmony = maxTraitVal - minTraitVal <= 3 && maxTraitVal <= 6;
+
+  const scores = Object.fromEntries(ENDING_IDS.map((id) => [id, 0])) as Record<EndingId, number>;
 
   for (const ending of ENDINGS) {
-    let score = 0;
-    for (const trait of TRAIT_IDS) {
-      score += state.traits[trait] * ending.affinityWeights[trait];
+    if (ending.isBalancedSynthesis) {
+      scores[ending.id] = isBalancedHarmony ? HARMONY_SYNTHESIS_SCORE : 0;
+      continue;
     }
 
     const [sigA, sigB] = ending.signatureTraits;
+    let score = state.traits[sigA] * 110 + state.traits[sigB] * 110;
+
     if (topTwoSet.has(sigA) && topTwoSet.has(sigB)) {
       score += TOP_TWO_PAIR_BONUS;
     }
 
-    if (stage6Choice?.endingResonance === ending.id) {
-      score += HARDSHIP_RESONANCE_BONUS;
+    if (stage6Choice && (stage6Choice.primaryTrait === sigA || stage6Choice.primaryTrait === sigB)) {
+      score += HARDSHIP_TRAIT_BONUS;
     }
 
-    if (stage8Choice?.endingResonance === ending.id) {
-      score += FINAL_QUESTION_BONUS;
+    if (stage8Choice && (stage8Choice.primaryTrait === sigA || stage8Choice.primaryTrait === sigB)) {
+      score += FINAL_QUESTION_TRAIT_BONUS;
     }
 
     scores[ending.id] = score;
@@ -396,20 +411,42 @@ export function evaluateEnding(state: GameState): EndingEvaluation {
   };
 }
 
+function buildProfileFacts(state: GameState, ending: EndingDefinition): EndingProfileFacts {
+  const hobbyEntry = state.history.find((h) => h.stageId === 'stage_03');
+  const hobbyChoice = hobbyEntry ? CHOICES_BY_ID[hobbyEntry.choiceId] : undefined;
+
+  const teacher1Entry = state.history.find((h) => h.stageId === 'stage_01');
+  const teacher2Entry = state.history.find((h) => h.stageId === 'stage_05');
+  const teacher1 = teacher1Entry ? CHOICES_BY_ID[teacher1Entry.choiceId] : undefined;
+  const teacher2 = teacher2Entry ? CHOICES_BY_ID[teacher2Entry.choiceId] : undefined;
+
+  let chosenTeacher = teacher1 ?? teacher2;
+  if (teacher1 && teacher2) {
+    const sigSet = new Set<TraitId>(ending.signatureTraits);
+    const t1Match = (sigSet.has(teacher1.primaryTrait) ? 2 : 0) + (sigSet.has(teacher1.secondaryTrait) ? 1 : 0);
+    const t2Match = (sigSet.has(teacher2.primaryTrait) ? 2 : 0) + (sigSet.has(teacher2.secondaryTrait) ? 1 : 0);
+    chosenTeacher = t2Match > t1Match ? teacher2 : teacher1;
+  }
+
+  return {
+    representativeBook: ending.representativeBook,
+    lifelongHobby: hobbyChoice?.cardLabel ?? '정원 가꾸기',
+    influentialTeacher: chosenTeacher?.cardLabel ?? '늙은 정원사',
+  };
+}
+
 export function buildPersonalizedEnding(state: GameState): PersonalizedEnding {
   const evaluation = evaluateEnding(state);
   const ending = ENDINGS_BY_ID[evaluation.endingId];
   const summaryLines = assembleSummary(state, evaluation);
+  const profileFacts = buildProfileFacts(state, ending);
   const roomState = deriveRoomState(state);
-  const essays = ending.essayIds
-    .map((id) => ESSAYS_BY_ID[id])
-    .filter((essay): essay is NonNullable<typeof essay> => essay !== undefined);
 
   return {
     ending,
     evaluation,
     summaryLines,
+    profileFacts,
     roomState,
-    essays,
   };
 }

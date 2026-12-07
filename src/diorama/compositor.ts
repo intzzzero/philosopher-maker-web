@@ -1,12 +1,27 @@
-import type { PropSlotId, RoomPropState } from '../engine/types';
+/**
+ * High-Detail 8-Layer Isometric Floating Cutaway 2D Pixel Compositor (480×360, zero mixels).
+ *
+ * Combines:
+ *  - Pixelcore-baked 480×360 architectural isometric plates (quiet classical study, 14yo snowy station, 20yo autumn harbor)
+ *  - Grounded autonomous living character AI (`character-ai.ts`) with zero vertical floating bob, walking across the
+ *    rug and performing seated reading, desk writing, window gazing, and bookshelf browsing gestures
+ *  - True 2:1 isometric persistent props (`isometric-props.ts`), antique wall clock, tent desk calendar, and
+ *    muted Edward Hopper 4-season study vignettes (including realistic European spruce Christmas tree)
+ *  - Simultaneous exterior & interior day/night lighting, particles & compressed time cues
+ */
+
+import { sampleCharacterMotion, type CharacterMotionSample } from './character-ai';
 import { getSeasonFromProgress } from './clock';
 import {
-  CHARACTER_ANCHOR_RECT,
-  DESK_CALENDAR_RECT,
-  PROP_SLOT_HITBOXES_BY_ID,
+  isoPoint,
+  ROOM_WINDOW_POLY,
   ROOM_WINDOW_RECT,
-  WALL_CLOCK_CENTER,
 } from './hitboxes';
+import {
+  drawIsometricProp,
+  drawIsometricTimeCues,
+  drawQuietStudySeasonalDetails,
+} from './isometric-props';
 import {
   getSeasonPalette,
   lerpRgb,
@@ -16,6 +31,14 @@ import {
   SEED_PALETTE,
 } from './lighting';
 import {
+  bakeExteriorVacationBuffer,
+  bakeExteriorWorldBuffer,
+  bakeIsometricRoomBackBuffer,
+  bakeIsometricRoomDeskBuffer,
+  rasterizePixelBufToCanvas,
+} from './pixelcore-scene';
+import { getLoadedSprite, type DioramaSpriteKey } from './sprite-loader';
+import {
   DIORAMA_HEIGHT,
   DIORAMA_WIDTH,
   type DioramaClockState,
@@ -24,6 +47,41 @@ import {
   type SeasonCycleName,
   type SeasonPalette,
 } from './types';
+
+let cachedRoomBackPlate: HTMLCanvasElement | null = null;
+let cachedRoomDeskPlate: HTMLCanvasElement | null = null;
+let cachedVacationPlate: HTMLCanvasElement | null = null;
+let cachedWorldPlate: HTMLCanvasElement | null = null;
+let lastPlateBakeMs = 0;
+
+function getRoomPlates(): { back: HTMLCanvasElement; desk: HTMLCanvasElement } {
+  if (!cachedRoomBackPlate || !cachedRoomDeskPlate) {
+    const t0 = performance.now();
+    cachedRoomBackPlate = rasterizePixelBufToCanvas(bakeIsometricRoomBackBuffer(), [-0.65, -0.75]);
+    cachedRoomDeskPlate = rasterizePixelBufToCanvas(bakeIsometricRoomDeskBuffer(), [-0.65, -0.75]);
+    lastPlateBakeMs = Number((performance.now() - t0).toFixed(1));
+  }
+  return { back: cachedRoomBackPlate, desk: cachedRoomDeskPlate };
+}
+
+function getVacationPlate(): HTMLCanvasElement {
+  if (!cachedVacationPlate) {
+    cachedVacationPlate = rasterizePixelBufToCanvas(bakeExteriorVacationBuffer(), [-0.55, -0.80]);
+  }
+  return cachedVacationPlate;
+}
+
+function getWorldPlate(): HTMLCanvasElement {
+  if (!cachedWorldPlate) {
+    cachedWorldPlate = rasterizePixelBufToCanvas(bakeExteriorWorldBuffer(), [-0.70, -0.65]);
+  }
+  return cachedWorldPlate;
+}
+
+export function getPreRenderedBakeMs(): number {
+  getRoomPlates();
+  return lastPlateBakeMs;
+}
 
 function px(
   ctx: CanvasRenderingContext2D,
@@ -37,6 +95,85 @@ function px(
   ctx.fillRect(Math.floor(x), Math.floor(y), Math.ceil(w), Math.ceil(h));
 }
 
+/**
+ * Pixel-stepped concentric circular glow (no harsh rectangular edges, no non-pixelated blur).
+ */
+function drawPixelHalo(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  r: number,
+  g: number,
+  b: number,
+  peakAlpha: number,
+): void {
+  const rings: readonly [number, number][] = [
+    [1.0, peakAlpha * 0.30],
+    [0.68, peakAlpha * 0.38],
+    [0.38, peakAlpha * 0.45],
+  ];
+  for (const [scale, alpha] of rings) {
+    const a = Math.max(2, Math.round(rx * scale));
+    const bh = Math.max(2, Math.round(ry * scale));
+    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+    for (let dy = -bh; dy <= bh; dy += 2) {
+      const ratio = dy / bh;
+      const span = Math.round(a * Math.sqrt(Math.max(0, 1 - ratio * ratio)));
+      if (span > 0) {
+        ctx.fillRect(Math.floor(cx - span), Math.floor(cy + dy), span * 2, 2);
+      }
+    }
+  }
+}
+
+function drawBackdropAndFloatingShadow(
+  ctx: CanvasRenderingContext2D,
+  lighting: LightingSample,
+  season: SeasonCycleName,
+): void {
+  const dayBase =
+    season === 'spring'
+      ? { r: 64, g: 78, b: 75 }
+      : season === 'summer'
+        ? { r: 46, g: 64, b: 62 }
+        : season === 'autumn'
+          ? { r: 68, g: 56, b: 52 }
+          : { r: 54, g: 64, b: 74 };
+  const nightBase = { r: 20, g: 24, b: 28 };
+
+  const topCol = lerpRgb(nightBase, dayBase, lighting.daylight * 0.85 + 0.12);
+  const botCol = lerpRgb(
+    { r: 14, g: 18, b: 20 },
+    {
+      r: Math.max(0, dayBase.r - 18),
+      g: Math.max(0, dayBase.g - 18),
+      b: Math.max(0, dayBase.b - 14),
+    },
+    lighting.daylight * 0.8 + 0.15,
+  );
+
+  const bands = 14;
+  const bandH = Math.ceil(DIORAMA_HEIGHT / bands);
+  for (let i = 0; i < bands; i++) {
+    const col = lerpRgb(topCol, botCol, i / (bands - 1));
+    px(ctx, 0, i * bandH, DIORAMA_WIDTH, bandH + 1, rgbToCss(col));
+  }
+
+  // Grounding floating diamond drop shadow beneath the beveled plinth
+  ctx.save();
+  ctx.fillStyle = 'rgba(10, 13, 15, 0.38)';
+  ctx.beginPath();
+  ctx.moveTo(240, 186);
+  ctx.lineTo(400, 266);
+  ctx.lineTo(240, 346);
+  ctx.lineTo(80, 266);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
 function drawSkyAndCelestial(
   ctx: CanvasRenderingContext2D,
   bounds: { x: number; y: number; w: number; h: number },
@@ -44,7 +181,7 @@ function drawSkyAndCelestial(
   elapsedSec: number,
   reducedMotion: boolean,
 ): void {
-  const bands = 10;
+  const bands = 12;
   const bandH = Math.ceil(bounds.h / bands);
   for (let i = 0; i < bands; i++) {
     const t = i / (bands - 1);
@@ -55,19 +192,18 @@ function drawSkyAndCelestial(
     px(ctx, bounds.x, bounds.y + i * bandH, bounds.w, bandH + 1, rgbToCss(col));
   }
 
-  // Stars at night (deterministic pixel positions)
   if (lighting.starAlpha > 0.04) {
     const starCoords: readonly [number, number][] = [
       [0.12, 0.14],
-      [0.24, 0.28],
-      [0.36, 0.12],
-      [0.48, 0.22],
-      [0.61, 0.16],
-      [0.74, 0.26],
-      [0.85, 0.14],
-      [0.19, 0.42],
-      [0.67, 0.38],
-      [0.91, 0.32],
+      [0.26, 0.24],
+      [0.39, 0.12],
+      [0.52, 0.21],
+      [0.65, 0.15],
+      [0.78, 0.24],
+      [0.88, 0.14],
+      [0.20, 0.38],
+      [0.58, 0.34],
+      [0.84, 0.33],
     ];
     starCoords.forEach(([sx, sy], idx) => {
       const twinkle = reducedMotion
@@ -78,34 +214,34 @@ function drawSkyAndCelestial(
         ctx,
         bounds.x + sx * bounds.w,
         bounds.y + sy * bounds.h * 0.72,
-        1,
-        1,
+        2,
+        2,
         `rgba(233, 223, 200, ${alpha.toFixed(3)})`,
       );
     });
   }
 
-  // Sun arc
   if (lighting.sunAltitude > 0.02) {
-    const sx = bounds.x + bounds.w * (0.1 + lighting.sunX * 0.8);
-    const sy = bounds.y + bounds.h * (0.78 - lighting.sunAltitude * 0.62);
-    const sunColor =
-      lighting.goldenHour > 0.45 ? '#E6B27A' : SEED_PALETTE.morningPlaster;
-    px(ctx, sx - 4, sy - 4, 8, 8, `rgba(233, 223, 200, 0.22)`);
-    px(ctx, sx - 2, sy - 2, 5, 5, sunColor);
-    px(ctx, sx - 1, sy - 3, 3, 7, sunColor);
-    px(ctx, sx - 3, sy - 1, 7, 3, sunColor);
+    const sx = bounds.x + bounds.w * (0.12 + lighting.sunX * 0.76);
+    const sy = bounds.y + bounds.h * (0.72 - lighting.sunAltitude * 0.54);
+    const sunColor = lighting.goldenHour > 0.45 ? '#E6B27A' : SEED_PALETTE.morningPlaster;
+    px(ctx, sx - 6, sy - 6, 13, 13, 'rgba(233, 223, 200, 0.20)');
+    px(ctx, sx - 3, sy - 3, 7, 7, sunColor);
+    px(ctx, sx - 2, sy - 4, 5, 9, sunColor);
+    px(ctx, sx - 4, sy - 2, 9, 5, sunColor);
   }
 
-  // Moon arc
   if (lighting.moonAltitude > 0.02) {
-    const mx = bounds.x + bounds.w * (0.1 + lighting.moonX * 0.8);
-    const my = bounds.y + bounds.h * (0.76 - lighting.moonAltitude * 0.58);
-    px(ctx, mx - 2, my - 2, 5, 5, '#E9DFC8');
-    px(ctx, mx, my - 2, 3, 4, rgbToCss(lighting.skyTop));
+    const mx = bounds.x + bounds.w * (0.14 + lighting.moonX * 0.72);
+    const my = bounds.y + bounds.h * (0.70 - lighting.moonAltitude * 0.52);
+    px(ctx, mx - 3, my - 3, 7, 7, '#E9DFC8');
+    px(ctx, mx, my - 3, 4, 6, rgbToCss(lighting.skyTop));
   }
 }
 
+/**
+ * High-detail 480×360 growing tree outside the angled 12-pane window (ages 8 → 30 × 4 seasons).
+ */
 function drawGrowingTree(
   ctx: CanvasRenderingContext2D,
   baseX: number,
@@ -114,545 +250,393 @@ function drawGrowingTree(
   palette: SeasonPalette,
   lighting: LightingSample,
 ): void {
-  const trunkH = [18, 28, 40, 52, 62][growthStage]!;
-  const trunkW = [3, 4, 6, 8, 10][growthStage]!;
-  const canopyR = [9, 14, 21, 27, 33][growthStage]!;
+  const trunkH = [20, 30, 42, 54, 64][growthStage]!;
+  const trunkW = [3, 5, 7, 9, 11][growthStage]!;
+  const canopyR = [11, 17, 23, 30, 36][growthStage]!;
 
-  const trunkColor = lighting.nightFactor > 0.6 ? '#26211F' : '#5B4639';
-  const trunkHighlight = lighting.nightFactor > 0.6 ? '#3A312D' : '#7B604C';
+  const trunkShadow = lighting.nightFactor > 0.6 ? '#1A1818' : '#3E2D22';
+  const trunkMid = lighting.nightFactor > 0.6 ? '#2A2523' : '#5F4737';
+  const trunkHi = lighting.nightFactor > 0.6 ? '#3D3531' : '#85654E';
 
-  // Trunk & roots
-  px(ctx, baseX - Math.floor(trunkW / 2), baseY - trunkH, trunkW, trunkH, trunkColor);
-  px(ctx, baseX - Math.floor(trunkW / 2), baseY - trunkH, 2, trunkH, trunkHighlight);
+  px(ctx, baseX - Math.floor(trunkW / 2) - 2, baseY - 4, trunkW + 4, 4, trunkShadow);
+  px(ctx, baseX - Math.floor(trunkW / 2), baseY - trunkH, trunkW, trunkH, trunkMid);
+  px(ctx, baseX - Math.floor(trunkW / 2), baseY - trunkH, 2, trunkH, trunkHi);
+  px(ctx, baseX + Math.floor(trunkW / 2) - 1, baseY - trunkH, 2, trunkH, trunkShadow);
 
-  // Main branches for older stages
-  if (growthStage >= 2) {
-    px(ctx, baseX - trunkW - 6, baseY - trunkH + 6, 8, 2, trunkColor);
-    px(ctx, baseX + Math.floor(trunkW / 2), baseY - trunkH + 9, 9, 2, trunkColor);
-  }
-
-  const cy = baseY - trunkH - Math.floor(canopyR * 0.35);
+  const cy = baseY - trunkH - Math.floor(canopyR * 0.25);
 
   if (palette.season === 'winter') {
-    // Bare branches + snow tufts
-    const branchSpan = canopyR;
-    px(ctx, baseX - branchSpan * 0.6, cy + 2, branchSpan * 1.2, 2, trunkColor);
-    px(ctx, baseX - branchSpan * 0.4, cy - 6, branchSpan * 0.8, 2, trunkColor);
-    px(ctx, baseX - branchSpan * 0.5, cy + 1, Math.max(4, branchSpan * 0.4), 1, '#DCE2E6');
-    px(ctx, baseX + 2, cy - 7, Math.max(4, branchSpan * 0.35), 1, '#DCE2E6');
+    px(ctx, baseX - Math.round(canopyR * 0.62), cy + 4, Math.round(canopyR * 1.24), 3, trunkShadow);
+    px(ctx, baseX - Math.round(canopyR * 0.45), cy - 8, Math.round(canopyR * 0.9), 3, trunkMid);
+    px(ctx, baseX - Math.round(canopyR * 0.56), cy + 2, Math.round(canopyR * 0.48), 2, '#DCE2E6');
+    px(ctx, baseX + 2, cy - 10, Math.round(canopyR * 0.42), 2, '#DCE2E6');
     return;
   }
 
-  // Layered painterly pixel canopy clusters
   const shadow = lighting.nightFactor > 0.62 ? SEED_PALETTE.deepNight : palette.foliageShadow;
   const mid = lighting.nightFactor > 0.62 ? SEED_PALETTE.forestDark : palette.foliagePrimary;
   const hi = lighting.nightFactor > 0.62 ? palette.foliagePrimary : palette.foliageHighlight;
 
-  px(ctx, baseX - canopyR, cy - Math.floor(canopyR * 0.55), canopyR * 2, Math.floor(canopyR * 1.1), shadow);
-  px(
-    ctx,
-    baseX - Math.floor(canopyR * 0.85),
-    cy - Math.floor(canopyR * 0.72),
-    Math.floor(canopyR * 1.7),
-    Math.floor(canopyR * 1.0),
-    mid,
-  );
-  px(
-    ctx,
-    baseX - Math.floor(canopyR * 0.65),
-    cy - Math.floor(canopyR * 0.82),
-    Math.floor(canopyR * 1.15),
-    Math.floor(canopyR * 0.55),
-    hi,
-  );
+  const lobes: readonly [number, number, number, number][] = [
+    [-0.46, 0.16, 0.72, 0.54],
+    [0.44, 0.12, 0.70, 0.52],
+    [0.0, -0.10, 0.86, 0.68],
+    [-0.26, -0.42, 0.62, 0.48],
+    [0.26, -0.36, 0.58, 0.44],
+  ];
+  for (const [ox, oy, rw, rh] of lobes) {
+    px(
+      ctx,
+      baseX + ox * canopyR - rw * canopyR,
+      cy + oy * canopyR - rh * canopyR + 3,
+      rw * canopyR * 2,
+      rh * canopyR * 2,
+      shadow,
+    );
+  }
+  for (const [ox, oy, rw, rh] of lobes) {
+    px(
+      ctx,
+      baseX + ox * canopyR - rw * canopyR * 0.9,
+      cy + oy * canopyR - rh * canopyR * 0.9,
+      rw * canopyR * 1.8,
+      rh * canopyR * 1.7,
+      mid,
+    );
+  }
+  for (const [ox, oy] of [
+    [-0.36, -0.48],
+    [0.05, -0.56],
+    [-0.52, -0.10],
+    [0.24, -0.36],
+  ] as const) {
+    px(
+      ctx,
+      baseX + ox * canopyR,
+      cy + oy * canopyR,
+      Math.max(4, Math.round(canopyR * 0.40)),
+      Math.max(3, Math.round(canopyR * 0.28)),
+      hi,
+    );
+  }
 
-  // Spring blossoms or autumn bright leaves
   if (palette.season === 'spring' || palette.season === 'autumn') {
-    const accent = palette.accentColor;
     const spots: readonly [number, number][] = [
-      [-0.55, -0.45],
-      [-0.15, -0.65],
-      [0.32, -0.42],
-      [-0.38, -0.1],
-      [0.48, -0.15],
-      [0.08, -0.25],
+      [-0.52, -0.30],
+      [-0.14, -0.54],
+      [0.34, -0.26],
+      [-0.24, 0.06],
+      [0.46, 0.12],
+      [0.08, -0.18],
+      [-0.38, -0.12],
     ];
     for (const [ox, oy] of spots) {
-      px(ctx, baseX + ox * canopyR, cy + oy * canopyR, 3, 2, accent);
+      px(ctx, baseX + ox * canopyR, cy + oy * canopyR, 3, 3, palette.accentColor);
     }
   }
 }
 
-function drawExteriorThroughWindow(
+function drawExteriorThroughIsometricWindow(
   ctx: CanvasRenderingContext2D,
   input: DioramaSceneInput,
+  clock: DioramaClockState,
   palette: SeasonPalette,
   lighting: LightingSample,
 ): void {
   const win = ROOM_WINDOW_RECT;
-  // Distant hills
-  const hillFar = lighting.nightFactor > 0.55 ? '#242B30' : '#536259';
-  const hillNear = lighting.nightFactor > 0.55 ? '#1B2222' : '#3E4F45';
-  const groundColor =
+  ctx.save();
+  ctx.beginPath();
+  ROOM_WINDOW_POLY.forEach(([x, y], idx) => {
+    if (idx === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.clip();
+
+  drawSkyAndCelestial(ctx, win, lighting, clock.elapsedSec, clock.reducedMotion);
+
+  const hillFar = lighting.nightFactor > 0.55 ? '#22292E' : '#53645B';
+  const hillNear =
     palette.season === 'winter'
       ? lighting.nightFactor > 0.55
-        ? '#596775'
+        ? '#586775'
         : '#CBD4DA'
-      : hillNear;
+      : lighting.nightFactor > 0.55
+        ? '#1A2221'
+        : '#3C4D43';
 
-  px(ctx, win.x, win.y + 56, win.w, 34, hillFar);
-  px(ctx, win.x + 14, win.y + 51, 52, 8, hillFar);
-  px(ctx, win.x + 76, win.y + 53, 48, 8, hillFar);
-  px(ctx, win.x, win.y + 68, win.w, 22, groundColor);
+  px(ctx, win.x, win.y + 72, win.w, 60, hillFar);
+  px(ctx, win.x + 8, win.y + 66, 40, 10, hillFar);
+  px(ctx, win.x + 54, win.y + 68, 38, 10, hillFar);
+  px(ctx, win.x, win.y + 88, win.w, 46, hillNear);
 
-  // Distant village rooftops + night windows
-  const houses: readonly { x: number; w: number; h: number }[] = [
-    { x: win.x + 8, w: 18, h: 14 },
-    { x: win.x + 28, w: 14, h: 11 },
-    { x: win.x + 98, w: 20, h: 15 },
+  // Distant village rooftops + auto-igniting night windows
+  const roofCol = lighting.nightFactor > 0.5 ? '#191D22' : '#4A4346';
+  const houses = [
+    { x: win.x + 8, y: win.y + 78, w: 18, h: 18 },
+    { x: win.x + 30, y: win.y + 82, w: 15, h: 15 },
   ];
-  const roofColor = lighting.nightFactor > 0.5 ? '#1B1F24' : '#4A4346';
   for (const h of houses) {
-    px(ctx, h.x, win.y + 68 - h.h, h.w, h.h, roofColor);
+    px(ctx, h.x, h.y, h.w, h.h, roofCol);
     if (lighting.lampGlow > 0.05) {
-      const winGlow = `rgba(242, 204, 128, ${(lighting.lampGlow * 0.92).toFixed(3)})`;
-      px(ctx, h.x + 4, win.y + 68 - h.h + 4, 3, 3, winGlow);
-      px(ctx, h.x + h.w - 7, win.y + 68 - h.h + 4, 3, 3, winGlow);
+      const g = `rgba(244, 206, 130, ${(lighting.lampGlow * 0.94).toFixed(3)})`;
+      px(ctx, h.x + 3, h.y + 4, 3, 3, g);
+      px(ctx, h.x + h.w - 6, h.y + 4, 3, 3, g);
     }
   }
 
-  // Distant streetlamp along road
-  const lampX = win.x + 56;
-  const lampY = win.y + 56;
-  px(ctx, lampX, lampY, 1, 14, '#2A2F33');
-  px(ctx, lampX - 1, lampY, 3, 2, '#3B4246');
+  // Distant glowing streetlamp
+  const lx = win.x + 48;
+  const ly = win.y + 76;
+  px(ctx, lx, ly, 2, 16, '#272C30');
   if (lighting.lampGlow > 0.05) {
-    px(
-      ctx,
-      lampX - 4,
-      lampY - 2,
-      9,
-      8,
-      `rgba(240, 198, 122, ${(lighting.lampGlow * 0.25).toFixed(3)})`,
-    );
-    px(
-      ctx,
-      lampX - 1,
-      lampY + 1,
-      3,
-      2,
-      `rgba(255, 226, 156, ${(lighting.lampGlow * 0.95).toFixed(3)})`,
-    );
+    px(ctx, lx - 5, ly - 3, 11, 9, `rgba(244, 200, 122, ${(lighting.lampGlow * 0.28).toFixed(3)})`);
+    px(ctx, lx - 1, ly, 4, 3, `rgba(255, 228, 160, ${(lighting.lampGlow * 0.95).toFixed(3)})`);
   }
 
-  // Iconic growing tree outside window (right-center of window view)
-  drawGrowingTree(
-    ctx,
-    win.x + 82,
-    win.y + 84,
-    input.treeGrowthStage,
-    palette,
-    lighting,
-  );
+  drawGrowingTree(ctx, win.x + 66, win.y + 112, input.treeGrowthStage, palette, lighting);
+
+  ctx.restore();
 }
 
-function drawRoomBaseAndSeasonalInterior(
-  ctx: CanvasRenderingContext2D,
-  season: SeasonCycleName,
-  lighting: LightingSample,
-  elapsedSec: number,
-  reducedMotion: boolean,
-  stormy: boolean,
-): void {
-  const win = ROOM_WINDOW_RECT;
-
-  // Back plaster wall around window
-  const wallBase = '#CFC2A3';
-  const wallShade = '#B8A889';
-  const wainscot = '#7E604A';
-  const floorBase = '#6F523E';
-  const floorPlank = '#5B4231';
-
-  // Top & side walls
-  px(ctx, 0, 0, DIORAMA_WIDTH, win.y, wallBase);
-  px(ctx, 0, win.y, win.x, 102, wallBase);
-  px(ctx, win.x + win.w, win.y, DIORAMA_WIDTH - (win.x + win.w), 102, wallBase);
-  px(ctx, win.x, win.y + win.h, win.w, 12, wallShade);
-
-  // Subtle vertical corner shading (Hopper quietness)
-  px(ctx, 0, 0, 16, 122, 'rgba(30, 36, 35, 0.14)');
-  px(ctx, DIORAMA_WIDTH - 14, 0, 14, 122, 'rgba(30, 36, 35, 0.14)');
-
-  // Wainscoting & timber floor
-  px(ctx, 0, 118, DIORAMA_WIDTH, 10, wainscot);
-  px(ctx, 0, 118, DIORAMA_WIDTH, 2, '#997458');
-  px(ctx, 0, 128, DIORAMA_WIDTH, 52, floorBase);
-  for (let fy = 136; fy < 180; fy += 10) {
-    px(ctx, 0, fy, DIORAMA_WIDTH, 1, floorPlank);
-  }
-
-  // Window casing, mullions, sill
-  px(ctx, win.x - 4, win.y - 4, win.w + 8, 4, '#5A4334');
-  px(ctx, win.x - 4, win.y, 4, win.h, '#5A4334');
-  px(ctx, win.x + win.w, win.y, 4, win.h, '#5A4334');
-  px(ctx, win.x - 6, win.y + win.h, win.w + 12, 5, '#8A674E');
-  px(ctx, win.x - 6, win.y + win.h + 5, win.w + 12, 2, '#4A362A');
-  // Window mullion bars
-  px(ctx, win.x + Math.floor(win.w / 2) - 1, win.y, 2, win.h, '#5A4334');
-  px(ctx, win.x, win.y + 42, win.w, 2, '#5A4334');
-
-  // Left wall shelf (slot_1) & bookshelf (slot_2)
-  px(ctx, 24, 66, 44, 4, '#6A4E3B');
-  px(ctx, 28, 70, 4, 4, '#4A362A');
-  px(ctx, 60, 70, 4, 4, '#4A362A');
-
-  px(ctx, 20, 74, 54, 44, '#5A4334');
-  px(ctx, 23, 77, 48, 17, '#3D2E25');
-  px(ctx, 23, 97, 48, 18, '#3D2E25');
-  // Background filler books on lower shelf
-  const bgBooks = ['#66765B', '#997458', '#61536E', '#A6A47D', '#34473D'];
-  bgBooks.forEach((col, i) => {
-    px(ctx, 26 + i * 7, 100 + (i % 2), 5, 14 - (i % 2), col);
-  });
-
-  // Right study desk (holds slot_4, slot_6, desk lamp, desk calendar)
-  px(ctx, 188, 132, 118, 6, '#8D6A50');
-  px(ctx, 188, 138, 118, 3, '#5A4334');
-  px(ctx, 194, 141, 6, 30, '#5A4334');
-  px(ctx, 294, 141, 6, 30, '#5A4334');
-
-  // Brass desk lamp on far right-back of desk (auto-ignites at dusk)
-  px(ctx, 264, 128, 12, 4, '#4D463B');
-  px(ctx, 269, 108, 2, 20, '#997458');
-  px(ctx, 261, 102, 16, 7, '#34473D');
-  if (lighting.lampGlow > 0.04) {
-    px(
-      ctx,
-      263,
-      109,
-      12,
-      2,
-      `rgba(255, 224, 152, ${(lighting.lampGlow * 0.95).toFixed(3)})`,
-    );
-  }
-
-  // Seasonal interior details
-  if (season === 'spring') {
-    // Swaying left window curtain + petals on sill
-    const sway = reducedMotion ? 0 : Math.round(Math.sin(elapsedSec * 1.8) * 2);
-    px(ctx, win.x, win.y, 12 + sway, 68, 'rgba(233, 223, 200, 0.78)');
-    px(ctx, win.x + 2, win.y + 68, 10 + sway * 1.4, 22, 'rgba(233, 223, 200, 0.65)');
-    px(ctx, win.x + 22, win.y + win.h - 2, 3, 2, '#E5C5C0');
-    px(ctx, win.x + 96, win.y + win.h - 1, 2, 2, '#E5C5C0');
-  } else if (season === 'summer') {
-    // Floor fan near right-front corner (slowly turning blades) + raindrops if stormy
-    px(ctx, 12, 142, 14, 3, '#34473D');
-    px(ctx, 18, 130, 2, 12, '#5D6B63');
-    px(ctx, 11, 118, 16, 14, '#34473D');
-    px(ctx, 13, 120, 12, 10, '#A6A47D');
-    const bladeFrame = reducedMotion ? 0 : Math.floor(elapsedSec * 6) % 2;
-    if (bladeFrame === 0) {
-      px(ctx, 18, 121, 2, 8, '#1E2423');
-      px(ctx, 15, 124, 8, 2, '#1E2423');
-    } else {
-      px(ctx, 15, 122, 8, 6, '#34473D');
-    }
-    if (stormy) {
-      // Raindrops gliding down windowpane
-      for (let i = 0; i < 9; i++) {
-        const rx = win.x + 10 + ((i * 15) % (win.w - 16));
-        const ry =
-          win.y +
-          (((i * 21) + (reducedMotion ? 0 : elapsedSec * 18)) % (win.h - 8));
-        px(ctx, rx, ry, 1, 4, 'rgba(205, 220, 230, 0.55)');
-      }
-    }
-  } else if (season === 'autumn') {
-    // Warm ceramic mug & dried leaf on window sill
-    px(ctx, win.x + 12, win.y + win.h - 7, 7, 7, '#997458');
-    px(ctx, win.x + 19, win.y + win.h - 5, 2, 3, '#997458');
-    px(ctx, win.x + 26, win.y + win.h - 2, 4, 2, '#B8694B');
-  } else if (season === 'winter') {
-    // Faint frost along window corners + snow on outer sill + steaming teacup
-    px(ctx, win.x, win.y, 12, 6, 'rgba(220, 232, 240, 0.35)');
-    px(ctx, win.x, win.y, 6, 14, 'rgba(220, 232, 240, 0.35)');
-    px(ctx, win.x + win.w - 12, win.y, 12, 6, 'rgba(220, 232, 240, 0.35)');
-    px(ctx, win.x + win.w - 6, win.y, 6, 14, 'rgba(220, 232, 240, 0.35)');
-    // Snow resting on outer sill
-    px(ctx, win.x + 2, win.y + win.h - 3, win.w - 4, 3, '#DCE2E6');
-    // Steaming cup on sill
-    px(ctx, win.x + 14, win.y + win.h - 7, 7, 6, '#E9DFC8');
-    const steamOffset = reducedMotion ? 0 : Math.floor(elapsedSec * 3) % 4;
-    px(ctx, win.x + 16, win.y + win.h - 11 - steamOffset, 1, 3, 'rgba(233, 223, 200, 0.6)');
-    px(ctx, win.x + 19, win.y + win.h - 13 - (steamOffset % 3), 1, 3, 'rgba(233, 223, 200, 0.5)');
-  }
-}
-
-function drawPropSprite(
-  ctx: CanvasRenderingContext2D,
-  prop: RoomPropState,
-  highlighted: boolean,
-): void {
-  const hb = PROP_SLOT_HITBOXES_BY_ID[prop.slotId];
-  const { x, y, w, h } = hb.rect;
-
-  if (highlighted) {
-    // Crisp square Jazz Blue inspection frame (never rounded)
-    px(ctx, x - 1, y - 1, w + 2, 1, '#002B72');
-    px(ctx, x - 1, y + h, w + 2, 1, '#002B72');
-    px(ctx, x - 1, y, 1, h, '#002B72');
-    px(ctx, x + w, y, 1, h, '#002B72');
-    px(ctx, x, y, w, h, 'rgba(233, 223, 200, 0.16)');
-  }
-
-  switch (prop.propId) {
-    // Slot 1 — 8yo wall/shelf
-    case 'prop_01_a': // Brass gear
-      px(ctx, x + 11, y + 10, 12, 12, '#C8A258');
-      px(ctx, x + 15, y + 14, 4, 4, '#5A4334');
-      px(ctx, x + 15, y + 8, 4, 16, '#C8A258');
-      px(ctx, x + 9, y + 14, 16, 4, '#C8A258');
-      break;
-    case 'prop_01_b': // Dried herb bundle
-      px(ctx, x + 14, y + 4, 6, 18, '#66765B');
-      px(ctx, x + 12, y + 10, 10, 12, '#34473D');
-      px(ctx, x + 14, y + 9, 6, 2, '#D6C5A0');
-      break;
-    case 'prop_01_c': // Charcoal sketch postcard
-      px(ctx, x + 6, y + 6, 22, 16, '#E9DFC8');
-      px(ctx, x + 8, y + 15, 18, 5, '#66765B');
-      px(ctx, x + 10, y + 9, 10, 4, '#61536E');
-      break;
-    case 'prop_01_d': // Flour wooden spoon
-      px(ctx, x + 15, y + 6, 3, 18, '#997458');
-      px(ctx, x + 12, y + 4, 9, 7, '#D6C5A0');
-      break;
-
-    // Slot 2 — 10yo bookshelf
-    case 'prop_02_a': // Indigo star atlas
-      px(ctx, x + 6, y + 3, 12, 16, '#1E314F');
-      px(ctx, x + 10, y + 6, 2, 2, '#E9DFC8');
-      px(ctx, x + 13, y + 11, 2, 2, '#E9DFC8');
-      break;
-    case 'prop_02_b': // Cloth cabin journal
-      px(ctx, x + 8, y + 3, 12, 16, '#D6C5A0');
-      px(ctx, x + 11, y + 6, 6, 3, '#66765B');
-      px(ctx, x + 14, y + 18, 2, 4, '#997458');
-      break;
-    case 'prop_02_c': // Curious tales
-      px(ctx, x + 10, y + 4, 11, 15, '#D4A857');
-      px(ctx, x + 14, y + 7, 3, 5, '#1E2423');
-      px(ctx, x + 15, y + 14, 2, 2, '#1E2423');
-      break;
-    case 'prop_02_d': // Market voices interview book
-      px(ctx, x + 6, y + 2, 14, 17, '#7B4E42');
-      px(ctx, x + 20, y + 6, 3, 2, '#E9DFC8');
-      px(ctx, x + 20, y + 11, 3, 2, '#A6A47D');
-      break;
-
-    // Slot 3 — 12yo hobby (window/floor)
-    case 'prop_03_a': // Terracotta pot & watering can
-      px(ctx, x + 8, y + 22, 12, 12, '#A6634B');
-      px(ctx, x + 6, y + 20, 16, 3, '#B87258');
-      px(ctx, x + 10, y + 10, 8, 10, '#66765B');
-      px(ctx, x + 24, y + 24, 10, 10, '#6E7F85');
-      px(ctx, x + 20, y + 26, 4, 2, '#6E7F85');
-      break;
-    case 'prop_03_b': // Acoustic guitar
-      px(ctx, x + 16, y + 4, 4, 16, '#5A4334');
-      px(ctx, x + 11, y + 18, 14, 18, '#B37B4E');
-      px(ctx, x + 15, y + 23, 6, 6, '#3D2B1F');
-      break;
-    case 'prop_03_c': // Observation notebook on stool
-      px(ctx, x + 8, y + 22, 22, 14, '#7E604A');
-      px(ctx, x + 11, y + 16, 16, 7, '#E9DFC8');
-      px(ctx, x + 24, y + 14, 8, 2, '#D4A857');
-      break;
-    case 'prop_03_d': // Hand-drawn boardgame roll
-      px(ctx, x + 6, y + 20, 28, 14, '#E9DFC8');
-      px(ctx, x + 9, y + 23, 6, 4, '#66765B');
-      px(ctx, x + 17, y + 23, 6, 4, '#997458');
-      px(ctx, x + 25, y + 27, 6, 4, '#61536E');
-      break;
-
-    // Slot 4 — 14yo vacation keepsake (desk corner)
-    case 'prop_04_a': // Pinecones on dish
-      px(ctx, x + 6, y + 15, 20, 4, '#D6C5A0');
-      px(ctx, x + 10, y + 9, 6, 7, '#6E4C36');
-      px(ctx, x + 17, y + 10, 5, 6, '#855A3E');
-      break;
-    case 'prop_04_b': // Train ticket
-      px(ctx, x + 8, y + 11, 18, 8, '#E9DFC8');
-      px(ctx, x + 10, y + 13, 14, 2, '#61536E');
-      px(ctx, x + 10, y + 16, 8, 1, '#997458');
-      break;
-    case 'prop_04_c': // Library card
-      px(ctx, x + 9, y + 9, 16, 11, '#E6D6B3');
-      px(ctx, x + 11, y + 11, 12, 2, '#34473D');
-      px(ctx, x + 11, y + 15, 5, 3, '#A65A48');
-      break;
-    case 'prop_04_d': // Thank-you note
-      px(ctx, x + 10, y + 8, 14, 12, '#EFE6D2');
-      px(ctx, x + 12, y + 11, 10, 1, '#6F6F6F');
-      px(ctx, x + 12, y + 14, 8, 1, '#6F6F6F');
-      break;
-
-    // Slot 5 — 16yo wall note/poster
-    case 'prop_05_a': // Chalk proof memo card
-      px(ctx, x + 8, y + 6, 26, 20, '#34473D');
-      px(ctx, x + 11, y + 10, 14, 2, '#E9DFC8');
-      px(ctx, x + 11, y + 15, 18, 2, '#D6C5A0');
-      px(ctx, x + 20, y + 4, 2, 2, '#A65A48');
-      break;
-    case 'prop_05_b': // Faded jazz poster
-      px(ctx, x + 8, y + 4, 24, 28, '#262930');
-      px(ctx, x + 11, y + 8, 18, 3, '#D6C5A0');
-      px(ctx, x + 14, y + 14, 12, 12, '#997458');
-      break;
-    case 'prop_05_c': // Newspaper clipping
-      px(ctx, x + 7, y + 7, 26, 20, '#E2DAC6');
-      px(ctx, x + 10, y + 10, 20, 3, '#1E2423');
-      px(ctx, x + 10, y + 15, 16, 2, '#6F6F6F');
-      px(ctx, x + 10, y + 19, 18, 2, '#6F6F6F');
-      break;
-    case 'prop_05_d': // Wooden carpenter ruler
-      px(ctx, x + 16, y + 4, 7, 28, '#B88C5A');
-      for (let ry = 8; ry < 30; ry += 4) {
-        px(ctx, x + 16, y + ry, 3, 1, '#4A362A');
-      }
-      break;
-
-    // Slot 6 — 18yo desk top
-    case 'prop_06_a': // Barley tea cup
-      px(ctx, x + 12, y + 12, 12, 10, '#8A674E');
-      px(ctx, x + 14, y + 13, 8, 2, '#D4A857');
-      break;
-    case 'prop_06_b': // Folded letter envelope
-      px(ctx, x + 8, y + 13, 22, 10, '#E9DFC8');
-      px(ctx, x + 8, y + 13, 22, 2, '#B8A889');
-      px(ctx, x + 17, y + 16, 4, 3, '#997458');
-      break;
-    case 'prop_06_c': // Underlined notebook
-      px(ctx, x + 6, y + 11, 26, 13, '#EFE8D8');
-      px(ctx, x + 18, y + 11, 2, 13, '#B8A889');
-      px(ctx, x + 9, y + 15, 7, 1, '#B84A39');
-      px(ctx, x + 22, y + 18, 7, 1, '#B84A39');
-      break;
-    case 'prop_06_d': // Soup bowl & wooden spoon
-      px(ctx, x + 10, y + 14, 16, 9, '#D6C5A0');
-      px(ctx, x + 12, y + 15, 12, 3, '#C98A54');
-      px(ctx, x + 26, y + 16, 8, 2, '#997458');
-      break;
-
+/**
+ * Layer 5: Grounded 4-stage growing virtual child powered by bespoke PixelLab pose sprites.
+ *
+ * - Strictly ZERO vertical floating bob and ZERO walking/sliding animation.
+ * - Quietly changes position between seated sofa reading, seated desk writing,
+ *   window gazing, and bookshelf browsing like passing moments in a living study.
+ */
+function selectCharacterSpriteKey(
+  growthStage: 0 | 1 | 2 | 3,
+  pose: CharacterMotionSample['pose'],
+): DioramaSpriteKey {
+  const isAdult = growthStage >= 2;
+  switch (pose) {
+    case 'sofa_read':
+      return isAdult ? 'char_sit_read_adult' : 'char_sit_read_child';
+    case 'desk_write':
+      return isAdult ? 'char_sit_desk_adult' : 'char_sit_desk_child';
+    case 'window_gaze':
+    case 'bookshelf_browse':
+      return isAdult ? 'char_back_window_adult' : 'char_back_window_child';
+    case 'stand_calm':
     default:
-      px(ctx, x + 10, y + 10, 12, 12, '#D6C5A0');
+      return `char_stage_${growthStage}`;
   }
 }
+
+interface CharacterSpriteMetrics {
+  readonly w: number;
+  readonly h: number;
+  /** Visible non-transparent figure height (bottom of shoes to crown of hair, ignoring top padding) */
+  readonly contentH: number;
+  /** Horizontal pixel center of shoes/hips in native sprite coordinates */
+  readonly anchorX: number;
+}
+
+const CHARACTER_SPRITE_METRICS: Partial<Record<DioramaSpriteKey, CharacterSpriteMetrics>> = {
+  char_back_window_child: { w: 48, h: 64, contentH: 53, anchorX: 24.8 },
+  char_back_window_adult: { w: 54, h: 70, contentH: 62, anchorX: 28.9 },
+  char_sit_read_child: { w: 48, h: 56, contentH: 38, anchorX: 24.5 },
+  char_sit_read_adult: { w: 52, h: 60, contentH: 57, anchorX: 28.5 },
+  char_sit_desk_child: { w: 48, h: 56, contentH: 47, anchorX: 26.5 },
+  char_sit_desk_adult: { w: 52, h: 60, contentH: 50, anchorX: 27.5 },
+  char_stage_0: { w: 48, h: 64, contentH: 58, anchorX: 21.5 },
+  char_stage_1: { w: 48, h: 64, contentH: 60, anchorX: 21.5 },
+  char_stage_2: { w: 48, h: 64, contentH: 59, anchorX: 24.1 },
+  char_stage_3: { w: 56, h: 72, contentH: 65, anchorX: 25.0 },
+};
+
+/**
+ * Target visible figure heights per growth stage so head & body scale stay anatomically
+ * consistent across EVERY room station (sofa, window, bookshelf, desk) with zero size jumps!
+ */
+const TARGET_VISIBLE_HEIGHT: readonly {
+  readonly stand: number;
+  readonly sitRead: number;
+  readonly sitDesk: number;
+}[] = [
+  { stand: 46, sitRead: 37, sitDesk: 37 }, // Stage 0: 8–10yo child
+  { stand: 50, sitRead: 40, sitDesk: 40 }, // Stage 1: 12–14yo teen
+  { stand: 56, sitRead: 50, sitDesk: 45 }, // Stage 2: 16–24yo youth
+  { stand: 60, sitRead: 53, sitDesk: 48 }, // Stage 3: 30yo adult philosopher
+];
 
 function drawCharacter(
   ctx: CanvasRenderingContext2D,
   growthStage: 0 | 1 | 2 | 3,
+  motion: CharacterMotionSample,
   palette: SeasonPalette,
   lighting: LightingSample,
-  elapsedSec: number,
-  reducedMotion: boolean,
 ): void {
-  const anchor = CHARACTER_ANCHOR_RECT;
-  const cx = anchor.x + 22;
-  const feetY = anchor.y + 60;
+  const cx = Math.round(motion.screenX);
+  // Natural seated cushion elevation at the study desk so forearms & pen rest clearly above the blotter
+  // while legs stay tucked cleanly behind the foreground desk plate
+  const deskSeatLift = motion.pose === 'desk_write' ? (growthStage <= 1 ? 6 : 3) : 0;
+  const feetY = Math.round(motion.screenY - deskSeatLift);
 
-  // Height & proportion grow visibly across 4 life stages (8yo -> 30yo)
-  const bodyH = [14, 18, 22, 24][growthStage]!;
-  const legH = [10, 13, 16, 18][growthStage]!;
-  const headR = [6, 6, 7, 7][growthStage]!;
-  const shoulderW = [12, 14, 16, 18][growthStage]!;
+  ctx.save();
+  ctx.globalAlpha = motion.fadeAlpha;
 
-  const breathe = reducedMotion ? 0 : Math.round(Math.sin(elapsedSec * 2.1) * 0.6);
-  const isNight = lighting.nightFactor > 0.56;
-
-  // Wooden chair behind character
-  px(ctx, cx - 12, feetY - 22, 4, 22, '#5A4334');
-  px(ctx, cx - 12, feetY - 12, 20, 3, '#7E604A');
-  px(ctx, cx + 6, feetY - 12, 3, 12, '#5A4334');
-
-  // Legs / trousers
-  px(ctx, cx - 5, feetY - legH, 10, legH, '#2D3436');
-
-  // Torso (seasonal outfit)
-  const torsoTop = feetY - legH - bodyH + breathe;
-  px(ctx, cx - Math.floor(shoulderW / 2), torsoTop, shoulderW, bodyH, palette.outfitPrimary);
-  px(
-    ctx,
-    cx - Math.floor(shoulderW / 2) + 2,
-    torsoTop + 2,
-    shoulderW - 4,
-    Math.floor(bodyH * 0.45),
-    palette.outfitSecondary,
-  );
-
-  // Head & hair
-  const headTop = torsoTop - headR * 2 + 1;
-  px(ctx, cx - headR, headTop, headR * 2, headR * 2, '#E2C3A3');
-  px(ctx, cx - headR, headTop - 1, headR * 2, 5, '#2A2523');
-  px(ctx, cx - headR, headTop + 2, 3, 5, '#2A2523');
-
-  // Day posture (looking toward window / holding open book) vs Night posture (writing at desk)
-  if (isNight) {
-    // Leaning slightly right toward the desk lamp
-    px(ctx, cx + 5, torsoTop + 5, 11, 3, palette.outfitPrimary);
-    px(ctx, cx + 14, torsoTop + 6, 3, 2, '#E2C3A3');
-  } else {
-    // Open book in hands during daytime
-    px(ctx, cx - 10, torsoTop + 6, 9, 5, '#E9DFC8');
-    px(ctx, cx - 6, torsoTop + 6, 1, 5, '#997458');
+  // Grounded elliptical floor contact shadow (omitted at desk_write where legs tuck under table)
+  if (motion.pose !== 'desk_write') {
+    ctx.fillStyle = motion.isSeated ? 'rgba(14, 15, 16, 0.28)' : 'rgba(14, 15, 16, 0.36)';
+    ctx.beginPath();
+    ctx.ellipse(
+      cx + (motion.isSeated ? 2 : 0),
+      feetY - 1,
+      motion.isSeated ? 9 : 11,
+      motion.isSeated ? 4 : 5,
+      0,
+      0,
+      Math.PI * 2,
+    );
+    ctx.fill();
   }
+
+  const spriteKey = selectCharacterSpriteKey(growthStage, motion.pose);
+  const sprite = getLoadedSprite(spriteKey);
+
+  if (sprite) {
+    const metrics = CHARACTER_SPRITE_METRICS[spriteKey] ?? {
+      w: sprite.naturalWidth || 48,
+      h: sprite.naturalHeight || 64,
+      contentH: sprite.naturalHeight || 56,
+      anchorX: (sprite.naturalWidth || 48) / 2,
+    };
+    const targets = TARGET_VISIBLE_HEIGHT[growthStage]!;
+    const targetH =
+      motion.pose === 'sofa_read'
+        ? targets.sitRead
+        : motion.pose === 'desk_write'
+          ? targets.sitDesk
+          : targets.stand;
+
+    // Strict UNIFORM scale factor calibrated to actual visible figure height (zero squash/stretch or size jumps!)
+    const scale = targetH / metrics.contentH;
+    const dw = Math.round(metrics.w * scale);
+    const dh = Math.round(metrics.h * scale);
+    const anchorOffsetX = Math.round(metrics.anchorX * scale);
+    const drawY = Math.round(feetY - dh);
+
+    ctx.imageSmoothingEnabled = false;
+    ctx.translate(cx, 0);
+    if (motion.flipX) {
+      ctx.scale(-1, 1);
+    }
+
+    ctx.drawImage(sprite, -anchorOffsetX, drawY, dw, dh);
+
+    // Quiet micro-gesture life cues while seated (subtle page turn glint / gentle pen stroke)
+    if (motion.pose === 'sofa_read' && motion.gesturePulse > 0.84) {
+      px(ctx, 4, drawY + Math.round(dh * 0.48), 3, 2, 'rgba(245, 240, 224, 0.85)');
+    } else if (motion.pose === 'desk_write') {
+      const penShift = motion.gesturePulse > 0.5 ? 1 : 0;
+      px(ctx, Math.round(dw * 0.16) + penShift, drawY + Math.round(dh * 0.52), 2, 1, '#2B241E');
+    }
+
+    ctx.restore();
+    return;
+  }
+
+  // Crisp grounded fallback silhouette if running in headless test / pre-load frame
+  const bodyH = [16, 20, 24, 28][growthStage]!;
+  const legH = motion.isSeated ? [8, 10, 12, 14][growthStage]! : [12, 15, 18, 20][growthStage]!;
+  const headW = [14, 15, 16, 16][growthStage]!;
+  const headH = [13, 13, 14, 14][growthStage]!;
+  const shoulderW = [16, 18, 20, 22][growthStage]!;
+  const torsoTop = feetY - legH - bodyH;
+
+  px(ctx, cx - 6, feetY - legH, 5, legH, '#2B3135');
+  px(ctx, cx + 1, feetY - legH, 5, legH, '#23282C');
+  px(ctx, cx - Math.floor(shoulderW / 2), torsoTop, shoulderW, bodyH, palette.outfitPrimary);
+  px(ctx, cx - Math.floor(headW / 2), torsoTop - headH, headW, headH, '#DFBE9D');
+  px(ctx, cx - Math.floor(headW / 2) - 1, torsoTop - headH - 2, headW + 2, 5, '#241F1E');
+  if (lighting.nightFactor <= 0.56 && motion.pose === 'sofa_read') {
+    px(ctx, cx - 2, torsoTop + 7, 10, 7, '#E9DFC8');
+  }
+  ctx.restore();
 }
 
+/**
+ * Layer 6: Simultaneous Edward Hopper dynamic lighting —
+ * angled isometric sunbeam + ambient day/night multiply + 3 warm room lamps + seasonal Christmas/candle glow!
+ */
 function drawDynamicLighting(
   ctx: CanvasRenderingContext2D,
   lighting: LightingSample,
+  isRoom: boolean,
+  season: SeasonCycleName,
+  elapsedSec: number,
+  reducedMotion: boolean,
 ): void {
-  const win = ROOM_WINDOW_RECT;
-
-  // 1. Angled window light shaft gliding across wall & floor during day
-  if (lighting.sunbeamAlpha > 0.02) {
+  if (isRoom && lighting.sunbeamAlpha > 0.02) {
+    const shift = Math.round(lighting.sunbeamSkewPx * 0.95);
+    const wBL = isoPoint(0, 0.76, 0.28);
+    const wBR = isoPoint(0, 0.22, 0.28);
     ctx.save();
-    ctx.fillStyle = rgbToCss(lighting.sunbeamColor, lighting.sunbeamAlpha);
+    ctx.fillStyle = rgbToCss(lighting.sunbeamColor, lighting.sunbeamAlpha * 0.92);
     ctx.beginPath();
-    ctx.moveTo(win.x, win.y + win.h);
-    ctx.lineTo(win.x + win.w, win.y + win.h);
-    ctx.lineTo(win.x + win.w + lighting.sunbeamSkewPx, DIORAMA_HEIGHT);
-    ctx.lineTo(win.x + lighting.sunbeamSkewPx, DIORAMA_HEIGHT);
+    ctx.moveTo(wBL[0], wBL[1]);
+    ctx.lineTo(wBR[0], wBR[1]);
+    ctx.lineTo(wBR[0] + 96 + shift, wBR[1] + 74);
+    ctx.lineTo(wBL[0] + 82 + shift, wBL[1] + 64);
     ctx.closePath();
     ctx.fill();
     ctx.restore();
   }
 
-  // 2. Interior ambient color-temperature multiply tint
   ctx.save();
   ctx.globalCompositeOperation = 'multiply';
-  ctx.fillStyle = rgbToCss(lighting.interiorTint, lighting.interiorTintAlpha);
+  ctx.fillStyle = rgbToCss(lighting.interiorTint, lighting.interiorTintAlpha * 0.90);
   ctx.fillRect(0, 0, DIORAMA_WIDTH, DIORAMA_HEIGHT);
   ctx.restore();
 
-  // 3. Smooth dusk/night warm desk lamp emissive cone (additive lighter)
-  if (lighting.lampGlow > 0.02) {
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    const glow = lighting.lampGlow;
-    ctx.fillStyle = `rgba(244, 196, 118, ${(glow * 0.24).toFixed(3)})`;
-    ctx.beginPath();
-    ctx.moveTo(260, 108);
-    ctx.lineTo(278, 108);
-    ctx.lineTo(308, 152);
-    ctx.lineTo(205, 152);
-    ctx.closePath();
-    ctx.fill();
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
 
-    // Soft warm halo around shade
-    px(ctx, 250, 96, 38, 28, `rgba(244, 196, 118, ${(glow * 0.14).toFixed(3)})`);
-    ctx.restore();
+  if (lighting.lampGlow > 0.02) {
+    const g = lighting.lampGlow;
+    if (isRoom) {
+      // 1. Classical antique-brass floor reading lamp beside the reading armchair (`u: 0.16, v: 0.87`)
+      const floorLamp = isoPoint(0.16, 0.87, 0.44);
+      // 2. Emerald-shaded brass banker's table lamp on back-left corner of study table (`u: 0.535, v: 0.41`)
+      const tableLamp = isoPoint(0.535, 0.41, 0.34);
+
+      const drawLampHalo = (lx: number, ly: number, rX: number, rY: number, coneH: number) => {
+        ctx.fillStyle = `rgba(244, 196, 118, ${(g * 0.10).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(lx - 7, ly);
+        ctx.lineTo(lx + 7, ly);
+        ctx.lineTo(lx + rX * 0.76, ly + coneH);
+        ctx.lineTo(lx - rX * 0.76, ly + coneH);
+        ctx.closePath();
+        ctx.fill();
+        drawPixelHalo(ctx, lx, ly + Math.round(rY * 0.35), Math.round(rX * 0.92), Math.round(rY * 1.12), 244, 196, 118, g * 0.23);
+      };
+
+      drawLampHalo(floorLamp[0], floorLamp[1], 36, 28, 52);
+      drawLampHalo(tableLamp[0], tableLamp[1], 38, 26, 46);
+    } else {
+      const extLamp = isoPoint(0.60, 0.26, 0.45);
+      drawPixelHalo(ctx, extLamp[0], extLamp[1] + 6, 42, 36, 244, 196, 118, g * 0.28);
+    }
   }
+
+  // Restrained warm accent light pools: Winter European spruce fairy glow & Autumn beeswax taper candle
+  if (isRoom && season === 'winter') {
+    const treePos = isoPoint(0.86, 0.79, 0.0);
+    const glowStrength = 0.14 + lighting.lampGlow * 0.14;
+    const pulse = reducedMotion ? 1 : 0.92 + 0.08 * Math.sin(elapsedSec * 2.0);
+    drawPixelHalo(ctx, treePos[0], treePos[1] - 32, 32, 36, 255, 214, 136, glowStrength * pulse);
+  } else if (isRoom && season === 'autumn') {
+    const candleBase = isoPoint(0.89, 0.77, 0.16);
+    const flicker = reducedMotion ? 1 : 0.92 + 0.08 * Math.sin(elapsedSec * 4.8);
+    const glowStrength = (0.10 + lighting.lampGlow * 0.12) * flicker;
+    drawPixelHalo(ctx, candleBase[0], candleBase[1] - 17, 16, 16, 255, 198, 118, glowStrength);
+  }
+
+  ctx.restore();
 }
 
 function drawParticles(
@@ -664,295 +648,177 @@ function drawParticles(
   reducedMotion: boolean,
   fullExterior: boolean,
 ): void {
-  const bounds = fullExterior
-    ? { x: 0, y: 0, w: DIORAMA_WIDTH, h: DIORAMA_HEIGHT }
-    : ROOM_WINDOW_RECT;
   const t = reducedMotion ? 0 : elapsedSec;
 
-  const count = palette.isRainy ? 28 : 16;
-  for (let i = 0; i < count; i++) {
-    const seedX = (i * 37 + 13) % bounds.w;
-    const seedY = (i * 29 + 7) % bounds.h;
+  if (fullExterior) {
+    const count = palette.isRainy ? 34 : 24;
+    for (let i = 0; i < count; i++) {
+      const seedX = (i * 53 + 19) % DIORAMA_WIDTH;
+      const seedY = (i * 41 + 13) % DIORAMA_HEIGHT;
+      if (season === 'winter') {
+        const sx =
+          ((seedX + Math.sin(t * 0.9 + i) * 7) % DIORAMA_WIDTH + DIORAMA_WIDTH) % DIORAMA_WIDTH;
+        const sy = (seedY + t * 18) % DIORAMA_HEIGHT;
+        px(ctx, sx, sy, 3, 3, 'rgba(236, 240, 244, 0.88)');
+      } else {
+        const sx =
+          ((seedX + t * 14 + Math.sin(t * 1.3 + i) * 8) % DIORAMA_WIDTH + DIORAMA_WIDTH) %
+          DIORAMA_WIDTH;
+        const sy = (seedY + t * 20) % DIORAMA_HEIGHT;
+        px(ctx, sx, sy, 4, 3, palette.particleColor);
+      }
+    }
+    return;
+  }
 
+  const win = ROOM_WINDOW_RECT;
+  ctx.save();
+  ctx.beginPath();
+  ROOM_WINDOW_POLY.forEach(([x, y], idx) => {
+    if (idx === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.clip();
+
+  const count = palette.isRainy ? 24 : 16;
+  for (let i = 0; i < count; i++) {
+    const seedX = (i * 37 + 9) % win.w;
+    const seedY = (i * 29 + 7) % win.h;
     if (palette.isRainy) {
-      const rx = bounds.x + ((seedX - t * 28) % bounds.w + bounds.w) % bounds.w;
-      const ry = bounds.y + ((seedY + t * 92) % bounds.h);
-      px(ctx, rx, ry, 1, 6, 'rgba(182, 197, 206, 0.58)');
+      const rx = win.x + ((seedX - t * 32) % win.w + win.w) % win.w;
+      const ry = win.y + ((seedY + t * 120) % win.h);
+      px(ctx, rx, ry, 2, 7, 'rgba(182, 197, 206, 0.65)');
     } else if (season === 'spring' || season === 'autumn') {
       const driftX = Math.sin(t * 1.4 + i) * 6;
-      const pxX = bounds.x + ((seedX + t * 10 + driftX) % bounds.w + bounds.w) % bounds.w;
-      const pxY = bounds.y + ((seedY + t * 14) % bounds.h);
-      px(ctx, pxX, pxY, season === 'autumn' ? 3 : 2, 2, palette.particleColor);
+      const pxX = win.x + ((seedX + t * 12 + driftX) % win.w + win.w) % win.w;
+      const pxY = win.y + ((seedY + t * 16) % win.h);
+      px(ctx, pxX, pxY, season === 'autumn' ? 4 : 3, 3, palette.particleColor);
     } else if (season === 'winter') {
-      const swayX = Math.sin(t * 0.9 + i * 1.3) * 4;
-      const pxX = bounds.x + ((seedX + swayX) % bounds.w + bounds.w) % bounds.w;
-      const pxY = bounds.y + ((seedY + t * 12) % bounds.h);
-      px(ctx, pxX, pxY, 2, 2, 'rgba(236, 240, 244, 0.85)');
+      const swayX = Math.sin(t * 0.9 + i * 1.3) * 5;
+      const pxX = win.x + ((seedX + swayX) % win.w + win.w) % win.w;
+      const pxY = win.y + ((seedY + t * 15) % win.h);
+      px(ctx, pxX, pxY, 3, 3, 'rgba(236, 240, 244, 0.90)');
+    }
+  }
+  ctx.restore();
+
+  // Gentle snowflakes / petals drifting subtly outside the floating cutaway box in winter/spring
+  if (season === 'winter' || season === 'spring') {
+    for (let i = 0; i < 10; i++) {
+      const ox = ((i * 59 + 23 + Math.sin(t * 0.8 + i) * 8) % DIORAMA_WIDTH + DIORAMA_WIDTH) % DIORAMA_WIDTH;
+      const oy = (i * 37 + t * 12) % DIORAMA_HEIGHT;
+      // Only draw outside the inner room core for clean framing atmosphere
+      if (ox < 84 || ox > 396 || oy < 42) {
+        px(
+          ctx,
+          ox,
+          oy,
+          2,
+          2,
+          season === 'winter' ? 'rgba(236, 240, 244, 0.55)' : 'rgba(229, 197, 192, 0.55)',
+        );
+      }
     }
   }
 
   // Interior floating dust motes catching daytime window sunbeam
-  if (!fullExterior && lighting.sunbeamAlpha > 0.1) {
-    for (let i = 0; i < 8; i++) {
-      const mx = ROOM_WINDOW_RECT.x + 12 + ((i * 19 + t * 4) % (ROOM_WINDOW_RECT.w - 20));
-      const my =
-        ROOM_WINDOW_RECT.y + ROOM_WINDOW_RECT.h + 8 + ((i * 11 + Math.sin(t + i) * 5) % 44);
+  if (lighting.sunbeamAlpha > 0.1) {
+    for (let i = 0; i < 10; i++) {
+      const mx = 152 + ((i * 23 + t * 5) % 136);
+      const my = 160 + ((i * 13 + Math.sin(t + i) * 6) % 72);
       px(
         ctx,
         mx,
         my,
-        1,
-        1,
-        `rgba(233, 223, 200, ${(lighting.sunbeamAlpha * 1.4).toFixed(3)})`,
+        2,
+        2,
+        `rgba(233, 223, 200, ${(lighting.sunbeamAlpha * 1.35).toFixed(3)})`,
       );
     }
   }
 }
 
-function drawCompressedTimeCues(
-  ctx: CanvasRenderingContext2D,
-  clock: DioramaClockState,
-  season: SeasonCycleName,
-): void {
-  // 1. Wall clock (upper right)
-  const { x: cx, y: cy, radius: r } = WALL_CLOCK_CENTER;
-  px(ctx, cx - r, cy - r, r * 2, r * 2, '#4A362A');
-  px(ctx, cx - r + 2, cy - r + 2, (r - 2) * 2, (r - 2) * 2, '#E9DFC8');
-  px(ctx, cx, cy - r + 3, 1, 2, '#1E2423');
-  px(ctx, cx, cy + r - 5, 1, 2, '#1E2423');
-  px(ctx, cx - r + 3, cy, 2, 1, '#1E2423');
-  px(ctx, cx + r - 5, cy, 2, 1, '#1E2423');
-
-  const minuteAngle = clock.wallClockTurns * Math.PI * 2 - Math.PI / 2;
-  const hourAngle = (clock.wallClockTurns / 12) * Math.PI * 2 - Math.PI / 2;
-
-  // Pixel hands
-  const drawHand = (angle: number, len: number, color: string) => {
-    for (let step = 1; step <= len; step++) {
-      px(ctx, cx + Math.cos(angle) * step, cy + Math.sin(angle) * step, 1, 1, color);
-    }
-  };
-  drawHand(hourAngle, 5, '#1E2423');
-  drawHand(minuteAngle, 8, '#002B72');
-  px(ctx, cx, cy, 2, 2, '#1E2423');
-
-  // 2. Desk calendar (flips pages during leap)
-  const cal = DESK_CALENDAR_RECT;
-  const headerColor =
-    season === 'spring'
-      ? '#66765B'
-      : season === 'summer'
-        ? '#34473D'
-        : season === 'autumn'
-          ? '#997458'
-          : '#61536E';
-  px(ctx, cal.x, cal.y, cal.w, cal.h, '#4A362A');
-  px(ctx, cal.x + 2, cal.y + 2, cal.w - 4, 4, headerColor);
-  px(ctx, cal.x + 2, cal.y + 6, cal.w - 4, cal.h - 8, '#E9DFC8');
-  // Page flip visual cue during leap
-  if (clock.calendarFlipProgress > 0.05) {
-    const lift = Math.round(Math.sin(clock.calendarFlipProgress * Math.PI) * 7);
-    px(ctx, cal.x + 2, cal.y + 6 - lift, cal.w - 4, 5, '#F5F5F2');
-  }
-}
-
-function drawExteriorExpansionScene(
-  ctx: CanvasRenderingContext2D,
-  scene: 'exterior_vacation' | 'exterior_world',
-  input: DioramaSceneInput,
-  clock: DioramaClockState,
-  season: SeasonCycleName,
-  palette: SeasonPalette,
-  lighting: LightingSample,
-): void {
-  const full = { x: 0, y: 0, w: DIORAMA_WIDTH, h: DIORAMA_HEIGHT };
-  // Layer 1: Sky & Celestial
-  drawSkyAndCelestial(ctx, full, lighting, clock.elapsedSec, clock.reducedMotion);
-
-  // Layer 2: Wide Exterior Landscape
-  if (scene === 'exterior_vacation') {
-    // 14yo Winter Vacation — Snowy train platform / quiet village hills
-    const snowFar = lighting.nightFactor > 0.55 ? '#485563' : '#BCC8D0';
-    const snowNear = lighting.nightFactor > 0.55 ? '#617080' : '#DCE2E6';
-    px(ctx, 0, 96, DIORAMA_WIDTH, 34, snowFar);
-    px(ctx, 0, 118, DIORAMA_WIDTH, 62, snowNear);
-
-    // Distant station shelter
-    px(ctx, 32, 86, 86, 36, lighting.nightFactor > 0.55 ? '#262C33' : '#5A4A42');
-    px(ctx, 26, 82, 98, 6, '#DCE2E6');
-    if (lighting.lampGlow > 0.05) {
-      px(
-        ctx,
-        46,
-        98,
-        18,
-        12,
-        `rgba(244, 206, 130, ${(lighting.lampGlow * 0.92).toFixed(3)})`,
-      );
-      px(
-        ctx,
-        82,
-        98,
-        18,
-        12,
-        `rgba(244, 206, 130, ${(lighting.lampGlow * 0.92).toFixed(3)})`,
-      );
-    }
-
-    // Platform streetlamps
-    for (const lx of [152, 248]) {
-      px(ctx, lx, 84, 2, 42, '#2B3136');
-      px(ctx, lx - 3, 82, 8, 3, '#3E464D');
-      if (lighting.lampGlow > 0.05) {
-        px(
-          ctx,
-          lx - 10,
-          84,
-          22,
-          20,
-          `rgba(244, 206, 130, ${(lighting.lampGlow * 0.24).toFixed(3)})`,
-        );
-        px(ctx, lx - 2, 85, 6, 3, '#FFE3A3');
-      }
-    }
-  } else {
-    // 20yo World Experience — Wide harbor promenade & warm autumn horizon
-    const waterColor = lerpRgb(lighting.skyHorizon, { r: 34, g: 48, b: 62 }, 0.55);
-    px(ctx, 0, 92, DIORAMA_WIDTH, 34, rgbToCss(waterColor));
-    // Distant harbor buildings
-    px(ctx, 18, 72, 34, 22, '#3B363C');
-    px(ctx, 56, 66, 26, 28, '#4A4046');
-    px(ctx, 232, 70, 56, 24, '#3B363C');
-    if (lighting.lampGlow > 0.05) {
-      for (const wx of [24, 34, 64, 242, 258, 272]) {
-        px(
-          ctx,
-          wx,
-          78,
-          4,
-          4,
-          `rgba(246, 206, 128, ${(lighting.lampGlow * 0.9).toFixed(3)})`,
-        );
-      }
-    }
-    // Stone promenade floor
-    px(ctx, 0, 124, DIORAMA_WIDTH, 56, lighting.nightFactor > 0.55 ? '#35373C' : '#7B6D62');
-    px(ctx, 0, 122, DIORAMA_WIDTH, 3, '#A69A8A');
-
-    // Harbor lamps
-    for (const lx of [96, 206]) {
-      px(ctx, lx, 82, 2, 42, '#2A2F33');
-      if (lighting.lampGlow > 0.05) {
-        px(
-          ctx,
-          lx - 10,
-          82,
-          22,
-          22,
-          `rgba(244, 198, 118, ${(lighting.lampGlow * 0.26).toFixed(3)})`,
-        );
-        px(ctx, lx - 2, 82, 6, 4, '#FFE3A3');
-      }
-    }
-  }
-
-  // Standing protagonist silhouette in outdoor scene
-  drawCharacter(
-    ctx,
-    input.characterGrowthStage,
-    palette,
-    lighting,
-    clock.elapsedSec,
-    clock.reducedMotion,
-  );
-
-  // Layer 7: Outdoor weather particles across full viewport
-  drawParticles(ctx, season, palette, lighting, clock.elapsedSec, clock.reducedMotion, true);
-}
-
-/**
- * Renders one crisp 320x180 pixel frame through the 8-layer 2D compositor.
- * Shared verbatim by both the live diorama canvas and the 1080x1350 PNG result card.
- */
 export function renderDioramaFrame(
   ctx: CanvasRenderingContext2D,
   clock: DioramaClockState,
   input: DioramaSceneInput,
-): { season: SeasonCycleName; lighting: LightingSample } {
+): void {
   ctx.imageSmoothingEnabled = false;
 
-  const endingPreset = input.endingSeason
-    ? resolveEndingSeasonPreset(input.endingSeason)
-    : null;
-  const season: SeasonCycleName = endingPreset
-    ? endingPreset.season
-    : getSeasonFromProgress(clock.seasonProgress);
-  const effectiveTimeOfDay = endingPreset ? endingPreset.timeOfDay : clock.timeOfDay;
-  const stormy = endingPreset ? endingPreset.stormy : Boolean(input.stormyEvening);
-
-  const lighting = sampleLighting(
-    effectiveTimeOfDay,
-    endingPreset ? endingPreset.season : clock.seasonProgress,
-    stormy,
-  );
+  const endingPreset = input.endingSeason ? resolveEndingSeasonPreset(input.endingSeason) : null;
+  const season: SeasonCycleName =
+    endingPreset?.season ?? getSeasonFromProgress(clock.seasonProgress);
+  const stormy = Boolean(input.stormyEvening);
+  const lighting = sampleLighting(clock.timeOfDay, season);
   const palette = getSeasonPalette(season, stormy);
+  const motion = sampleCharacterMotion(
+    input.scene,
+    clock.elapsedSec,
+    clock.timeOfDay,
+    clock.reducedMotion,
+  );
 
-  ctx.clearRect(0, 0, DIORAMA_WIDTH, DIORAMA_HEIGHT);
+  if (input.scene === 'exterior_vacation' || input.scene === 'exterior_world') {
+    drawSkyAndCelestial(
+      ctx,
+      { x: 0, y: 0, w: DIORAMA_WIDTH, h: DIORAMA_HEIGHT },
+      lighting,
+      clock.elapsedSec,
+      clock.reducedMotion,
+    );
+    ctx.save();
+    ctx.fillStyle = 'rgba(10, 14, 15, 0.34)';
+    ctx.beginPath();
+    ctx.moveTo(240, 186);
+    ctx.lineTo(400, 266);
+    ctx.lineTo(240, 346);
+    ctx.lineTo(80, 266);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
 
-  if (input.scene !== 'room') {
-    drawExteriorExpansionScene(ctx, input.scene, input, clock, season, palette, lighting);
-    return { season, lighting };
+    const plate = input.scene === 'exterior_vacation' ? getVacationPlate() : getWorldPlate();
+    ctx.drawImage(plate, 0, 0);
+
+    drawCharacter(ctx, input.characterGrowthStage, motion, palette, lighting);
+
+    drawDynamicLighting(ctx, lighting, false, season, clock.elapsedSec, clock.reducedMotion);
+    drawParticles(ctx, season, palette, lighting, clock.elapsedSec, clock.reducedMotion, true);
+    return;
   }
 
-  // Layer 1: Sky & Celestial (clipped to window)
-  drawSkyAndCelestial(ctx, ROOM_WINDOW_RECT, lighting, clock.elapsedSec, clock.reducedMotion);
+  // Main 480×360 Isometric Floating Cutaway Quiet Study Room (true back → character → foreground desk order!)
+  const { back: roomBackPlate, desk: roomDeskPlate } = getRoomPlates();
+  drawBackdropAndFloatingShadow(ctx, lighting, season);
+  drawExteriorThroughIsometricWindow(ctx, input, clock, palette, lighting);
+  ctx.drawImage(roomBackPlate, 0, 0);
 
-  // Layer 2: Exterior (growing tree, distant village, night streetlamps)
-  drawExteriorThroughWindow(ctx, input, palette, lighting);
-
-  // Layer 3: Room Base & Seasonal Interior
-  drawRoomBaseAndSeasonalInterior(
-    ctx,
-    season,
-    lighting,
-    clock.elapsedSec,
-    clock.reducedMotion,
-    stormy,
-  );
-
-  // Layer 4: Persistent Prop Slots (slot_1..slot_6)
+  // Wall, shelf & window props sit behind the character and foreground study table
   for (const prop of input.props) {
+    if (prop.slotId === 'slot_4' || prop.slotId === 'slot_6') continue;
     const highlighted =
       prop.slotId === input.hoveredSlotId || prop.slotId === input.activeSlotId;
-    drawPropSprite(ctx, prop, highlighted);
+    drawIsometricProp(ctx, prop, highlighted);
   }
 
-  // Layer 5: Character Layer (4 growth silhouettes × seasonal outfit × day/night posture)
-  drawCharacter(
-    ctx,
-    input.characterGrowthStage,
-    palette,
-    lighting,
-    clock.elapsedSec,
-    clock.reducedMotion,
-  );
+  // Character sits cleanly on armchair, stands by window/bookcase, OR sits behind study table
+  drawCharacter(ctx, input.characterGrowthStage, motion, palette, lighting);
 
-  // Layer 6: Dynamic Lighting (window sunbeam + interior color-temp multiply + dusk desk lamp)
-  drawDynamicLighting(ctx, lighting);
+  // Foreground study table & tabletop clutter occlude seated writer's legs naturally under the desk!
+  ctx.drawImage(roomDeskPlate, 0, 0);
 
-  // Layer 7: Weather & Atmosphere Particles (exterior weather + interior dust motes)
+  // Tabletop props (slot_4 & slot_6), antique wall clock + desk calendar, and seasonal vignettes
+  for (const prop of input.props) {
+    if (prop.slotId !== 'slot_4' && prop.slotId !== 'slot_6') continue;
+    const highlighted =
+      prop.slotId === input.hoveredSlotId || prop.slotId === input.activeSlotId;
+    drawIsometricProp(ctx, prop, highlighted);
+  }
+
+  drawIsometricTimeCues(ctx, clock, season);
+  drawQuietStudySeasonalDetails(ctx, season, clock.elapsedSec, clock.reducedMotion, stormy);
+
+  drawDynamicLighting(ctx, lighting, true, season, clock.elapsedSec, clock.reducedMotion);
   drawParticles(ctx, season, palette, lighting, clock.elapsedSec, clock.reducedMotion, false);
-
-  // Layer 8: Compressed Time Cues (rotating wall clock + desk calendar)
-  drawCompressedTimeCues(ctx, clock, season);
-
-  return { season, lighting };
-}
-
-export function getPropSlotTooltipAnchor(slotId: PropSlotId): { x: number; y: number } {
-  const hb = PROP_SLOT_HITBOXES_BY_ID[slotId];
-  return {
-    x: (hb.rect.x + hb.rect.w / 2) / DIORAMA_WIDTH,
-    y: hb.rect.y / DIORAMA_HEIGHT,
-  };
 }

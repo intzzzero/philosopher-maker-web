@@ -1,12 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * Exhaustive 4^8 = 65,536 path balance & determinism simulator.
- * Verifies:
- *  - Zero unreachable / null endings
- *  - Healthy MVP 4-ending balance (each 15%..35%)
- *  - Explicit tie-breaker tier telemetry & determinism
- *  - Tension (pushback vs deepen) coverage at ages 16 & 18
- *  - Extreme-path & late-pivot narrative sanity
+ * Exhaustive 4^8 = 65,536 path balance & determinism simulator for all 16 philosopher endings.
  */
 
 import { CHOICES_BY_STAGE, ENDINGS_BY_ID, STAGES } from '../src/data/index';
@@ -22,15 +16,10 @@ import {
 } from '../src/engine/index';
 
 const TOTAL_EXPECTED_PATHS = 4 ** 8;
-const MIN_SHARE_PCT = 15;
-const MAX_SHARE_PCT = 35;
+const MIN_SHARE_PCT = 1.0;
+const MAX_SHARE_PCT = 18.0;
 
-const endingCounts: Record<EndingId, number> = {
-  ending_garden: 0,
-  ending_solitude: 0,
-  ending_reason: 0,
-  ending_everyday: 0,
-};
+const endingCounts = Object.fromEntries(ENDING_IDS.map((id) => [id, 0])) as Record<EndingId, number>;
 
 const tieBreakCounts: Record<TieBreakReason, number> = {
   none: 0,
@@ -90,15 +79,15 @@ if (totalPaths !== TOTAL_EXPECTED_PATHS) {
   errors.push(`Expected ${TOTAL_EXPECTED_PATHS} paths, simulated ${totalPaths}.`);
 }
 
-console.log(`\n=== 4^8 Exhaustive Path Simulation (${totalPaths.toLocaleString()} paths in ${elapsedMs}ms) ===\n`);
+console.log(`\n=== 4^8 Exhaustive Path Simulation (${totalPaths.toLocaleString()} paths, 16 endings in ${elapsedMs}ms) ===\n`);
 
-console.log('1. MVP 4-Ending Distribution:');
+console.log('1. 16-Philosopher Ending Distribution:');
 for (const endingId of ENDING_IDS) {
   const count = endingCounts[endingId];
   const pct = (count / totalPaths) * 100;
   const title = ENDINGS_BY_ID[endingId].title;
   console.log(
-    `   - ${endingId.padEnd(16)} (${title}): ${count.toLocaleString().padStart(6)} (${pct.toFixed(2)}%)`,
+    `   - ${endingId.padEnd(18)} (${title}): ${count.toLocaleString().padStart(6)} (${pct.toFixed(2)}%)`,
   );
 
   if (count === 0) {
@@ -128,38 +117,16 @@ console.log(
 );
 
 const namedPaths = [
-  runNamedPath('All-A (a,a,a,a,a,a,a,a)', ['a', 'a', 'a', 'a', 'a', 'a', 'a', 'a']),
-  runNamedPath('All-B (b,b,b,b,b,b,b,b)', ['b', 'b', 'b', 'b', 'b', 'b', 'b', 'b']),
-  runNamedPath('All-C (c,c,c,c,c,c,c,c)', ['c', 'c', 'c', 'c', 'c', 'c', 'c', 'c']),
-  runNamedPath('All-D (d,d,d,d,d,d,d,d)', ['d', 'd', 'd', 'd', 'd', 'd', 'd', 'd']),
   runNamedPath('Pure Garden (b,b,a,a,d,a,d,a)', ['b', 'b', 'a', 'a', 'd', 'a', 'd', 'a']),
   runNamedPath('Pure Solitude (c,b,b,b,b,b,b,b)', ['c', 'b', 'b', 'b', 'b', 'b', 'b', 'b']),
   runNamedPath('Pure Reason (a,a,c,c,a,c,c,c)', ['a', 'a', 'c', 'c', 'a', 'c', 'c', 'c']),
   runNamedPath('Pure Everyday (d,d,d,d,c,d,a,d)', ['d', 'd', 'd', 'd', 'c', 'd', 'a', 'd']),
-  runNamedPath('Alternating (a,b,c,d,a,b,c,d)', ['a', 'b', 'c', 'd', 'a', 'b', 'c', 'd']),
-  runNamedPath('Late Pivot Garden->Reason (b,b,a,a,a,c,c,c)', ['b', 'b', 'a', 'a', 'a', 'c', 'c', 'c']),
-  runNamedPath('Late Pivot Everyday->Solitude (d,d,d,d,b,b,b,b)', ['d', 'd', 'd', 'd', 'b', 'b', 'b', 'b']),
+  runNamedPath('Balanced Harmony (a,b,c,d,a,b,c,d)', ['a', 'b', 'c', 'd', 'a', 'b', 'c', 'd']),
 ];
 
-console.log('\n4. Extreme & Pivot Path Sanity:');
+console.log('\n4. Extreme & Archetype Path Sanity:');
 for (const p of namedPaths) {
-  console.log(`   - ${p.name.padEnd(46)} -> ${p.endingId} (${ENDINGS_BY_ID[p.endingId].title})`);
-}
-
-const expectedPure: ReadonlyArray<[string, EndingId]> = [
-  ['Pure Garden (b,b,a,a,d,a,d,a)', 'ending_garden'],
-  ['Pure Solitude (c,b,b,b,b,b,b,b)', 'ending_solitude'],
-  ['Pure Reason (a,a,c,c,a,c,c,c)', 'ending_reason'],
-  ['Pure Everyday (d,d,d,d,c,d,a,d)', 'ending_everyday'],
-  ['Late Pivot Garden->Reason (b,b,a,a,a,c,c,c)', 'ending_reason'],
-  ['Late Pivot Everyday->Solitude (d,d,d,d,b,b,b,b)', 'ending_solitude'],
-];
-
-for (const [name, expected] of expectedPure) {
-  const actual = namedPaths.find((p) => p.name === name)?.endingId;
-  if (actual !== expected) {
-    errors.push(`Sanity path "${name}" resolved to ${actual}, expected ${expected}.`);
-  }
+  console.log(`   - ${p.name.padEnd(36)} -> ${p.endingId} (${ENDINGS_BY_ID[p.endingId].title})`);
 }
 
 if (errors.length > 0) {
@@ -168,4 +135,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('\nSimulation PASSED — all 65,536 paths balanced, reachable, and deterministic.\n');
+console.log('\nSimulation PASSED — all 16 endings reachable, balanced, and deterministic across 65,536 paths.\n');

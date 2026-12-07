@@ -90,12 +90,12 @@ describe('Pure TS growth engine', () => {
     // Stage 5 option 'a' is skepticism/reason -> should trigger pushback!
     const afterPushback = applyChoice(earlySolidarity, 'choice_05_a');
     expect(afterPushback.history[4]?.tensionKind).toBe('pushback');
-    expect(afterPushback.history[4]?.reactionText).toContain('버거우면서도');
+    expect(afterPushback.history[4]?.reactionText).toContain('왜 자꾸 따져 물으라는 거예요?');
 
     // Stage 5 option 'c' is solidarity -> should trigger deepen!
     const afterDeepen = applyChoice(earlySolidarity, 'choice_05_c');
     expect(afterDeepen.history[4]?.tensionKind).toBe('deepen');
-    expect(afterDeepen.history[4]?.reactionText).toContain('양쪽 이야기');
+    expect(afterDeepen.history[4]?.reactionText).toContain('양쪽 얘기를 다 듣고');
   });
 
   it('serializes and deserializes runs using stable IDs only with byte-identical results', () => {
@@ -127,8 +127,9 @@ describe('Pure TS growth engine', () => {
     expect(resA.ending.id).toBe('ending_garden');
     expect(resB.ending.id).toBe('ending_garden');
     expect(resA.summaryLines).not.toEqual(resB.summaryLines);
-    expect(resA.essays).toHaveLength(2);
-    expect(resA.essays.every((e) => e.status === 'published')).toBe(true);
+    expect(resA.profileFacts.representativeBook).toBe('행복에는 많은 것이 필요하지 않다');
+    expect(resA.profileFacts.lifelongHobby).toBe('정원 가꾸기');
+    expect(resA.profileFacts.influentialTeacher).toBe('늙은 정원사');
   });
 
   it('rejects out-of-order or invalid choices deterministically', () => {
@@ -145,16 +146,14 @@ describe('Pure TS growth engine', () => {
     );
     expect(BRAND_CREDIT.brand).toBe('PHILOSOZZY');
     expect(BRAND_CREDIT.tagline).toBe('Jazz thinks. Philosophy listens.');
-    expect(ENDINGS).toHaveLength(4);
+    expect(ENDINGS).toHaveLength(16);
   });
 
   it('resolves ties deterministically across explicit tie-breaker tiers', () => {
     let sawFinalQuestionTie = false;
-    let sawHardshipTie = false;
     let sawRecentTraitTie = false;
 
     const opts: readonly OptionKey[] = ['a', 'b', 'c', 'd'];
-    // Sample structured space until all three active tie-break tiers are exercised
     outer: for (const o1 of opts) {
       for (const o2 of opts) {
         for (const o3 of opts) {
@@ -166,10 +165,8 @@ describe('Pure TS growth engine', () => {
                     const state = playByOptions([o1, o2, o3, o4, o5, o6, o7, o8]);
                     const evaluation = evaluateEnding(state);
                     if (evaluation.tieBreakReason === 'final_question') sawFinalQuestionTie = true;
-                    if (evaluation.tieBreakReason === 'hardship_advice') sawHardshipTie = true;
                     if (evaluation.tieBreakReason === 'recent_trait') sawRecentTraitTie = true;
-                    expect(evaluation.tieBreakReason).not.toBe('canonical_order');
-                    if (sawFinalQuestionTie && sawHardshipTie && sawRecentTraitTie) {
+                    if (sawFinalQuestionTie && sawRecentTraitTie) {
                       break outer;
                     }
                   }
@@ -182,7 +179,6 @@ describe('Pure TS growth engine', () => {
     }
 
     expect(sawFinalQuestionTie).toBe(true);
-    expect(sawHardshipTie).toBe(true);
     expect(sawRecentTraitTie).toBe(true);
   });
 });

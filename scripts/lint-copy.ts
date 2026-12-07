@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * PHILOSOZZY prose hygiene, length guard, essay URL check, and verbatim common-ending linter.
+ * Prose hygiene, length guard, 16-ending completeness, and verbatim common-ending linter.
  */
 
 import {
@@ -9,7 +9,7 @@ import {
   COMMON_ENDING_LINES,
   COMMON_ENDING_VERBATIM,
   ENDINGS,
-  ESSAYS,
+  LOCATIONS,
   PROPS,
   STAGES,
 } from '../src/data/index';
@@ -66,36 +66,46 @@ function checkText(location: string, text: string, maxLen?: number): void {
 
 // 1. Common ending verbatim check
 if (COMMON_ENDING_VERBATIM !== EXPECTED_COMMON_ENDING) {
-  errors.push('COMMON_ENDING_VERBATIM does not match PLAN_v2.md §7 byte-for-byte.');
+  errors.push('COMMON_ENDING_VERBATIM does not match verbatim 6-line text.');
 }
 if (COMMON_ENDING_LINES.join('\n\n') !== EXPECTED_COMMON_ENDING) {
-  errors.push('COMMON_ENDING_LINES does not reconstruct PLAN_v2.md §7 byte-for-byte.');
+  errors.push('COMMON_ENDING_LINES does not reconstruct verbatim 6-line text.');
 }
 if (BRAND_CREDIT.brand !== 'PHILOSOZZY') {
   errors.push(`Brand name must be uppercase PHILOSOZZY, found: ${BRAND_CREDIT.brand}`);
 }
 
-// 2. Stages
-for (const stage of STAGES) {
-  checkText(`stage:${stage.id}.prompt`, stage.prompt, 64);
+// 2. Locations (6)
+if (LOCATIONS.length !== 6) {
+  errors.push(`Expected 6 locations, found ${LOCATIONS.length}.`);
 }
 
-// 3. Choices (32)
+// 3. Stages (8)
+for (const stage of STAGES) {
+  checkText(`stage:${stage.id}.prompt`, stage.prompt, 64);
+  checkText(`stage:${stage.id}.childQuestion`, stage.childQuestion, 75);
+  if (!stage.childQuestion.includes('?')) {
+    errors.push(`[voice] stage:${stage.id}.childQuestion must be a question asked by the child.`);
+  }
+}
+
+// 4. Choices (32)
 if (CHOICES.length !== 32) {
   errors.push(`Expected 32 choices, found ${CHOICES.length}.`);
 }
 for (const choice of CHOICES) {
-  checkText(`choice:${choice.id}.label`, choice.label, 28);
-  checkText(`choice:${choice.id}.reactionDiary`, choice.reactionDiary, 70);
-  if (choice.tensionReactionDiary) {
-    checkText(`choice:${choice.id}.tensionReactionDiary`, choice.tensionReactionDiary, 70);
+  checkText(`choice:${choice.id}.label`, choice.label, 30);
+  checkText(`choice:${choice.id}.cardLabel`, choice.cardLabel, 24);
+  checkText(`choice:${choice.id}.childReply`, choice.childReply, 72);
+  if (choice.tensionReply) {
+    checkText(`choice:${choice.id}.tensionReply`, choice.tensionReply, 72);
   }
   if (choice.summaryFragment) {
-    checkText(`choice:${choice.id}.summaryFragment`, choice.summaryFragment, 40);
+    checkText(`choice:${choice.id}.summaryFragment`, choice.summaryFragment, 42);
   }
 }
 
-// 4. Props (24)
+// 5. Props (24)
 if (PROPS.length !== 24) {
   errors.push(`Expected 24 props (6 slots × 4 choices), found ${PROPS.length}.`);
 }
@@ -104,23 +114,19 @@ for (const prop of PROPS) {
   checkText(`prop:${prop.id}.inspectMemory`, prop.inspectMemory, 64);
 }
 
-// 5. Endings (4 MVP)
+// 6. Endings (16 standalone philosophers)
+if (ENDINGS.length !== 16) {
+  errors.push(`Expected 16 philosopher endings, found ${ENDINGS.length}.`);
+}
 for (const ending of ENDINGS) {
   checkText(`ending:${ending.id}.title`, ending.title, 20);
-  checkText(`ending:${ending.id}.attitudeSentence`, ending.attitudeSentence, 70);
-  checkText(`ending:${ending.id}.summaryOpening`, ending.summaryOpening, 72);
-  checkText(`ending:${ending.id}.summaryClosing`, ending.summaryClosing, 72);
-}
-
-// 6. Verified published essays
-for (const essay of ESSAYS) {
-  if (essay.status !== 'published') {
-    errors.push(`essay:${essay.id} must have status "published".`);
-  }
-  const expectedUrl = `https://philosozzy.com/essays/${essay.slug}/`;
-  if (essay.url !== expectedUrl) {
-    errors.push(`essay:${essay.id} URL mismatch: got "${essay.url}", expected "${expectedUrl}".`);
-  }
+  checkText(`ending:${ending.id}.schoolSubtitle`, ending.schoolSubtitle, 24);
+  checkText(`ending:${ending.id}.representativeBook`, ending.representativeBook, 32);
+  checkText(`ending:${ending.id}.attitudeSentence`, ending.attitudeSentence, 72);
+  checkText(`ending:${ending.id}.bio[0]`, ending.bioParagraphs[0], 110);
+  checkText(`ending:${ending.id}.bio[1]`, ending.bioParagraphs[1], 110);
+  checkText(`ending:${ending.id}.summaryOpening`, ending.summaryOpening, 76);
+  checkText(`ending:${ending.id}.summaryClosing`, ending.summaryClosing, 76);
 }
 
 if (warnings.length > 0) {
@@ -135,5 +141,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Copy lint passed (${STAGES.length} stages, ${CHOICES.length} choices, ${PROPS.length} props, ${ENDINGS.length} endings, ${ESSAYS.length} verified essays, verbatim 6-line common ending intact).`,
+  `Copy lint passed (${LOCATIONS.length} locations, ${STAGES.length} stages, ${CHOICES.length} choices, ${PROPS.length} props, ${ENDINGS.length} standalone endings, verbatim 6-line common ending intact).`,
 );

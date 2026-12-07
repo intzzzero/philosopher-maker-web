@@ -1,5 +1,6 @@
 ---
 import DioramaPrototype from '../components/DioramaPrototype';
+import '../styles/fonts.css';
 import '../styles/tokens.css';
 ---
 
@@ -17,14 +18,19 @@ import '../styles/tokens.css';
           <p class="page__eyebrow">PHILOSOZZY · STAGE 2 PROTOTYPE</p>
           <a href="/" class="page__back">처음으로</a>
         </div>
-        <h1 class="page__title">디오라마 시간 시제품 &amp; Pixelcore 검증</h1>
+        <h1 class="page__title">아이소메트릭 16비트 디오라마 &amp; Pixelcore 비교 검증</h1>
         <p class="page__desc">
-          연속 밤낮 순환(21초/일), 선택 직후 2.6초 고속 타임랩스(&lt;3Hz), 8중 레이어드 2D 컴포지터,
-          소품 6슬롯 들춰보기, 그리고 동일 컴포지터 기반 1080×1350 결과 카드 합성을 검증합니다.
+          320×240(4:3) 아이소메트릭 플로팅 컷어웨이 방에서 연속 밤낮 순환(21초/일), 2.6초 고속 타임랩스(&lt;3Hz),
+          Pixelcore 실시간 WebGL2 vs 사전렌더링 8중 Canvas 2D 성능·화질, 소품 6슬롯, 1080×1350 결과 카드를 검증합니다.
         </p>
       </header>
 
       <DioramaPrototype client:load />
+
+      <footer class="page__footer">
+        <p>PHILOSOZZY · Jazz thinks. Philosophy listens.</p>
+        <p>이 페이지에는 리디주식회사에서 제공한 리디바탕 글꼴이 사용되어 있습니다.</p>
+      </footer>
     </main>
   </body>
 </html>
@@ -127,10 +133,24 @@ import '../styles/tokens.css';
     color: var(--muted-foreground);
   }
 
+  .proto__toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .proto__alert {
+    margin: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--primary);
+    font-size: var(--text-meta);
+    color: var(--primary);
+  }
+
   .proto__stage-wrap {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
     border: 1px solid var(--foreground);
     background: #1e2423;
     overflow: hidden;
@@ -227,6 +247,12 @@ import '../styles/tokens.css';
     padding: var(--space-1) var(--space-3);
   }
 
+  .proto__btn--active {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--fill-subtle);
+  }
+
   .proto__bench {
     margin: 0;
     padding: var(--space-4);
@@ -283,5 +309,18 @@ import '../styles/tokens.css';
     height: auto;
     border: 1px solid var(--border);
     margin: 0 auto;
+  }
+
+  .page__footer {
+    border-block-start: 1px solid var(--border);
+    padding-block-start: var(--space-4);
+    font-size: var(--text-caption);
+    color: var(--muted-foreground);
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .page__footer p {
+    margin: 0;
   }
 </style>

@@ -16,6 +16,33 @@ export type TraitId = (typeof TRAIT_IDS)[number];
 
 export type TraitScores = Record<TraitId, number>;
 
+export const TRAIT_LABELS_KO: Readonly<Record<TraitId, string>> = {
+  freedom: '자유',
+  reason: '이성',
+  experience: '경험',
+  skepticism: '회의',
+  temperance: '절제',
+  solidarity: '연대',
+};
+
+export const LOCATION_IDS = [
+  'study',
+  'library',
+  'square',
+  'lakeside',
+  'meadow',
+  'forest',
+] as const;
+
+export type LocationId = (typeof LOCATION_IDS)[number];
+
+export interface LocationDefinition {
+  readonly id: LocationId;
+  readonly name: string;
+  readonly subtitle: string;
+  readonly imagePath: string;
+}
+
 export const STAGE_IDS = [
   'stage_01',
   'stage_02',
@@ -48,6 +75,18 @@ export const ENDING_IDS = [
   'ending_solitude',
   'ending_reason',
   'ending_everyday',
+  'ending_wanderer',
+  'ending_question',
+  'ending_architect',
+  'ending_agora',
+  'ending_craft',
+  'ending_silence',
+  'ending_bridge',
+  'ending_hearth',
+  'ending_lantern',
+  'ending_horizon',
+  'ending_memory',
+  'ending_harmony',
 ] as const;
 
 export type EndingId = (typeof ENDING_IDS)[number];
@@ -96,10 +135,13 @@ export interface StageDefinition {
   readonly season: SeasonId;
   readonly seasonLabel: string;
   readonly scene: SceneType;
+  readonly locationId: LocationId;
   readonly startTimeOfDay: number; // 0..1 (0=midnight, 0.25=dawn, 0.5=noon, 0.75=dusk)
   readonly category: ExperienceCategory;
   readonly topic: string;
   readonly prompt: string;
+  /** Spoken philosophical question asked by the virtual child to the player */
+  readonly childQuestion: string;
   readonly propSlot: PropSlotId | null;
   readonly supportsTension: boolean;
 }
@@ -109,14 +151,20 @@ export interface ChoiceDefinition {
   readonly stageId: StageId;
   readonly optionKey: OptionKey;
   readonly label: string;
+  /** Destination location visited during this activity / schedule beat */
+  readonly locationId: LocationId;
+  /** Short crisp label used on the ending card (e.g. teacher name or lifelong hobby) */
+  readonly cardLabel: string;
   readonly primaryTrait: TraitId;
   readonly secondaryTrait: TraitId;
   readonly traits: Readonly<Partial<Record<TraitId, number>>>;
   readonly experienceTag: string;
   readonly propId: string | null;
   readonly endingResonance: EndingId | null;
-  readonly reactionDiary: string;
-  readonly tensionReactionDiary?: string;
+  /** Child's spoken reply to the player's answer/guidance */
+  readonly childReply: string;
+  /** Child's pushback/variation reply at ages 16 & 18 when guidance diverges from early traits */
+  readonly tensionReply?: string;
   readonly summaryFragment?: string;
 }
 
@@ -132,14 +180,6 @@ export interface PropDefinition {
   readonly inspectMemory: string;
 }
 
-export interface EssayReference {
-  readonly id: string; // e.g. 'PZ-2026-034'
-  readonly slug: string;
-  readonly title: string;
-  readonly url: string;
-  readonly status: 'published';
-}
-
 export interface EndingAffinityWeights {
   readonly freedom: number;
   readonly reason: number;
@@ -152,22 +192,32 @@ export interface EndingAffinityWeights {
 export interface EndingDefinition {
   readonly id: EndingId;
   readonly title: string;
+  /** Philosophical tradition / school subtitle shown under the title (e.g. '에피쿠로스주의적 사상') */
+  readonly schoolSubtitle: string;
+  /** Newly authored signature quote shown in the dark inset box on the result card */
   readonly attitudeSentence: string;
+  /** Representative book title authored by this philosopher */
+  readonly representativeBook: string;
+  /** Two concise life-story paragraphs shown on the ending card */
+  readonly bioParagraphs: readonly [string, string];
+  /** Dedicated painterly philosopher portrait illustration path */
+  readonly illustrationPath: string;
   readonly signatureTraits: readonly [TraitId, TraitId];
+  readonly isBalancedSynthesis?: boolean;
   /** Integer weights scaled x100 to guarantee deterministic tie evaluation. */
   readonly affinityWeights: Readonly<EndingAffinityWeights>;
   readonly roomSeason: EndingSeasonId;
   readonly roomSeasonLabel: string;
-  readonly roomAtmosphere: string;
+  readonly locationId: LocationId;
   readonly summaryOpening: string;
   readonly summaryClosing: string;
-  readonly essayIds: readonly string[];
 }
 
 export interface ChoiceHistoryEntry {
   readonly stageId: StageId;
   readonly choiceId: string;
   readonly age: number;
+  readonly locationId: LocationId;
   readonly experienceCategory: ExperienceCategory;
   readonly experienceTag: string;
   readonly propId: string | null;
@@ -204,6 +254,7 @@ export interface RoomState {
   readonly age: number;
   readonly seasonProgress: number; // 0..8
   readonly scene: SceneType;
+  readonly locationId: LocationId;
   readonly props: readonly RoomPropState[];
   readonly treeGrowthStage: 0 | 1 | 2 | 3 | 4;
   readonly characterGrowthStage: 0 | 1 | 2 | 3; // child, teen, young_adult, adult_30
@@ -218,10 +269,16 @@ export interface EndingEvaluation {
   readonly hadTension: boolean;
 }
 
+export interface EndingProfileFacts {
+  readonly representativeBook: string;
+  readonly lifelongHobby: string;
+  readonly influentialTeacher: string;
+}
+
 export interface PersonalizedEnding {
   readonly ending: EndingDefinition;
   readonly evaluation: EndingEvaluation;
   readonly summaryLines: readonly string[];
+  readonly profileFacts: EndingProfileFacts;
   readonly roomState: RoomState;
-  readonly essays: readonly EssayReference[];
 }

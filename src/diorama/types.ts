@@ -1,7 +1,7 @@
 import type { EndingSeasonId, PropSlotId, RoomPropState, SceneType } from '../engine/types';
 
-export const DIORAMA_WIDTH = 320;
-export const DIORAMA_HEIGHT = 180;
+export const DIORAMA_WIDTH = 480;
+export const DIORAMA_HEIGHT = 360;
 
 export const CARD_WIDTH = 1080;
 export const CARD_HEIGHT = 1350;

@@ -1,0 +1,1166 @@
+/*
+ * Philosopher Maker (Princess Maker Edition) — Warm Dark Study & Collectible Card UI
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ── Outer Page Shell ─────────────────────────────────────────────────────── */
+
+.sheet {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(0.75rem, 2.2vw, 1.5rem) var(--gutter) var(--space-8);
+}
+
+.site-footer {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--gutter) var(--space-8);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-caption);
+  color: var(--color-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer__brand {
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+}
+
+/* ── Game Container ───────────────────────────────────────────────────────── */
+
+.pm-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+/* ── Top Princess Maker Status Header ─────────────────────────────────────── */
+
+.pm-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.pm-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pm-age-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.65rem;
+  background: var(--color-gold-soft);
+  border: 1px solid rgb(222 195 140 / 34%);
+  border-radius: 999px;
+  color: var(--color-gold-strong);
+  font-size: var(--text-meta);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.pm-location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--text-meta);
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+}
+
+.pm-location-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-sage);
+}
+
+.pm-timeline {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pm-timeline__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pm-timeline__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+  transition: background var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
+}
+
+.pm-timeline__dot--done {
+  background: var(--color-gold);
+}
+
+.pm-timeline__dot--current {
+  background: var(--color-gold-strong);
+  transform: scale(1.3);
+  box-shadow: 0 0 8px rgb(235 212 163 / 55%);
+}
+
+.pm-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pm-icon-btn {
+  padding: 0.36rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-elevated);
+  color: var(--color-muted);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  transition: border-color var(--duration-fast), color var(--duration-fast), background var(--duration-fast);
+}
+
+.pm-icon-btn:hover {
+  border-color: var(--color-gold);
+  color: var(--color-text-bright);
+  background: var(--color-surface-hover);
+}
+
+/* ── Intro Screen ─────────────────────────────────────────────────────────── */
+
+.pm-intro {
+  max-width: 760px;
+  margin: 0.5rem auto 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 45%);
+}
+
+.pm-intro__visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #181a18;
+  overflow: hidden;
+}
+
+.pm-intro__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pm-intro__vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(18 18 16 / 15%) 0%, rgb(27 26 23 / 88%) 100%);
+  pointer-events: none;
+}
+
+.pm-intro__body {
+  padding: clamp(1.4rem, 3.5vw, 2.25rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.pm-eyebrow {
+  margin: 0;
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: var(--weight-semibold);
+}
+
+.pm-intro__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-display);
+  font-weight: var(--weight-normal);
+  color: var(--color-gold-strong);
+  letter-spacing: var(--tracking-tight);
+}
+
+.pm-intro__desc {
+  margin: 0;
+  max-width: 34rem;
+  font-size: var(--text-body);
+  color: var(--color-text);
+  line-height: 1.75;
+}
+
+.pm-intro__meta {
+  margin: 0;
+  font-size: var(--text-meta);
+  color: var(--color-muted);
+}
+
+.pm-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+
+.pm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.45rem;
+  border-radius: 999px;
+  font-size: var(--text-ui);
+  font-weight: var(--weight-semibold);
+  border: 1px solid transparent;
+  transition: transform var(--duration-fast), background var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
+}
+
+.pm-btn:active {
+  transform: translateY(1px);
+}
+
+.pm-btn--primary {
+  background: var(--color-gold);
+  color: #141311;
+}
+
+.pm-btn--primary:hover {
+  background: var(--color-gold-strong);
+}
+
+.pm-btn--outline {
+  background: transparent;
+  color: var(--color-gold-strong);
+  border-color: rgb(222 195 140 / 48%);
+}
+
+.pm-btn--outline:hover {
+  background: var(--color-gold-soft);
+  border-color: var(--color-gold-strong);
+}
+
+.pm-btn--ghost {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.pm-btn--ghost:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border-strong);
+}
+
+/* ── Main Princess Maker 2-Column Workspace ───────────────────────────────── */
+
+.pm-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) 296px;
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.pm-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+/* ── Atmospheric Painted Location Stage ───────────────────────────────────── */
+
+.pm-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  background: #141412;
+  box-shadow: 0 18px 42px rgb(0 0 0 / 40%);
+}
+
+.pm-stage__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 520ms var(--ease-out), transform 900ms var(--ease-out);
+}
+
+.pm-stage__img--leaping {
+  transform: scale(1.03);
+}
+
+.pm-stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pm-stage__caption {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgb(18 17 15 / 72%);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgb(222 195 140 / 24%);
+}
+
+.pm-stage__caption-name {
+  font-size: var(--text-meta);
+  font-weight: var(--weight-semibold);
+  color: var(--color-gold-strong);
+}
+
+.pm-stage__caption-sub {
+  font-size: 0.72rem;
+  color: #cdc6b8;
+}
+
+.pm-stage__time-chip {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: 999px;
+  background: rgb(18 17 15 / 72%);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgb(239 234 224 / 18%);
+  font-size: 0.74rem;
+  color: #e5dfd3;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Floating Princess Maker Stat Gain Cut-in & Activity Banner */
+.pm-stage__leap-banner {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  background: rgb(20 19 16 / 86%);
+  border: 1px solid rgb(222 195 140 / 50%);
+  color: var(--color-gold-strong);
+  font-size: var(--text-meta);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 45%);
+}
+
+.pm-stage__toasts {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  pointer-events: none;
+}
+
+.pm-stat-toast {
+  padding: 0.3rem 0.72rem;
+  border-radius: 999px;
+  background: rgb(22 21 18 / 88%);
+  border: 1px solid var(--color-gold);
+  color: var(--color-gold-strong);
+  font-size: 0.78rem;
+  font-weight: var(--weight-semibold);
+  animation: pm-toast-rise 520ms var(--ease-out) both;
+}
+
+@keyframes pm-toast-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Classic Princess Maker Dialogue & Command Box ────────────────────────── */
+
+.pm-dialogue-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.pm-dialogue-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.pm-portrait-frame {
+  position: relative;
+  flex: 0 0 86px;
+  width: 86px;
+  height: 86px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1.5px solid rgb(222 195 140 / 45%);
+  background: #23211d;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+}
+
+.pm-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pm-portrait-age {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.12rem 0;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: var(--weight-semibold);
+  background: rgb(16 15 13 / 82%);
+  color: var(--color-gold-strong);
+}
+
+.pm-dialogue-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pm-speaker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pm-speaker-name {
+  font-size: var(--text-meta);
+  font-weight: var(--weight-bold);
+  color: var(--color-gold);
+}
+
+.pm-topic-tag {
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+.pm-tension-tag {
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  background: rgb(184 122 86 / 18%);
+  border: 1px solid rgb(217 148 108 / 45%);
+  font-size: 0.72rem;
+  color: #e8b392;
+}
+
+.pm-stage-prompt {
+  margin: 0;
+  font-size: var(--text-meta);
+  color: var(--color-muted);
+}
+
+.pm-speech {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 0.94rem + 0.35vw, 1.15rem);
+  line-height: 1.68;
+  color: var(--color-text-bright);
+  min-height: 3.1em;
+}
+
+/* Command Cards Grid (4 Schedule / Guidance Options) */
+
+.pm-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.pm-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  text-align: left;
+  padding: 0.82rem 0.92rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-elevated);
+  transition: border-color var(--duration-fast), background var(--duration-fast), transform var(--duration-fast);
+}
+
+.pm-choice-btn:hover {
+  border-color: var(--color-gold);
+  background: var(--color-surface-hover);
+  transform: translateY(-1px);
+}
+
+.pm-choice-btn__top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pm-choice-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--color-gold-soft);
+  color: var(--color-gold-strong);
+  font-size: 0.72rem;
+  font-weight: var(--weight-bold);
+}
+
+.pm-choice-loc {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: rgb(18 18 16 / 50%);
+}
+
+.pm-choice-btn:hover .pm-choice-loc {
+  border-color: rgb(222 195 140 / 36%);
+  color: var(--color-gold);
+}
+
+.pm-choice-label {
+  font-size: var(--text-ui);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-bright);
+  line-height: 1.45;
+}
+
+.pm-reaction-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.pm-delta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pm-delta-pill {
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  background: var(--color-gold-soft);
+  border: 1px solid rgb(222 195 140 / 35%);
+  color: var(--color-gold-strong);
+  font-size: 0.76rem;
+  font-weight: var(--weight-semibold);
+}
+
+/* ── Right Column: Princess Maker Status & Memory Cabinet ─────────────────── */
+
+.pm-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.pm-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pm-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pm-panel__title {
+  margin: 0;
+  font-size: var(--text-meta);
+  font-weight: var(--weight-semibold);
+  color: var(--color-gold);
+  letter-spacing: 0.04em;
+}
+
+.pm-panel__sub {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+.pm-stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+}
+
+.pm-stat-row {
+  display: grid;
+  grid-template-columns: 38px 1fr 24px;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.8rem;
+}
+
+.pm-stat-row__label {
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+}
+
+.pm-stat-row__track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.pm-stat-row__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #9f824b 0%, #dec38c 100%);
+  transition: width 480ms var(--ease-out);
+}
+
+.pm-stat-row--boosted .pm-stat-row__fill {
+  background: linear-gradient(90deg, #c9a662 0%, #f5e2b8 100%);
+  box-shadow: 0 0 8px rgb(235 212 163 / 50%);
+}
+
+.pm-stat-row__val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+  font-size: 0.76rem;
+}
+
+.pm-stat-row--boosted .pm-stat-row__val {
+  color: var(--color-gold-strong);
+  font-weight: var(--weight-bold);
+}
+
+.pm-memories {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.pm-memory-empty {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  line-height: 1.55;
+}
+
+.pm-memory-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.52rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  transition: border-color var(--duration-fast), background var(--duration-fast);
+}
+
+.pm-memory-item:hover,
+.pm-memory-item--open {
+  border-color: rgb(222 195 140 / 42%);
+  background: var(--color-surface-hover);
+}
+
+.pm-memory-item__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+}
+
+.pm-memory-item__name {
+  color: var(--color-text-bright);
+  font-weight: var(--weight-medium);
+}
+
+.pm-memory-item__age {
+  color: var(--color-gold);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.pm-memory-item__note {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: #d6cfc2;
+  line-height: 1.5;
+}
+
+/* ── Act 3: 30yo Arrival Transition ───────────────────────────────────────── */
+
+.pm-arrival {
+  max-width: 720px;
+  margin: 0.75rem auto 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.pm-arrival__hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.pm-arrival__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pm-arrival__body {
+  padding: clamp(1.35rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pm-arrival__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--color-text-bright);
+}
+
+.pm-arrival__lines p {
+  margin: 0;
+}
+
+/* ── Act 4: Sacred Verbatim 6-Line Common Ending ──────────────────────────── */
+
+.pm-common {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-4);
+  background: #10100e;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.pm-common__poem {
+  width: 100%;
+  max-width: 30rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.48rem);
+  line-height: 1.75;
+  color: var(--color-text-bright);
+}
+
+.pm-common__line {
+  margin: 0;
+  white-space: pre-wrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 720ms var(--ease-out), transform 720ms var(--ease-out);
+}
+
+.pm-common__line--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pm-common__credit {
+  margin-top: 2.75rem;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 850ms var(--ease-out);
+}
+
+.pm-common__credit--visible {
+  opacity: 1;
+}
+
+.pm-common__brand {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.16em;
+  color: var(--color-gold);
+}
+
+.pm-common__tagline {
+  margin: 0.35rem 0 0;
+  font-size: var(--text-meta);
+  color: var(--color-muted);
+}
+
+.pm-common__next {
+  margin-top: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 550ms var(--ease-out);
+}
+
+.pm-common__next--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── Act 5: Reference-Matched Collectible Dark Philosopher Result Card ────── */
+
+.pm-result-wrap {
+  max-width: 500px;
+  margin: 0.5rem auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.pm-result-card {
+  background: #1c1b18;
+  border: 1px solid #32302a;
+  border-radius: 22px;
+  padding: 1.25rem 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  box-shadow: 0 28px 64px rgb(0 0 0 / 55%);
+}
+
+.pm-result-card__art {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgb(222 195 140 / 22%);
+  background: #141311;
+}
+
+.pm-result-card__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pm-result-card__header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  padding-top: 0.15rem;
+}
+
+.pm-result-card__eyebrow {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #a0988b;
+}
+
+.pm-result-card__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.35rem);
+  font-weight: var(--weight-normal);
+  color: #e6d5b8;
+  line-height: 1.2;
+}
+
+.pm-result-card__school {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #b5ad9e;
+}
+
+.pm-result-card__divider {
+  border: 0;
+  border-top: 1px solid #2f2d27;
+  margin: 0;
+}
+
+.pm-result-card__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: #eae4d9;
+}
+
+.pm-result-card__bio p {
+  margin: 0;
+}
+
+.pm-result-card__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+  margin: 0;
+}
+
+.pm-fact-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.pm-fact-row dt {
+  color: #9d9689;
+  flex-shrink: 0;
+}
+
+.pm-fact-row dd {
+  margin: 0;
+  text-align: right;
+  font-weight: var(--weight-semibold);
+  color: #f4eee3;
+}
+
+.pm-result-card__quote {
+  margin: 0.1rem 0 0;
+  padding: 1.05rem 1.15rem;
+  border-radius: 14px;
+  background: #252420;
+  border: 1px solid #36332c;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #e8dfce;
+}
+
+.pm-result-card__copy-cta {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border-radius: 999px;
+  background: transparent;
+  border: 1.5px solid #dec38c;
+  color: #f3e6cb;
+  font-size: 0.95rem;
+  font-weight: var(--weight-semibold);
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+
+.pm-result-card__copy-cta:hover {
+  background: rgb(222 195 140 / 16%);
+}
+
+.pm-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.pm-share-status {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-meta);
+  color: var(--color-gold);
+  min-height: 1.3em;
+}
+
+.pm-journey-details {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+}
+
+.pm-journey-details summary {
+  cursor: pointer;
+  font-size: var(--text-meta);
+  font-weight: var(--weight-semibold);
+  color: var(--color-gold);
+}
+
+.pm-journey-details__body {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #ded7c9;
+}
+
+.pm-journey-details__body p {
+  margin: 0;
+}
+
+/* ── Mobile Responsive ────────────────────────────────────────────────────── */
+
+@media (max-width: 860px) {
+  .pm-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .pm-side-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .pm-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .pm-side-col {
+    grid-template-columns: 1fr;
+  }
+
+  .pm-dialogue-head {
+    gap: 0.75rem;
+  }
+
+  .pm-portrait-frame {
+    flex: 0 0 70px;
+    width: 70px;
+    height: 70px;
+  }
+
+  .pm-result-card {
+    padding: 1rem 1rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-stage__img,
+  .pm-stat-toast,
+  .pm-common__line,
+  .pm-common__credit,
+  .pm-common__next {
+    transition: none !important;
+    animation: none !important;
+  }
+}

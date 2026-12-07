@@ -1,0 +1,71 @@
+{
+  "note": "14 bespoke watercolor-storybook illustrations were generated and installed in public/. The 10 items below currently use cohesive painterly fallbacks and can be drop-in replaced once the image-generation quota resets.",
+  "completed_bespoke": [
+    "public/scenes/scene_study.jpg",
+    "public/scenes/scene_library.jpg",
+    "public/scenes/scene_square.jpg",
+    "public/scenes/scene_lakeside.jpg",
+    "public/portraits/portrait_stage_0.jpg",
+    "public/portraits/portrait_stage_1.jpg",
+    "public/endings/ending_garden.jpg",
+    "public/endings/ending_reason.jpg",
+    "public/endings/ending_everyday.jpg",
+    "public/endings/ending_craft.jpg",
+    "public/endings/ending_silence.jpg",
+    "public/endings/ending_bridge.jpg",
+    "public/endings/ending_hearth.jpg",
+    "public/endings/ending_lantern.jpg"
+  ],
+  "pending_bespoke": [
+    {
+      "path": "public/scenes/scene_meadow.jpg",
+      "aspect": "16:9",
+      "subject": "Expansive sun-drenched European hillside meadow with swaying golden-green grass, wildflowers, wooden fence and winding dirt path under drifting painterly clouds"
+    },
+    {
+      "path": "public/scenes/scene_forest.jpg",
+      "aspect": "16:9",
+      "subject": "Serene woodland walking trail winding through tall European pines and birches with dappled golden sunbeams on mossy stones and ferns"
+    },
+    {
+      "path": "public/endings/ending_solitude.jpg",
+      "aspect": "4:3",
+      "subject": "고독의 철학자: Calm 30yo chestnut-haired scholar seated alone beside a tall open window at deep blue dawn, warm desk lamp glowing, tea cup on sill"
+    },
+    {
+      "path": "public/endings/ending_wanderer.jpg",
+      "aspect": "4:3",
+      "subject": "길 위의 철학자: Free-spirited 30yo traveler-scholar with worn canvas rucksack pausing on a windswept sunlit hilltop meadow trail overlooking a vast valley"
+    },
+    {
+      "path": "public/endings/ending_question.jpg",
+      "aspect": "4:3",
+      "subject": "질문의 철학자: Intrigued 30yo scholar perched on a stone ledge under a twilight archway holding a weathered notebook gazing at first evening stars"
+    },
+    {
+      "path": "public/endings/ending_architect.jpg",
+      "aspect": "4:3",
+      "subject": "질서의 철학자: Composed 30yo scholar at a honey-oak craftsman's table tuning an antique brass clockwork mechanism beside neatly aligned journals"
+    },
+    {
+      "path": "public/endings/ending_agora.jpg",
+      "aspect": "4:3",
+      "subject": "광장의 철학자: Warm articulate 30yo scholar seated on a sunlit European town square fountain rim conversing with friendly townspeople over coffee"
+    },
+    {
+      "path": "public/endings/ending_horizon.jpg",
+      "aspect": "4:3",
+      "subject": "새벽의 철학자: Serene 30yo scholar on a stone observatory balcony overlooking mist-filled hills as pale gold sunrise breaks across an indigo sky"
+    },
+    {
+      "path": "public/endings/ending_memory.jpg",
+      "aspect": "4:3",
+      "subject": "기록의 철학자: Nostalgic 30yo scholar in a sunlit attic study surrounded by bound diaries, pressed autumn leaves, vintage postcards, and fountain pen"
+    },
+    {
+      "path": "public/endings/ending_harmony.jpg",
+      "aspect": "4:3",
+      "subject": "여백의 철학자: Deeply serene 30yo scholar resting under a grand blooming tree on a quiet forest clearing with an open blank notebook and drifting spring petals"
+    }
+  ]
+}

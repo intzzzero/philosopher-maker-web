@@ -12,6 +12,7 @@ import {
   PROP_SLOT_HITBOXES,
   rectsOverlap,
   REDUCED_MOTION_FADE_SEC,
+  sampleCharacterMotion,
   sampleLighting,
   setReducedMotion,
   startLeapTransition,
@@ -179,5 +180,36 @@ describe('Prop-slot hitboxes', () => {
         placed,
       ),
     ).toBeNull();
+  });
+});
+
+describe('Grounded living-character AI', () => {
+  it('stays grounded (z=0) and transitions calmly across all 4 quiet-study stations without walking motion', () => {
+    const visited = new Set<string>();
+    const allowedPoses = new Set(['sofa_read', 'window_gaze', 'bookshelf_browse', 'desk_write']);
+
+    for (let t = 0; t < 40; t += 0.4) {
+      const m = sampleCharacterMotion('room', t, 0.45, false);
+      expect(m.z).toBe(0);
+      expect(allowedPoses.has(m.pose)).toBe(true);
+      expect(m.fadeAlpha).toBeGreaterThanOrEqual(0.25);
+      expect(m.fadeAlpha).toBeLessThanOrEqual(1);
+      visited.add(m.pose);
+    }
+
+    expect(visited.has('sofa_read')).toBe(true);
+    expect(visited.has('window_gaze')).toBe(true);
+    expect(visited.has('bookshelf_browse')).toBe(true);
+    expect(visited.has('desk_write')).toBe(true);
+
+    // Reduced motion remains calmly grounded at a seated station with full opacity
+    const rmDay = sampleCharacterMotion('room', 8.5, 0.45, true);
+    expect(rmDay.pose).toBe('sofa_read');
+    expect(rmDay.z).toBe(0);
+    expect(rmDay.fadeAlpha).toBe(1);
+    const rmNight = sampleCharacterMotion('room', 8.5, 0.9, true);
+    expect(rmNight.pose).toBe('desk_write');
+    expect(rmNight.z).toBe(0);
+    expect(rmNight.fadeAlpha).toBe(1);
   });
 });

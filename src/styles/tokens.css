@@ -1,6 +1,6 @@
 /*
- * PHILOSOZZY Editorial Sheet Tokens (Philosopher Maker — Web Edition)
- * Derived from ../philosozzy/src/styles/tokens.css
+ * Warm Dark Classic Study / Princess Maker Design Tokens (Philosopher Maker — Web Edition)
+ * Unified dark charcoal, warm cream parchment text, antique gold accents, WCAG AA contrast.
  */
 
 :root {
@@ -10,9 +10,9 @@
     roboto, 'Helvetica Neue', arial, sans-serif;
   --font-serif: ridibatang, 'Pretendard Variable', pretendard, 'Iowan Old Style', serif;
 
-  --text-display: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
-  --text-title: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
-  --text-body: 1.0625rem;
+  --text-display: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+  --text-title: clamp(1.375rem, 1.1rem + 1vw, 1.9rem);
+  --text-body: 1rem;
   --text-ui: 0.9375rem;
   --text-meta: 0.8125rem;
   --text-caption: 0.75rem;
@@ -22,45 +22,42 @@
   --weight-semibold: 600;
   --weight-bold: 700;
 
-  --leading-tight: 1.2;
-  --leading-snug: 1.4;
+  --leading-tight: 1.22;
+  --leading-snug: 1.42;
   --leading-normal: 1.65;
-  --leading-read: 1.9;
+  --leading-read: 1.85;
 
   --tracking-tight: -0.02em;
   --tracking-wide: 0.12em;
 
-  /* Raw Color Tokens — Paper / Ink / Jazz Blue */
-  --color-bg: #f5f5f2;
-  --color-text: #111111;
-  --color-muted: #6f6f6f;
-  --color-border: #d8d8d3;
-  --color-border-strong: #8a8a86;
-  --color-fill-subtle: rgb(17 17 17 / 5%);
-  --color-primary: #002b72;
-  --color-primary-fg: #f5f5f2;
-  --color-highlight: #bac5d3;
+  /* Warm Dark Study Palette */
+  --color-bg: #121210;
+  --color-surface: #1b1a17;
+  --color-surface-elevated: #24221e;
+  --color-surface-hover: #2c2924;
+  --color-text: #efeae0;
+  --color-text-bright: #f8f4ec;
+  --color-muted: #a0988b;
+  --color-border: #312e28;
+  --color-border-strong: #554e42;
+  --color-gold: #dec38c;
+  --color-gold-strong: #ebd4a3;
+  --color-gold-soft: rgb(222 195 140 / 14%);
+  --color-sage: #7c9473;
+  --color-fill-subtle: rgb(239 234 224 / 6%);
 
-  --color-invert-bg: #111111;
-  --color-invert-fg: #f5f5f2;
-  --color-invert-muted: #9a9a96;
-  --color-invert-border: #2c2c2b;
-  --color-invert-border-strong: #6f6f6c;
-  --color-invert-primary: #8fb6f2;
-  --color-invert-primary-fg: #111111;
-
-  /* Semantic Bridge */
+  /* Semantic Aliases */
   --background: var(--color-bg);
   --foreground: var(--color-text);
   --muted-foreground: var(--color-muted);
   --border: var(--color-border);
   --border-strong: var(--color-border-strong);
-  --primary: var(--color-primary);
-  --primary-foreground: var(--color-primary-fg);
+  --primary: var(--color-gold);
+  --primary-foreground: #141311;
   --fill-subtle: var(--color-fill-subtle);
-  --focus-ring: var(--color-primary);
+  --focus-ring: var(--color-gold-strong);
 
-  /* Spacing & Square Geometry */
+  /* Spacing & Refined Frame Radii */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -70,56 +67,17 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
-  --radius-sm: 0;
-  --radius-md: 0;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-fast: 120ms;
-  --duration-normal: 220ms;
+  --duration-fast: 140ms;
+  --duration-normal: 240ms;
   --duration-panel: 420ms;
 
   /* Layout */
-  --measure: 42rem;
-  --gutter: clamp(1rem, 3vw, 2rem);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --color-bg: #121212;
-    --color-text: #eeeeeb;
-    --color-muted: #9b9b98;
-    --color-border: #2b2b2a;
-    --color-border-strong: #6d6d6a;
-    --color-fill-subtle: rgb(238 238 235 / 6%);
-    --color-primary: #8fb6f2;
-    --color-primary-fg: #121212;
-    --color-highlight: #04265f;
-    --color-invert-bg: #eeeeeb;
-    --color-invert-fg: #121212;
-    --color-invert-muted: #6b6b6b;
-    --color-invert-border: #d8d8d3;
-    --color-invert-border-strong: #878783;
-    --color-invert-primary: #002b72;
-    --color-invert-primary-fg: #eeeeeb;
-  }
-}
-
-:root[data-theme='dark'] {
-  --color-bg: #121212;
-  --color-text: #eeeeeb;
-  --color-muted: #9b9b98;
-  --color-border: #2b2b2a;
-  --color-border-strong: #6d6d6a;
-  --color-fill-subtle: rgb(238 238 235 / 6%);
-  --color-primary: #8fb6f2;
-  --color-primary-fg: #121212;
-  --color-highlight: #04265f;
-  --color-invert-bg: #eeeeeb;
-  --color-invert-fg: #121212;
-  --color-invert-muted: #6b6b6b;
-  --color-invert-border: #d8d8d3;
-  --color-invert-border-strong: #878783;
-  --color-invert-primary: #002b72;
-  --color-invert-primary-fg: #eeeeeb;
+  --measure: 44rem;
+  --gutter: clamp(0.875rem, 2.5vw, 1.75rem);
 }
