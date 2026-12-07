@@ -1164,3 +1164,443 @@ button {
     animation: none !important;
   }
 }
+
+/* ══ Pixel-first stage & Princess Maker talk UI (HOPPER_40) ═══════════════════════════════════════
+ * Inside the diorama every colour comes from src/assets/palette/hopper_40.json. Frames are stepped
+ * pixel borders made of hard box-shadows (no blur, no radius) so they scale like the art.
+ */
+
+:root {
+  --hp-ink: #1b1e23;
+  --hp-night: #1f2a3a;
+  --hp-night-blue: #2b3b52;
+  --hp-cream: #f1e3c2;
+  --hp-ochre-light: #e5cc97;
+  --hp-ochre: #d9b26f;
+  --hp-umber: #8c6a3c;
+  --hp-lamp: #ffe9a8;
+  --hp-sage-light: #9caf7e;
+  --hp-salmon: #d98a5e;
+  --hp-px: 3px;
+}
+
+.pm-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pm-pixel-img {
+  image-rendering: pixelated;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pm-pixel-frame {
+  border-radius: 0;
+  border: 0;
+  box-shadow:
+    0 0 0 var(--hp-px) var(--hp-ink),
+    0 0 0 calc(var(--hp-px) * 2) var(--hp-ochre),
+    0 0 0 calc(var(--hp-px) * 3) var(--hp-umber),
+    0 0 0 calc(var(--hp-px) * 4) var(--hp-ink);
+  margin: calc(var(--hp-px) * 4);
+}
+
+.pm-play {
+  position: relative;
+}
+
+.pm-pixel-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 480 / 288;
+  background: var(--hp-night);
+  overflow: hidden;
+  cursor: default;
+  user-select: none;
+}
+
+.pm-intro .pm-pixel-stage {
+  border-bottom: var(--hp-px) solid var(--hp-ink);
+}
+
+.pm-pixel-stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.pm-pixel-stage .pm-stage__caption {
+  border-radius: 0;
+  backdrop-filter: none;
+  background: rgb(31 42 58 / 88%);
+  border: var(--hp-px) solid var(--hp-ink);
+  box-shadow: inset 0 0 0 1px var(--hp-umber);
+}
+
+.pm-pixel-stage .pm-stage__caption-name {
+  color: var(--hp-ochre-light);
+}
+
+.pm-pixel-stage .pm-stage__caption-sub {
+  color: var(--hp-cream);
+}
+
+.pm-pixel-stage .pm-stage__leap-banner {
+  border-radius: 0;
+  background: var(--hp-night);
+  border: var(--hp-px) solid var(--hp-ochre);
+  color: var(--hp-lamp);
+}
+
+/* Talk window: face on the left, text window on the right, anchored to the bottom of the scene. */
+.pm-talk {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  cursor: pointer;
+  animation: pm-talk-open 160ms steps(3) both;
+}
+
+.pm-talk__face {
+  flex: none;
+  width: clamp(84px, 17vw, 160px);
+  aspect-ratio: 1;
+  background: var(--hp-night);
+}
+
+.pm-talk__face img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.pm-talk__window {
+  position: relative;
+  flex: 1;
+  min-height: clamp(84px, 17vw, 160px);
+  padding: 0.7rem 0.95rem 1.4rem;
+  background: rgb(31 42 58 / 94%);
+  color: var(--hp-cream);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pm-talk--narration .pm-talk__window {
+  background: rgb(27 30 35 / 92%);
+  font-style: normal;
+}
+
+.pm-talk__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.pm-talk__name {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-meta);
+  color: var(--hp-lamp);
+  padding: 0.05rem 0.45rem;
+  background: var(--hp-night-blue);
+  border: 2px solid var(--hp-ochre);
+}
+
+.pm-talk__tag {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  color: var(--hp-ochre-light);
+  letter-spacing: 0.02em;
+}
+
+.pm-talk__text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 0.9rem + 0.4vw, 1.15rem);
+  line-height: 1.7;
+  color: var(--hp-cream);
+  word-break: keep-all;
+}
+
+.pm-talk--narration .pm-talk__text {
+  color: var(--hp-ochre-light);
+}
+
+.pm-talk__footnote {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  color: var(--hp-sage-light);
+}
+
+.pm-talk__pills {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.pm-talk__pills .pm-delta-pill {
+  border-radius: 0;
+  background: var(--hp-night-blue);
+  border: 2px solid var(--hp-ochre);
+  color: var(--hp-lamp);
+}
+
+.pm-talk__advance {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.25rem;
+  background: none;
+  border: 0;
+  color: var(--hp-lamp);
+  font-size: 0.9rem;
+  cursor: pointer;
+  animation: pm-advance-blink 900ms steps(2) infinite;
+}
+
+.pm-talk__advance:focus-visible,
+.pm-command__item:focus-visible {
+  outline: 3px solid var(--hp-lamp);
+  outline-offset: 2px;
+}
+
+@keyframes pm-advance-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pm-talk-open {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Command window (choices): top-right of the scene, like the classic schedule/command menu. */
+.pm-command {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: min(46%, 380px);
+  padding: 0.55rem 0.6rem 0.6rem;
+  background: rgb(31 42 58 / 96%);
+  animation: pm-talk-open 160ms steps(3) both;
+  z-index: 2;
+}
+
+.pm-command__title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  color: var(--hp-ochre-light);
+}
+
+.pm-command__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pm-command__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.42rem 0.5rem;
+  background: transparent;
+  border: 2px solid transparent;
+  color: var(--hp-cream);
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  cursor: pointer;
+  word-break: keep-all;
+}
+
+.pm-command__item:hover,
+.pm-command__item:focus-visible {
+  background: var(--hp-night-blue);
+  border-color: var(--hp-ochre);
+}
+
+.pm-command__item:hover .pm-command__key,
+.pm-command__item:focus-visible .pm-command__key {
+  background: var(--hp-lamp);
+}
+
+.pm-command__key {
+  flex: none;
+  width: 1.4rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-caption);
+  color: var(--hp-ink);
+  background: var(--hp-ochre);
+  line-height: 1.4rem;
+}
+
+/* Status window (opened on demand) */
+.pm-status {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(320px, calc(100% - 1.5rem));
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 0.75rem;
+  background: var(--color-surface);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pm-status__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Arrival & result pixel art */
+.pm-arrival__hero {
+  aspect-ratio: auto;
+  border-bottom: var(--hp-px) solid var(--hp-ochre);
+}
+
+.pm-arrival__hero img.pm-pixel-img {
+  height: auto;
+  object-fit: fill;
+}
+
+.pm-result-card__art {
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+
+/* Philosopher portrait row */
+.pm-phil-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pm-phil-row__label {
+  margin: 0;
+  font-size: var(--text-caption);
+  color: var(--color-muted);
+  letter-spacing: 0.04em;
+}
+
+.pm-phil-row__list {
+  display: flex;
+  gap: 1.1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pm-phil {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  --hp-px: 2px;
+}
+
+.pm-phil__frame {
+  width: 64px;
+  height: 64px;
+  background: var(--hp-cream);
+  display: grid;
+  place-items: center;
+}
+
+.pm-phil__frame img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.pm-phil__initial {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--hp-night);
+}
+
+.pm-phil__name {
+  font-size: var(--text-caption);
+  color: var(--color-text);
+}
+
+@media (max-width: 620px) {
+  .pm-talk {
+    left: 0.4rem;
+    right: 0.4rem;
+    bottom: 0.4rem;
+  }
+
+  .pm-talk__window {
+    padding: 0.5rem 0.65rem 1.2rem;
+  }
+
+  /* On phones the scene is short: the talk + command windows stack below it instead of covering it. */
+  .pm-play .pm-talk,
+  .pm-play .pm-command {
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin: calc(var(--hp-px) * 4) 0.4rem;
+  }
+
+  .pm-play .pm-pixel-stage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pm-play .pm-pixel-stage__canvas {
+    position: relative;
+    aspect-ratio: 480 / 288;
+    height: auto;
+  }
+
+  .pm-play .pm-stage__caption {
+    position: absolute;
+  }
+
+  .pm-play .pm-talk {
+    order: 1;
+  }
+
+  .pm-play .pm-command {
+    order: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-talk,
+  .pm-command,
+  .pm-talk__advance {
+    animation: none;
+  }
+}

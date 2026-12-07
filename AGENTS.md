@@ -10,7 +10,8 @@ Shared workspace instructions for **Antigravity (`agy`)**, **Codex**, **Gemini C
 - **Brand**: **PHILOSOZZY** (*"Jazz thinks. Philosophy listens."* — always uppercase `PHILOSOZZY` in UI, copy, and metadata).
 - **Concept**: A 3–5 minute free, ad-free, account-free pixel-art web game where the player guides a person from age 8 to 30 across **two seasonal cycles** and **continuous day/night passage**, discovering at the end that the player's own choices and standards are already philosophy.
 - **Stack**: **Astro + React (game island) + TypeScript** + Pure TS deterministic game engine (`src/engine/`) + 8-layer 2D diorama & Canvas result-card compositor (`src/diorama/`) + **Cloudflare Workers Static Assets** (`philosopher.philosozzy.com`) + R2 (`bucket.philosozzy.com`).
-- **Sibling Brand Repo**: `/Users/intzzzero/Dev/MyApps/philosozzy` is the live web magazine. **Read-only reference** for brand tokens, editorial voice, and verified published essay URLs (`status: published`). Never modify it from this repository.
+- **Sibling Brand Repo**: the `philosozzy` web magazine repo is a **read-only reference for brand tokens only**. Game dialogue is **not** based on PHILOSOZZY essays, and the game never links to them.
+- **Art pipeline reference**: `../ihateovertime` (palette-locked PixelLab → `quantize_2d.py` → manifest/audit flow), adapted here under `scripts/assets/`.
 - **Authoritative Docs**:
   - Documentation index: [docs/README.md](./docs/README.md)
   - Authoritative plan (v0.2): [docs/plan/PLAN_v2.md](./docs/plan/PLAN_v2.md)
@@ -43,7 +44,7 @@ Never violate these rules when writing code, copy, data, or visual assets:
 
        당신 또한 철학자다.
      ```
-   - Never overlap share buttons, replay buttons, essay recommendations, purchase prompts, or popups during this sequence. `PHILOSOZZY / Jazz thinks. Philosophy listens.` appears quietly afterwards.
+   - Never overlap share buttons, replay buttons, recommendations, purchase prompts, or popups during this sequence. `PHILOSOZZY / Jazz thinks. Philosophy listens.` appears quietly afterwards.
 3. **Pure TypeScript Deterministic Core (`src/engine/`)**:
    - Zero Astro, React, DOM, Canvas, Audio, or network dependencies inside `src/engine/`.
    - Track 6 independent traits (`freedom`, `reason`, `experience`, `skepticism`, `temperance`, `solidarity`) + experience tags + explicit deterministic tie-breakers (24yo final question → 18yo trial response → most recently reinforced trait).
@@ -54,19 +55,24 @@ Never violate these rules when writing code, copy, data, or visual assets:
      - *Ambient flow*: continuous compressed day/night cycle (~18–24s per day) moving sun/moon/stars & distant streetlights outside AND shifting window light beams, auto-lighting desk lamp/candles, and day/night character loops inside.
      - *Leap acceleration*: 2–3s compressed timelapse on choice confirmation (1.5–2 smooth day/night waves `<3Hz`, seasonal morph of tree/weather/room props/clothing, spinning wall clock & age counter).
    - Keep outer editorial UI text surfaces at fixed contrast; respect `prefers-reduced-motion` with calm static color-temperature fades.
-5. **Isometric Floating Cutaway Room & 6 Persistent Prop Slots**:
-   - Anchor the journey in one **isometric floating cutaway room diorama** (quarter-view / isometric 3/4 miniature cutaway box with two exposed back walls meeting at the top corner, open front sides, wooden floor & rug, left large window + sill + warm lamps, right study wall/desk/bookshelf/poster, resting on a floating slab — see composition reference `docs/design/references/isometric_room_composition_ref.jpg`).
-   - Choices from ages 8–18 accumulate permanently in **6 isometric prop slots** (and remain inspectable on hover/tap for a one-line memory).
-   - Only ages 14 (vacation) and 20 (experiencing the world) temporarily step out to matching isometric exterior cutaway scenes before returning to the room; age 30 returns to the exact opening isometric framing with a grown tree outside the cutaway/window and all 6 accumulated props.
-   - The **same layered isometric pixel compositor** drives both the live diorama and the personalized 30-year-old result card PNG.
-6. **Dual-Layer Visual Identity (Painterly Pixel Diorama + PHILOSOZZY Editorial Sheet)**:
-   - *Inside the diorama*: **Real 16-bit painterly pixel art** (Edward Hopper-like quiet light, European classical study textures, rich pixel-art illustration/sprites, muted base palette + 4-season lighting variations, integer pixel crispness `image-rendering: pixelated`, zero mixels). **Do NOT ship crude geometric `fillRect` placeholder shapes as final art**—run genuine hands-on Pixelcore evaluation and/or bespoke high-craft 16-bit pixel-art raster/sprite production before locking the visual pipeline.
-   - *Outside the diorama (frame, diary, common ending, result card)*: `PHILOSOZZY` design tokens — Paper `#F5F5F2`, Ink `#111111`, Muted `#6F6F6F`, Line `#D8D8D3`, square geometry (`radius: 0`), **RIDIBatang** (headings/diary/endings) + **Pretendard Variable** (age/season meta/UI), and **Jazz Blue (`#002B72`, dark `#8FB6F2`)** strictly for interactive touchpoints, numbers, and focus rings.
+5. **Pixel-First Screen, Princess Maker Talk UI & 6 Persistent Memories**:
+   - The default game view is a **HOPPER_40 pixel scene plate** (480×288, one per location in `public/pixel/scenes/`) drawn on a canvas at integer scale with `image-rendering: pixelated`; day/night and season particles are drawn into the same low-res buffer (`src/diorama/atmosphere.ts`).
+   - A **face illustration + talk window** (Princess Maker style) appears **only while someone speaks** — narration, the child's question, the child's reaction. The command window (choices) opens beside it once the question is fully shown. Otherwise the scene stands alone.
+   - Faces are 160×160 HOPPER_40 busts per growth stage × expression (`neutral`, `curious`, `pushback`) in `public/pixel/faces/`; a missing expression falls back to `neutral`.
+   - Answers from ages 8–18 accumulate as **6 memory objects** (props), inspectable in the on-demand status window.
+6. **Dual-Layer Visual Identity (Hopper-Palette Pixel Art + Editorial Sheet)**:
+   - *Inside the diorama (scenes, faces, endings, philosopher portraits)*: **pixel art in the style of Edward Hopper's quiet light** — flat ochre/cream wall planes, long hard-edged sun bands, teal-green and navy shadows, sparse contemplative figures. Every pixel snaps to the single master palette `src/assets/palette/hopper_40.json` (binary alpha, zero mixels). Prompts describe the style only; they never name the artist or any brand.
+   - Pixelcore scene experiments live in `art/pixelcore/<scene>/` but are **not shipped**: the user preferred the painted plates. `python3 scripts/assets/import_pixelcore.py <scene>` would ship one (manifest `source: pixelcore`) only on the user's say-so.
+   - New art goes through **one path only**: `scripts/generate-pixellab-hopper.mjs` (plan → `run --execute --max N` after the user approves the count → look at candidates → `pick`) → `scripts/assets/quantize_2d.py` → `scripts/asset_manifest.json` → `pnpm lint:assets`. Legacy painted JPGs may only appear as palette-converted interim plates (`source: legacy-conversion`) until redrawn. **Do NOT ship crude geometric `fillRect` placeholder shapes as final art.**
+   - *Outside the diorama (frame, common ending, result page)*: editorial tokens in `src/styles/tokens.css`, **RIDIBatang** (headings/endings) + **Pretendard Variable** (meta/UI), square pixel frames around in-diorama art.
    - **Mandatory Font License Notice**: Whenever RIDIBatang is shipped, preserve its required attribution as an independent sentence in the footer.
-7. **PHILOSOZZY Prose Hygiene & Verified Essay Links**:
+7. **Prose Hygiene & Philosophically Accurate Q&A**:
    - Write natural, living everyday Korean. Ban habitual clichés and didactic crutches (`서늘한`, `단정한`, `정직한`, `마음의 결`, `사유의 결`, `단단한 태도`, `그러므로 우리는 ~해야 한다`).
-   - Result cards combine **poetic title + living attitude sentence** newly authored for the game; never disguise original copy as real philosopher quotes.
-   - Only link to real `status: published` essays verified in `../philosozzy/src/content/stories/` (`https://philosozzy.com/essays/<slug>/`), shown **only after** the common ending.
+   - Each stage's child question is a **genuine classical philosophical problem** in a child's words; each guardian answer paraphrases a **documented position of a real (deceased) thinker** (`thinkerId`, `source`). Every claim is backed by [docs/content/philosophy-sources.md](./docs/content/philosophy-sources.md) (work + section); no source, no claim.
+   - Answers are the guardian speaking directly to the child in everyday words — never book quotations or hearsay. `thinkerId`/`source` stay in data and docs as evidence only and are **never shown in dialogue**.
+   - The child's replies (`childReply`, `tensionReply`) are the child's **own realization** from its own experience: no hearsay (`~래요`, `~대요`, `~라니`), no echo of the guardian (`~하셨잖아요`), no philosopher names or quotations (`pnpm lint:copy` enforces this).
+   - Endings name 2–3 real philosophers of the tradition they resemble (`philosopherIds`, shown as a small portrait row with names only). Title + attitude sentence remain newly authored for the game.
+   - No PHILOSOZZY essay links or essay-derived dialogue anywhere in the game.
 8. **Zero Backend, Zero Ads, Zero Accounts**:
    - Static frontend only (optional `localStorage` resume with a clear reset control). No backend DB, no login wall, no runtime generative AI API calls, no ads or paywalls.
    - If anonymous analytics are added later, never transmit choice text or diary prose; record only minimal anonymous funnel counts.
@@ -75,7 +81,7 @@ Never violate these rules when writing code, copy, data, or visual assets:
    - Start audio only after first user interaction; always provide an accessible mute toggle.
    - Provide Web Share API (with PNG file when supported) plus PNG download and link copy fallbacks. Ensure keyboard navigation, visible focus rings, ARIA labels, and WCAG AA contrast.
 10. **Stable IDs for Future Localization**:
-    - Reference stages, choices, props, endings, and essays by stable IDs in engine logic and `localStorage` (never by localized Korean display text) so English localization can be added cleanly later.
+    - Reference stages, choices, props, endings, and philosophers by stable IDs in engine logic and `localStorage` (never by localized Korean display text) so English localization can be added cleanly later.
 
 ---
 
@@ -85,11 +91,12 @@ Never violate these rules when writing code, copy, data, or visual assets:
 - **`CLAUDE.md`** contains only `@./AGENTS.md`.
 - **`GEMINI.md`** is a minimal pointer stub; `.gemini/settings.json` sets `"contextFileName": ["AGENTS.md"]`.
 - **`.agents/skills/`** is the **only copy** of project skills:
-  - `narrative-attitude-writing` — Choices, diary reactions, 16/18yo variation, ending attitudes, prose hygiene & essay mapping.
+  - `narrative-attitude-writing` — Philosophical questions, thinker-grounded answers & sources, child reactions, 16/18yo variation, ending attitudes & prose hygiene.
   - `growth-engine-simulation` — Pure TS `src/engine/`, 6 traits, tie-breakers, personalization & `4^8` exhaustive balance tests.
   - `diorama-time-compositor` — Continuous clock, 2-tier tempo, exterior×interior day/night & seasons, 8-layer compositor & PNG card renderer.
-  - `pixel-art-asset-pipeline` — 16-bit pixel specs, palette & seasonal lighting, 6 prop slots, Pixelcore gate & layered jazz audio.
+  - `pixel-art-asset-pipeline` — HOPPER_40 palette, PixelLab plan/run/pick, quantize & audit, faces/endings/portraits specs & layered jazz audio.
   - `editorial-web-ui-a11y` — `PHILOSOZZY` editorial sheet tokens, common ending quiet sequence, sharing, a11y & Cloudflare Workers deploy.
+  - `pixelcore` — upstream `xikhar/pixelcore` (MIT) procedural lit pixel-art engine & scripts, used to build the 6 scene plates in `art/pixelcore/` (its gallery and shot folders are git-ignored).
 - **`.claude/skills/<name>`** must be a symlink to `../../.agents/skills/<name>`.
 - **Never create `.gemini/skills/`** (causes duplicate-skill name collisions in Gemini CLI).
 
@@ -111,11 +118,11 @@ philosopher-maker-web/
 │   ├── CHECKLIST.md                  # Stage 0~5 implementation checklist
 │   ├── plan/                         # PLAN_v1.md (archive), PLAN_v2.md (current)
 │   ├── design/                       # DESIGN_01 ~ DESIGN_05 detailed specs
-│   └── content/                      # Verified essay mappings, copy & l10n sheets
-├── scripts/                          # 4^8 path simulator, agent/copy/asset lint scripts
+│   └── content/                      # philosophy-sources.md (Q&A evidence), copy & l10n sheets
+├── scripts/                          # 4^8 simulator, lints, PixelLab generator, assets/ (palette, quantize, audit)
 └── src/
     ├── engine/                       # Pure TS deterministic growth & personalization core
-    ├── data/                         # stages, choices, props, endings, essays catalogs
+    ├── data/                         # stages, choices, props, endings, philosophers catalogs
     ├── diorama/                      # Continuous clock, 8-layer 2D compositor & PNG card renderer
     ├── audio/                        # Season & growth layered jazz/acoustic audio manager
     ├── components/                   # React game island + Astro editorial UI components
@@ -134,5 +141,6 @@ philosopher-maker-web/
   - `pnpm test` — Pure engine unit tests & common-ending integrity checks
   - `pnpm sim:paths` — Exhaustive `4^8 = 65,536` path balance & determinism verification
   - `pnpm lint:agents` — Single-source wiring & `.claude/skills/` symlink integrity
+  - `pnpm lint:assets` — Every `public/pixel/` PNG is in the manifest, HOPPER_40-only, binary alpha; lists art still pending PixelLab
   - `pnpm build` — Production static build check before deployment
 - Keep commits small, focused, and free of secrets or Cloudflare deployment tokens.

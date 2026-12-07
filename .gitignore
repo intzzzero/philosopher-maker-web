@@ -26,3 +26,11 @@ Thumbs.db
 # Logs & Test Output
 *.log
 coverage/
+
+# Pixelcore skill gallery (10 MB of reference renders; re-fetch from github.com/xikhar/pixelcore)
+.agents/skills/pixelcore/assets/gallery/
+# Pixelcore working projects
+art/pixelcore/**/shots/
+art/pixelcore/**/rounds/
+# Pixelcore engine copied into each experiment by new-project.mjs (the skill keeps the source)
+art/pixelcore/*/engine/

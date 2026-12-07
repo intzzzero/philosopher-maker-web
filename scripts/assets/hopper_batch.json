@@ -1,0 +1,1031 @@
+{
+  "style_suffix": "quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+  "negative": "blurry, anti-aliased, gradient noise, 3d render, neon, anime, chibi, text, watermark, frame, border, photo",
+  "palette": "src/assets/palette/hopper_40.png",
+  "items": [
+    {
+      "name": "scene_study",
+      "category": "scenes",
+      "out": "public/pixel/scenes/scene_study.png",
+      "width": 400,
+      "height": 240,
+      "init": "public/pixel/scenes/scene_study.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "interior of a small study corner room in morning light, tall window on the left casting a bright trapezoid of sun on a plain wall, wooden desk with lamp, bookshelf, one empty chair, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        288
+      ]
+    },
+    {
+      "name": "scene_library",
+      "category": "scenes",
+      "out": "public/pixel/scenes/scene_library.png",
+      "width": 400,
+      "height": 240,
+      "init": "public/pixel/scenes/scene_library.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "old public library reading room, tall windows, long wooden table, green-shaded lamps, rows of shelves, afternoon light bands on the floor, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        288
+      ]
+    },
+    {
+      "name": "scene_square",
+      "category": "scenes",
+      "out": "public/pixel/scenes/scene_square.png",
+      "width": 400,
+      "height": 240,
+      "init": "public/pixel/scenes/scene_square.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "small town square with brick storefronts, a corner cafe with large plate-glass window, empty sidewalk, long late-afternoon shadows, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        288
+      ]
+    },
+    {
+      "name": "scene_lakeside",
+      "category": "scenes",
+      "out": "public/pixel/scenes/scene_lakeside.png",
+      "width": 400,
+      "height": 240,
+      "init": "public/pixel/scenes/scene_lakeside.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "quiet lakeside with a white clapboard house and wooden dock, flat calm water, low hills, evening sky, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        288
+      ]
+    },
+    {
+      "name": "scene_meadow",
+      "category": "scenes",
+      "out": "public/pixel/scenes/scene_meadow.png",
+      "width": 400,
+      "height": 240,
+      "init": "public/pixel/scenes/scene_meadow.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "open hillside meadow with a lone white farmhouse and a dirt road, tall grass bending in wind, high clouds, strong sun, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        288
+      ]
+    },
+    {
+      "name": "scene_forest",
+      "category": "scenes",
+      "out": "public/pixel/scenes/scene_forest.png",
+      "width": 400,
+      "height": 240,
+      "init": "public/pixel/scenes/scene_forest.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "edge of a pine forest with a narrow road and a lone gas-station-like wooden shed, dark tree wall, late light on the road, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        288
+      ]
+    },
+    {
+      "name": "child_0_neutral",
+      "category": "faces",
+      "out": "public/pixel/faces/child_0_neutral.png",
+      "width": 160,
+      "height": 160,
+      "init": "public/pixel/faces/child_0_neutral.png",
+      "init_strength": 250,
+      "view": "side",
+      "no_background": false,
+      "description": "head-and-shoulders portrait of the same Korean-European child of 8 with short messy chestnut hair, green cardigan, white collar, calm attentive face looking at the viewer, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "child_0_curious",
+      "category": "faces",
+      "out": "public/pixel/faces/child_0_curious.png",
+      "width": 160,
+      "height": 160,
+      "init": "public/pixel/faces/child_0_neutral.png",
+      "init_strength": 350,
+      "view": "side",
+      "no_background": false,
+      "description": "head-and-shoulders portrait of the same Korean-European child of 8 with short messy chestnut hair, green cardigan, white collar, curious slightly raised eyebrows, lips parted as if asking a question, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "child_0_pushback",
+      "category": "faces",
+      "out": "public/pixel/faces/child_0_pushback.png",
+      "width": 160,
+      "height": 160,
+      "init": "public/pixel/faces/child_0_neutral.png",
+      "init_strength": 350,
+      "view": "side",
+      "no_background": false,
+      "description": "head-and-shoulders portrait of the same Korean-European child of 8 with short messy chestnut hair, green cardigan, white collar, frowning slightly, unconvinced, chin lowered, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "child_1_neutral",
+      "category": "faces",
+      "out": "public/pixel/faces/child_1_neutral.png",
+      "width": 160,
+      "height": 160,
+      "init": "public/pixel/faces/child_1_neutral.png",
+      "init_strength": 250,
+      "view": "side",
+      "no_background": false,
+      "description": "head-and-shoulders portrait of the same Korean-European child of 12 with short messy chestnut hair, ochre knit sweater, satchel strap, calm attentive face looking at the viewer, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "child_1_curious",
+      "category": "faces",
+      "out": "public/pixel/faces/child_1_curious.png",
+      "width": 160,
+      "height": 160,
+      "init": "public/pixel/faces/child_1_neutral.png",
+      "init_strength": 350,
+      "view": "side",
+      "no_background": false,
+      "description": "head-and-shoulders portrait of the same Korean-European child of 12 with short messy chestnut hair, ochre knit sweater, satchel strap, curious slightly raised eyebrows, lips parted as if asking a question, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "child_1_pushback",
+      "category": "faces",
+      "out": "public/pixel/faces/child_1_pushback.png",
+      "width": 160,
+      "height": 160,
+      "init": "public/pixel/faces/child_1_neutral.png",
+      "init_strength": 350,
+      "view": "side",
+      "no_background": false,
+      "description": "head-and-shoulders portrait of the same Korean-European child of 12 with short messy chestnut hair, ochre knit sweater, satchel strap, frowning slightly, unconvinced, chin lowered, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "child_2_neutral",
+      "category": "faces",
+      "out": "public/pixel/faces/child_2_neutral.png",
+      "width": 160,
+      "height": 160,
+      "init": "public/pixel/faces/child_2_neutral.png",
+      "init_strength": 250,
+      "view": "side",
+      "no_background": false,
+      "description": "head-and-shoulders portrait of the same Korean-European young adult of 20 with short messy chestnut hair, tan jacket over white shirt, calm attentive face looking at the viewer, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "child_2_curious",
+      "category": "faces",
+      "out": "public/pixel/faces/child_2_curious.png",
+      "width": 160,
+      "height": 160,
+      "init": "public/pixel/faces/child_2_neutral.png",
+      "init_strength": 350,
+      "view": "side",
+      "no_background": false,
+      "description": "head-and-shoulders portrait of the same Korean-European young adult of 20 with short messy chestnut hair, tan jacket over white shirt, curious slightly raised eyebrows, lips parted as if asking a question, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "child_2_pushback",
+      "category": "faces",
+      "out": "public/pixel/faces/child_2_pushback.png",
+      "width": 160,
+      "height": 160,
+      "init": "public/pixel/faces/child_2_neutral.png",
+      "init_strength": 350,
+      "view": "side",
+      "no_background": false,
+      "description": "head-and-shoulders portrait of the same Korean-European young adult of 20 with short messy chestnut hair, tan jacket over white shirt, frowning slightly, unconvinced, chin lowered, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "child_3_neutral",
+      "category": "faces",
+      "out": "public/pixel/faces/child_3_neutral.png",
+      "width": 160,
+      "height": 160,
+      "init": "public/pixel/faces/child_3_neutral.png",
+      "init_strength": 250,
+      "view": "side",
+      "no_background": false,
+      "description": "head-and-shoulders portrait of the same Korean-European adult of 30 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, calm attentive face looking at the viewer, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "child_3_curious",
+      "category": "faces",
+      "out": "public/pixel/faces/child_3_curious.png",
+      "width": 160,
+      "height": 160,
+      "init": "public/pixel/faces/child_3_neutral.png",
+      "init_strength": 350,
+      "view": "side",
+      "no_background": false,
+      "description": "head-and-shoulders portrait of the same Korean-European adult of 30 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, curious slightly raised eyebrows, lips parted as if asking a question, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "child_3_pushback",
+      "category": "faces",
+      "out": "public/pixel/faces/child_3_pushback.png",
+      "width": 160,
+      "height": 160,
+      "init": "public/pixel/faces/child_3_neutral.png",
+      "init_strength": 350,
+      "view": "side",
+      "no_background": false,
+      "description": "head-and-shoulders portrait of the same Korean-European adult of 30 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, frowning slightly, unconvinced, chin lowered, plain warm wall behind with one diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "ending_garden",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_garden.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_garden.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old sitting alone on a garden bench in spring morning sun, small potted plants, a book on the knee, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_solitude",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_solitude.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_solitude.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old seated alone by an open window before dawn, desk lamp on, distant town lights, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_reason",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_reason.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_reason.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old at a library table in clear autumn afternoon light, papers with geometric diagrams, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_everyday",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_everyday.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_everyday.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old walking out of a bakery onto a rain-washed street on a summer morning, paper bag in hand, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_wanderer",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_wanderer.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_wanderer.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old with a backpack standing on a hillside road looking at a far horizon, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_question",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_question.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_question.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old sitting on stone steps under an arch at evening, writing in a small notebook, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_architect",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_architect.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_architect.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old at a clean oak desk in clear morning light, writing an ordered list, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_agora",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_agora.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_agora.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old talking with neighbours by a fountain in a small town square, late afternoon, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_craft",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_craft.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_craft.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old at a carpenter workbench with wood shavings, sunlight across the wall, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_silence",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_silence.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_silence.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old sitting at the end of a wooden dock at dusk, still water, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_bridge",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_bridge.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_bridge.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "three friends sitting side by side on a park bench in autumn, one holding a guitar, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_hearth",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_hearth.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_hearth.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old setting a teapot and bread on a kitchen table on a winter evening, lit window, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_lantern",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_lantern.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_lantern.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old holding a brass lantern on a stone bridge between town and forest at dusk, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_horizon",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_horizon.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_horizon.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old standing at an open window at dawn, golden horizon over misty hills, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_memory",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_memory.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_memory.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old opening an old diary with pressed leaves at a library desk in autumn, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "ending_harmony",
+      "category": "endings",
+      "out": "public/pixel/endings/ending_harmony.png",
+      "width": 400,
+      "height": 300,
+      "init": "public/pixel/endings/ending_harmony.png",
+      "init_strength": 300,
+      "view": "side",
+      "no_background": false,
+      "description": "a 30-year-old sitting under a tree at the forest edge in spring with an open blank notebook, solitary figure seen from a distance, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+      "ship_size": [
+        480,
+        360
+      ]
+    },
+    {
+      "name": "socrates",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/socrates.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of ancient Greek man, bald head, snub nose, full curly grey beard, plain himation, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "aristotle",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/aristotle.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of ancient Greek man, short curly hair, trimmed beard, draped chiton, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "epicurus",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/epicurus.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of ancient Greek man, long beard, calm face, simple cloak, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "lucretius",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/lucretius.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of ancient Roman man, short hair, clean-shaven, toga, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "pyrrho",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/pyrrho.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of ancient Greek elder, long white beard, serene expressionless face, plain cloak, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "sextus_empiricus",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/sextus_empiricus.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of Greco-Roman physician, short beard, plain tunic, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "cicero",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/cicero.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of ancient Roman statesman, short receding hair, clean-shaven, toga, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "seneca",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/seneca.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of ancient Roman man, balding, short scruffy beard, toga, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "epictetus",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/epictetus.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of ancient Greek former slave, beard, plain rough tunic, walking staff, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "marcus_aurelius",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/marcus_aurelius.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of Roman emperor, curly hair and full curly beard, military cloak, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "buddha",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/buddha.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of serene Indian monk, ushnisha topknot, elongated earlobes, simple saffron robe, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "confucius",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/confucius.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of elderly Chinese scholar, long grey beard, scholar cap, dark robe, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "mencius",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/mencius.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of Chinese scholar, black beard, scholar cap, robe, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "laozi",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/laozi.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of very old Chinese sage, long white beard, bald crown, plain robe, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "zhuangzi",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/zhuangzi.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of Chinese hermit sage, loose topknot, thin beard, light robe, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "montaigne",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/montaigne.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 16th-century French nobleman, balding, short beard, white ruff collar, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "descartes",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/descartes.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 17th-century French man, shoulder-length dark hair, thin moustache, white collar, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "spinoza",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/spinoza.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 17th-century Dutch man, long dark curly hair, dark coat, plain white collar, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "leibniz",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/leibniz.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 17th-century German man, large curly dark wig, coat with lace jabot, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "locke",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/locke.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 17th-century English man, long greying hair, thin face, dark coat, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "hume",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/hume.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 18th-century Scottish man, round face, powdered wig, embroidered coat, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "rousseau",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/rousseau.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 18th-century Genevan man, fur cap, dark coat, gentle face, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "kierkegaard",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/kierkegaard.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 19th-century Danish man, tall swept-up hair, thin face, high collar and cravat, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "emerson",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/emerson.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 19th-century New England man, long face, side-parted hair, dark coat, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "thoreau",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/thoreau.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 19th-century New England man, neck beard without moustache, plain coat, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "marx",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/marx.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 19th-century German man, large bushy grey beard and hair, dark frock coat, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "william_james",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/william_james.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 19th-century American man, trimmed beard, bow tie, tweed jacket, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "dewey",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/dewey.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of early 20th-century American man, white moustache, round glasses, suit, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "husserl",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/husserl.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of early 20th-century German professor, full white beard, round glasses, suit, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "sartre",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/sartre.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 20th-century French man, round thick glasses, pipe, suit and tie, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "arendt",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/arendt.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 20th-century German-American woman, short dark hair, cigarette in hand, dark suit, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "merleau_ponty",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/merleau_ponty.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 20th-century French man, receding hair, gentle face, suit, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    },
+    {
+      "name": "adorno",
+      "category": "philosophers",
+      "out": "public/pixel/philosophers/adorno.png",
+      "width": 96,
+      "height": 96,
+      "ship_size": [
+        48,
+        48
+      ],
+      "init": null,
+      "init_strength": null,
+      "view": "side",
+      "no_background": false,
+      "description": "small head-and-shoulders bust portrait of 20th-century German man, bald head, round glasses, suit and tie, three-quarter view, plain cream wall background with a soft diagonal band of sunlight, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border"
+    }
+  ]
+}

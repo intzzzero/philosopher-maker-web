@@ -1,0 +1,290 @@
+{
+  "assets": [
+    {
+      "path": "public/pixel/endings/ending_agora.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_agora.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_architect.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_architect.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_bridge.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_bridge.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_craft.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_craft.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_everyday.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_everyday.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_garden.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_garden.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_harmony.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_harmony.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_hearth.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_hearth.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_horizon.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_horizon.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_lantern.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_lantern.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_memory.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_memory.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_question.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_question.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_reason.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_reason.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_silence.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_silence.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_solitude.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_solitude.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/endings/ending_wanderer.png",
+      "size": [
+        480,
+        360
+      ],
+      "source": "legacy-conversion",
+      "from": "public/endings/ending_wanderer.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/faces/child_0_neutral.png",
+      "size": [
+        160,
+        160
+      ],
+      "source": "legacy-conversion",
+      "from": "public/portraits/portrait_stage_0.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/faces/child_1_neutral.png",
+      "size": [
+        160,
+        160
+      ],
+      "source": "legacy-conversion",
+      "from": "public/portraits/portrait_stage_1.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/faces/child_2_neutral.png",
+      "size": [
+        160,
+        160
+      ],
+      "source": "legacy-conversion",
+      "from": "public/portraits/portrait_stage_2.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/faces/child_3_neutral.png",
+      "size": [
+        160,
+        160
+      ],
+      "source": "legacy-conversion",
+      "from": "public/portraits/portrait_stage_3.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/scenes/scene_forest.png",
+      "size": [
+        480,
+        288
+      ],
+      "source": "legacy-conversion",
+      "from": "public/scenes/scene_forest.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/scenes/scene_lakeside.png",
+      "size": [
+        480,
+        288
+      ],
+      "source": "legacy-conversion",
+      "from": "public/scenes/scene_lakeside.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/scenes/scene_library.png",
+      "size": [
+        480,
+        288
+      ],
+      "source": "legacy-conversion",
+      "from": "public/scenes/scene_library.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/scenes/scene_meadow.png",
+      "size": [
+        480,
+        288
+      ],
+      "source": "legacy-conversion",
+      "from": "public/scenes/scene_meadow.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/scenes/scene_square.png",
+      "size": [
+        480,
+        288
+      ],
+      "source": "legacy-conversion",
+      "from": "public/scenes/scene_square.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/scenes/scene_study.png",
+      "size": [
+        480,
+        288
+      ],
+      "source": "legacy-conversion",
+      "from": "public/scenes/scene_study.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    }
+  ]
+}

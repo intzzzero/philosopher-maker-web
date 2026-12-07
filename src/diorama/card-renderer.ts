@@ -1,8 +1,9 @@
 import { BRAND_CREDIT } from '../data/common-ending';
+import { PHILOSOPHERS_BY_ID } from '../data/philosophers';
 import type { PersonalizedEnding } from '../engine/types';
 
 export const SHARE_CARD_WIDTH = 1080;
-export const SHARE_CARD_HEIGHT = 1680;
+export const SHARE_CARD_HEIGHT = 1920;
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
   if (typeof window === 'undefined' || typeof Image === 'undefined') {
@@ -15,6 +16,26 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
     img.src = src;
+  });
+}
+
+/** Stepped pixel frame in HOPPER_40 (ink / ochre / umber / ink), drawn outside the given box. */
+function drawPixelFrame(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  px: number,
+): void {
+  const rings = ['#1B1E23', '#D9B26F', '#8C6A3C', '#1B1E23'];
+  rings.forEach((color, i) => {
+    const o = (i + 1) * px;
+    ctx.fillStyle = color;
+    ctx.fillRect(x - o, y - o, w + o * 2, px);
+    ctx.fillRect(x - o, y + h + o - px, w + o * 2, px);
+    ctx.fillRect(x - o, y - o, px, h + o * 2);
+    ctx.fillRect(x + w + o - px, y - o, px, h + o * 2);
   });
 }
 
@@ -61,7 +82,7 @@ function wrapKoreanLines(
 /**
  * Renders the standalone dark-edition collectible Philosopher Share Card (1080×1680)
  * featuring the dedicated 16-philosopher painterly illustration, title & school subtitle,
- * 2-paragraph life narrative, personalized run facts (대표 저서 / 평생의 취미 / 가장 큰 영향을 준 스승),
+ * 2-paragraph life narrative, personalized run facts (대표 저서 / 마음에 남은 첫 대답 / 가장 큰 영향을 준 사상가),
  * and the dark inset signature quote box.
  */
 export async function renderResultCardCanvas(
@@ -71,7 +92,11 @@ export async function renderResultCardCanvas(
     await document.fonts.ready;
   }
 
-  const illustration = await loadImage(personalized.ending.illustrationPath);
+  const philosophers = personalized.ending.philosopherIds.map((id) => PHILOSOPHERS_BY_ID[id]);
+  const [illustration, ...portraits] = await Promise.all([
+    loadImage(personalized.ending.illustrationPath),
+    ...philosophers.map((p) => (p.portraitPath ? loadImage(p.portraitPath) : Promise.resolve(null))),
+  ]);
 
   const canvas = document.createElement('canvas');
   canvas.width = SHARE_CARD_WIDTH;
@@ -86,8 +111,8 @@ export async function renderResultCardCanvas(
   ctx.fillRect(0, 0, SHARE_CARD_WIDTH, SHARE_CARD_HEIGHT);
 
   // 2. Elevated dark editorial inner card with soft border
-  const padX = 48;
-  const padY = 48;
+  const padX = 24;
+  const padY = 24;
   const cardW = SHARE_CARD_WIDTH - padX * 2;
   const cardH = SHARE_CARD_HEIGHT - padY * 2;
 
@@ -98,18 +123,19 @@ export async function renderResultCardCanvas(
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  // 3. Top framed 4:3 Philosopher Portrait Illustration
-  const innerPad = 44;
+  // 3. Top HOPPER_40 pixel ending illustration at an exact integer scale (480×360 → ×2 = 960×720), no smoothing
+  const innerPad = 36;
   const imgX = padX + innerPad;
   const imgY = padY + innerPad;
-  const imgW = cardW - innerPad * 2; // 896px
-  const imgH = 640;
+  const imgW = cardW - innerPad * 2; // 960px
+  const imgH = 720;
 
   ctx.save();
-  drawRoundedRectPath(ctx, imgX, imgY, imgW, imgH, 24);
-  ctx.clip();
-
-  if (illustration) {
+  const k = illustration ? imgW / illustration.naturalWidth : 0;
+  if (illustration && Number.isInteger(k) && illustration.naturalHeight * k === imgH) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(illustration, imgX, imgY, imgW, imgH);
+  } else if (illustration) {
     // Cover-fit maintaining aspect ratio
     const srcRatio = illustration.naturalWidth / illustration.naturalHeight;
     const dstRatio = imgW / imgH;
@@ -135,18 +161,8 @@ export async function renderResultCardCanvas(
     ctx.fillRect(imgX, imgY, imgW, imgH);
   }
 
-  // Subtle bottom vignette for seamless blend into dark card
-  const vig = ctx.createLinearGradient(0, imgY + imgH - 110, 0, imgY + imgH);
-  vig.addColorStop(0, 'rgba(29, 28, 25, 0)');
-  vig.addColorStop(1, 'rgba(29, 28, 25, 0.55)');
-  ctx.fillStyle = vig;
-  ctx.fillRect(imgX, imgY + imgH - 110, imgW, 110);
   ctx.restore();
-
-  drawRoundedRectPath(ctx, imgX, imgY, imgW, imgH, 24);
-  ctx.strokeStyle = 'rgba(217, 188, 126, 0.22)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
+  drawPixelFrame(ctx, imgX, imgY, imgW, imgH, 4);
 
   // 4. Centered Philosopher Title Block
   const centerX = SHARE_CARD_WIDTH / 2;
@@ -198,8 +214,8 @@ export async function renderResultCardCanvas(
   y += 52;
   const facts: readonly [string, string][] = [
     ['대표 저서', personalized.profileFacts.representativeBook],
-    ['평생의 취미', personalized.profileFacts.lifelongHobby],
-    ['가장 큰 영향을 준 스승', personalized.profileFacts.influentialTeacher],
+    ['마음에 남은 첫 대답', personalized.profileFacts.firstAnswer],
+    ['가장 큰 영향을 준 사상가', personalized.profileFacts.influentialThinker],
   ];
 
   for (const [label, value] of facts) {
@@ -236,7 +252,38 @@ export async function renderResultCardCanvas(
     ctx.fillText(line, centerX, quoteStartY + idx * 42);
   });
 
-  // 10. Quiet Brand Footer
+  // 10. Small row of the real philosophers this ending resembles (48px busts ×2, name only)
+  y += quoteBoxH + 58;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#9D9689';
+  ctx.font = '500 22px "Pretendard Variable", pretendard, system-ui, sans-serif';
+  ctx.fillText('닮은 길을 걸었던 철학자들', centerX, y);
+  y += 26;
+  const bust = 96;
+  const gap = 64;
+  const rowW = philosophers.length * bust + (philosophers.length - 1) * gap;
+  philosophers.forEach((p, idx) => {
+    const bx = centerX - rowW / 2 + idx * (bust + gap);
+    const portrait = portraits[idx] ?? null;
+    ctx.fillStyle = '#F1E3C2';
+    ctx.fillRect(bx, y, bust, bust);
+    if (portrait) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(portrait, bx, y, bust, bust);
+    } else {
+      ctx.fillStyle = '#1F2A3A';
+      ctx.textAlign = 'center';
+      ctx.font = '400 44px ridibatang, "Pretendard Variable", serif';
+      ctx.fillText(p.nameKo.slice(0, 1), bx + bust / 2, y + bust / 2 + 15);
+    }
+    drawPixelFrame(ctx, bx, y, bust, bust, 3);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#EAE4D9';
+    ctx.font = '500 22px "Pretendard Variable", pretendard, system-ui, sans-serif';
+    ctx.fillText(p.nameKo, bx + bust / 2, y + bust + 40);
+  });
+
+  // 11. Quiet Brand Footer
   ctx.textAlign = 'center';
   ctx.fillStyle = '#7C766A';
   ctx.font = '600 19px "Pretendard Variable", pretendard, system-ui, sans-serif';

@@ -3,7 +3,7 @@
  * Prose hygiene, length guard, 16-ending completeness, and verbatim common-ending linter.
  */
 
-import {
+import { PHILOSOPHERS,
   BRAND_CREDIT,
   CHOICES,
   COMMON_ENDING_LINES,
@@ -102,6 +102,24 @@ for (const choice of CHOICES) {
   }
   if (choice.summaryFragment) {
     checkText(`choice:${choice.id}.summaryFragment`, choice.summaryFragment, 42);
+  }
+  // The child answers from its own realization: no hearsay ("~래요", "~대요", "~라니"), no echo of the
+  // guardian ("~하셨잖아요", "~라고 하셨"), and no philosopher name or quotation in its reply.
+  const HEARSAY = /(?<!바)라니(요|까)?[ ,.]|이라니|하셨|라고 하|[「“"]/;
+  // "~래요/~대요" is reported speech unless the syllable before ends in ㄹ ("만들래요", "할래요" = own intent).
+  const reported = (t: string) =>
+    [...t.matchAll(/(.)(대|래)요/g)].some((m) => {
+      const code = (m[1] ?? '').charCodeAt(0) - 0xac00;
+      return code < 0 || code > 11171 || code % 28 !== 8;
+    });
+  for (const [field, text] of [['childReply', choice.childReply], ['tensionReply', choice.tensionReply]] as const) {
+    if (!text) continue;
+    if (HEARSAY.test(text) || reported(text)) errors.push(`[voice] choice:${choice.id}.${field} sounds like hearsay or a quote: ${text}`);
+    for (const philosopher of PHILOSOPHERS) {
+      if (text.includes(philosopher.nameKo)) {
+        errors.push(`[voice] choice:${choice.id}.${field} names ${philosopher.nameKo}: ${text}`);
+      }
+    }
   }
 }
 

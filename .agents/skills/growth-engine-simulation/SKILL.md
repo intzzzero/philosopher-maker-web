@@ -22,7 +22,7 @@ description: >-
    - `src/engine/` must be **100% pure TypeScript** with zero imports from Astro, React, DOM, `window`, `localStorage`, Canvas, Web Audio, or `fetch`.
    - Every transition (`applyChoice`, `evaluateEnding`, `assembleSummary`, `deriveRoomState`) must be a deterministic pure function: identical input choice IDs always produce byte-identical output.
 2. **Stable IDs Only**:
-   - State and serialization store only canonical IDs (`stageId`, `choiceId`, `propId`, `endingId`, `essayId`), never localized display text.
+   - State and serialization store only canonical IDs (`stageId`, `choiceId`, `propId`, `endingId`, `philosopherId`), never localized display text.
 3. **Six Independent Traits (No Binary Opposites)**:
    - Model `freedom`, `reason`, `experience`, `skepticism`, `temperance`, and `solidarity` as six independent numeric accumulators—never collapse two traits into a single bipolar slider.
    - Never expose raw numbers or "philosophy score" meters to the player.

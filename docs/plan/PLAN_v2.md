@@ -1,5 +1,7 @@
 # 철학자 키우기 (Philosopher Maker) — 웹게임 기획안 v0.2
 
+> **2026-12 amendment (supersedes conflicting sections):** (1) The game screen is pixel-first: HOPPER_40 pixel scene plates, with a Princess Maker-style face + talk window shown only while a character speaks. (2) All in-game art, endings and philosopher portraits follow Edward Hopper's quiet-light style through the HOPPER_40 PixelLab pipeline (`AGENTS.md` §2.6). (3) The Q&A is rewritten on real philosophy with sources ([philosophy-sources.md](../content/philosophy-sources.md)); PHILOSOZZY essay mapping and links are removed from the game. (4) The result card shows 2–3 matching philosophers' pixel portraits with names.
+
 > 작성일: 2026-12-07  
 > 기반 문서: [PLAN_v1.md](./PLAN_v1.md) (초기 기획안 v0.1) + `PHILOSOZZY` 브랜드 플랫폼·비주얼 아이덴티티·발행 에세이 아카이브  
 > 범위: 3~5분 분량의 독립적인 무료 웹게임. Steam·iOS 본편의 상세 기획은 포함하지 않는다.

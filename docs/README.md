@@ -1,6 +1,6 @@
 # 철학자 키우기 (Philosopher Maker — Web Edition) — 문서 목차
 
-웹게임 기획, 상세 설계, 원고·에세이 매핑, 구현 체크리스트가 모두 `docs/` 아래에 위치합니다.
+웹게임 기획, 상세 설계, 철학 원전표, 구현 체크리스트가 모두 `docs/` 아래에 위치합니다.
 
 ## 1. 기준 문서 (Authoritative Specs)
 
@@ -23,4 +23,4 @@
 ## 3. 원고 및 콘텐츠 매핑 (`docs/content/`)
 
 - [content/README.md](./content/README.md) — 원고·콘텐츠 보관 안내
-- [content/essays-mapping.md](./content/essays-mapping.md) — `status: published` 대조 검증을 마친 `philosozzy.com/essays/` 실제 에세이 8편 매핑표
+- [content/philosophy-sources.md](./content/philosophy-sources.md) — 8단계 문답 32개와 16엔딩 철학자 행의 원전·절 단위 근거표 (PHILOSOZZY 에세이 매핑은 폐기)

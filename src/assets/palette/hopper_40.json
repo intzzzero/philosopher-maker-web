@@ -1,0 +1,245 @@
+{
+  "name": "HOPPER_40",
+  "colors": [
+    {
+      "index": 0,
+      "group": "ink",
+      "name": "ink_blue_black",
+      "hex": "#1B1E23"
+    },
+    {
+      "index": 1,
+      "group": "ink",
+      "name": "deep_slate",
+      "hex": "#262D33"
+    },
+    {
+      "index": 2,
+      "group": "ink",
+      "name": "night_green_shadow",
+      "hex": "#2E3A3A"
+    },
+    {
+      "index": 3,
+      "group": "ink",
+      "name": "night_navy",
+      "hex": "#1F2A3A"
+    },
+    {
+      "index": 4,
+      "group": "ink",
+      "name": "night_blue",
+      "hex": "#2B3B52"
+    },
+    {
+      "index": 5,
+      "group": "ink",
+      "name": "dusk_blue",
+      "hex": "#3E5670"
+    },
+    {
+      "index": 6,
+      "group": "ink",
+      "name": "slate",
+      "hex": "#46525A"
+    },
+    {
+      "index": 7,
+      "group": "sky",
+      "name": "sky_steel",
+      "hex": "#6F8FA6"
+    },
+    {
+      "index": 8,
+      "group": "sky",
+      "name": "sky_pale",
+      "hex": "#9DB7C4"
+    },
+    {
+      "index": 9,
+      "group": "sky",
+      "name": "sky_haze",
+      "hex": "#C9D6D3"
+    },
+    {
+      "index": 10,
+      "group": "light",
+      "name": "sunlit_cream",
+      "hex": "#F1E3C2"
+    },
+    {
+      "index": 11,
+      "group": "light",
+      "name": "ochre_light",
+      "hex": "#E5CC97"
+    },
+    {
+      "index": 12,
+      "group": "light",
+      "name": "ochre",
+      "hex": "#D9B26F"
+    },
+    {
+      "index": 13,
+      "group": "light",
+      "name": "deep_ochre",
+      "hex": "#B98A4A"
+    },
+    {
+      "index": 14,
+      "group": "light",
+      "name": "umber",
+      "hex": "#8C6A3C"
+    },
+    {
+      "index": 15,
+      "group": "green",
+      "name": "deep_green",
+      "hex": "#2F4A3A"
+    },
+    {
+      "index": 16,
+      "group": "green",
+      "name": "sage_dark",
+      "hex": "#46624A"
+    },
+    {
+      "index": 17,
+      "group": "green",
+      "name": "sage",
+      "hex": "#6E8B5E"
+    },
+    {
+      "index": 18,
+      "group": "green",
+      "name": "sage_light",
+      "hex": "#9CAF7E"
+    },
+    {
+      "index": 19,
+      "group": "green",
+      "name": "pale_grass",
+      "hex": "#C5C99A"
+    },
+    {
+      "index": 20,
+      "group": "green",
+      "name": "teal",
+      "hex": "#3C6B6B"
+    },
+    {
+      "index": 21,
+      "group": "green",
+      "name": "teal_light",
+      "hex": "#5C8F8A"
+    },
+    {
+      "index": 22,
+      "group": "accent",
+      "name": "dark_brick",
+      "hex": "#6B2E26"
+    },
+    {
+      "index": 23,
+      "group": "accent",
+      "name": "brick",
+      "hex": "#9A4234"
+    },
+    {
+      "index": 24,
+      "group": "accent",
+      "name": "terracotta",
+      "hex": "#C2633F"
+    },
+    {
+      "index": 25,
+      "group": "accent",
+      "name": "salmon",
+      "hex": "#D98A5E"
+    },
+    {
+      "index": 26,
+      "group": "accent",
+      "name": "wine",
+      "hex": "#8E3B46"
+    },
+    {
+      "index": 27,
+      "group": "wood",
+      "name": "dark_wood",
+      "hex": "#4A3226"
+    },
+    {
+      "index": 28,
+      "group": "wood",
+      "name": "wood",
+      "hex": "#6E4B33"
+    },
+    {
+      "index": 29,
+      "group": "wood",
+      "name": "light_wood",
+      "hex": "#93694A"
+    },
+    {
+      "index": 30,
+      "group": "figure",
+      "name": "skin_light",
+      "hex": "#F2C9A0"
+    },
+    {
+      "index": 31,
+      "group": "figure",
+      "name": "skin_mid",
+      "hex": "#D9A27A"
+    },
+    {
+      "index": 32,
+      "group": "figure",
+      "name": "skin_shadow",
+      "hex": "#A8714F"
+    },
+    {
+      "index": 33,
+      "group": "figure",
+      "name": "hair_dark",
+      "hex": "#3A2A22"
+    },
+    {
+      "index": 34,
+      "group": "figure",
+      "name": "hair_chestnut",
+      "hex": "#7A4E2E"
+    },
+    {
+      "index": 35,
+      "group": "cloth",
+      "name": "cloth_blue",
+      "hex": "#3D4F6B"
+    },
+    {
+      "index": 36,
+      "group": "cloth",
+      "name": "cloth_blue_light",
+      "hex": "#6C7FA0"
+    },
+    {
+      "index": 37,
+      "group": "cloth",
+      "name": "shirt_white",
+      "hex": "#E9E4D8"
+    },
+    {
+      "index": 38,
+      "group": "lamp",
+      "name": "lamp_glow",
+      "hex": "#FFE9A8"
+    },
+    {
+      "index": 39,
+      "group": "lamp",
+      "name": "lamp_mid",
+      "hex": "#F7C766"
+    }
+  ]
+}

@@ -18,7 +18,10 @@
     "sim:paths": "tsx scripts/simulate-paths.ts",
     "lint:agents": "node scripts/lint-agents.mjs",
     "lint:copy": "tsx scripts/lint-copy.ts",
-    "verify": "pnpm lint:agents && pnpm lint:copy && pnpm check && pnpm test && pnpm sim:paths && pnpm build"
+    "verify": "pnpm lint:agents && pnpm lint:copy && pnpm lint:assets && pnpm check && pnpm test && pnpm sim:paths && pnpm build",
+    "lint:assets": "python3 scripts/assets/audit_assets.py",
+    "art:plan": "node scripts/generate-pixellab-hopper.mjs plan",
+    "art:convert": "python3 scripts/assets/paint_outdoor_scenes.py && python3 scripts/assets/convert_legacy_art.py"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.0",

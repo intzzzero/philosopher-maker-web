@@ -38,10 +38,10 @@ Keep a clear visual contract between the two layers:
 ## 2. Sacred Common-Ending Presentation
 
 - When transitioning from the individual 30yo ending narrative to the 6-line common ending:
-  - Clear all choice UI, action buttons, share bars, and essay cards.
+  - Clear all choice UI, action buttons, and share bars.
   - Reveal the exact 6 lines from `PLAN_v2.md §7` with unhurried cadence and solo music.
   - Show **`PHILOSOZZY / Jazz thinks. Philosophy listens.`** and **철학자 키우기 / PHILOSOPHER MAKER** quietly *after* the 6 lines settle.
-  - Only then transition (or reveal a gentle continuation step) to the final result screen with the downloadable card, share controls, replay button, and verified `PHILOSOZZY` essay links.
+  - Only then transition (or reveal a gentle continuation step) to the final result screen with the downloadable card, share controls, replay button, and the small philosopher portrait row (names only).
 
 ---
 

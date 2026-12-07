@@ -3,6 +3,7 @@ import {
   CHOICES_BY_STAGE,
   ENDINGS,
   ENDINGS_BY_ID,
+  PHILOSOPHERS_BY_ID,
   PROPS_BY_ID,
   STAGES,
 } from '../data/index';
@@ -18,6 +19,7 @@ import {
   type EndingProfileFacts,
   type GameState,
   type PersonalizedEnding,
+  type PhilosopherId,
   type RoomPropState,
   type RoomState,
   type SerializedRun,
@@ -412,26 +414,24 @@ export function evaluateEnding(state: GameState): EndingEvaluation {
 }
 
 function buildProfileFacts(state: GameState, ending: EndingDefinition): EndingProfileFacts {
-  const hobbyEntry = state.history.find((h) => h.stageId === 'stage_03');
-  const hobbyChoice = hobbyEntry ? CHOICES_BY_ID[hobbyEntry.choiceId] : undefined;
+  const firstEntry = state.history.find((h) => h.stageId === 'stage_01');
+  const firstChoice = firstEntry ? CHOICES_BY_ID[firstEntry.choiceId] : undefined;
 
-  const teacher1Entry = state.history.find((h) => h.stageId === 'stage_01');
-  const teacher2Entry = state.history.find((h) => h.stageId === 'stage_05');
-  const teacher1 = teacher1Entry ? CHOICES_BY_ID[teacher1Entry.choiceId] : undefined;
-  const teacher2 = teacher2Entry ? CHOICES_BY_ID[teacher2Entry.choiceId] : undefined;
-
-  let chosenTeacher = teacher1 ?? teacher2;
-  if (teacher1 && teacher2) {
-    const sigSet = new Set<TraitId>(ending.signatureTraits);
-    const t1Match = (sigSet.has(teacher1.primaryTrait) ? 2 : 0) + (sigSet.has(teacher1.secondaryTrait) ? 1 : 0);
-    const t2Match = (sigSet.has(teacher2.primaryTrait) ? 2 : 0) + (sigSet.has(teacher2.secondaryTrait) ? 1 : 0);
-    chosenTeacher = t2Match > t1Match ? teacher2 : teacher1;
+  // Deterministic: the answer whose traits best match the ending's signature traits;
+  // ties go to the most recent answer (the one the grown child carried longest into adulthood).
+  const sigSet = new Set<TraitId>(ending.signatureTraits);
+  let best: { score: number; thinkerId: PhilosopherId } | null = null;
+  for (const entry of state.history) {
+    const choice = CHOICES_BY_ID[entry.choiceId];
+    if (!choice) continue;
+    const score = (sigSet.has(choice.primaryTrait) ? 2 : 0) + (sigSet.has(choice.secondaryTrait) ? 1 : 0);
+    if (!best || score >= best.score) best = { score, thinkerId: choice.thinkerId };
   }
 
   return {
     representativeBook: ending.representativeBook,
-    lifelongHobby: hobbyChoice?.cardLabel ?? '정원 가꾸기',
-    influentialTeacher: chosenTeacher?.cardLabel ?? '늙은 정원사',
+    firstAnswer: firstChoice?.cardLabel ?? '모르는 건 모른다고 말하기',
+    influentialThinker: PHILOSOPHERS_BY_ID[best?.thinkerId ?? ending.philosopherIds[0] ?? 'socrates'].nameKo,
   };
 }
 

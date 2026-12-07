@@ -91,6 +91,25 @@ export const ENDING_IDS = [
 
 export type EndingId = (typeof ENDING_IDS)[number];
 
+export const PHILOSOPHER_IDS = [
+  'socrates', 'heraclitus', 'aristotle', 'diogenes', 'epicurus', 'lucretius', 'pyrrho',
+  'sextus_empiricus', 'cicero', 'seneca', 'epictetus', 'marcus_aurelius', 'buddha',
+  'confucius', 'mencius', 'laozi', 'zhuangzi', 'montaigne', 'descartes', 'spinoza', 'leibniz',
+  'locke', 'hume', 'rousseau', 'kant', 'mill', 'kierkegaard', 'emerson', 'thoreau', 'marx',
+  'nietzsche', 'william_james', 'dewey', 'husserl', 'mead', 'polanyi', 'sartre', 'arendt',
+  'merleau_ponty', 'simone_weil', 'camus', 'adorno', 'popper', 'levinas', 'rawls',
+] as const;
+
+export type PhilosopherId = (typeof PHILOSOPHER_IDS)[number];
+
+export interface PhilosopherDefinition {
+  readonly id: PhilosopherId;
+  readonly nameKo: string;
+  readonly nameEn: string;
+  /** 48×48 pixel bust used in the ending portrait row (null when not shown in any ending) */
+  readonly portraitPath: string | null;
+}
+
 export type SeasonId =
   | 'spring_1'
   | 'summer_1'
@@ -153,8 +172,12 @@ export interface ChoiceDefinition {
   readonly label: string;
   /** Destination location visited during this activity / schedule beat */
   readonly locationId: LocationId;
-  /** Short crisp label used on the ending card (e.g. teacher name or lifelong hobby) */
+  /** Short crisp label naming the idea the guardian passed on (used on the ending card) */
   readonly cardLabel: string;
+  /** Real thinker whose documented position this answer paraphrases */
+  readonly thinkerId: PhilosopherId;
+  /** Short Korean citation shown after the choice, e.g. '데카르트, 『성찰』 제2성찰' */
+  readonly source: string;
   readonly primaryTrait: TraitId;
   readonly secondaryTrait: TraitId;
   readonly traits: Readonly<Partial<Record<TraitId, number>>>;
@@ -209,6 +232,8 @@ export interface EndingDefinition {
   readonly roomSeason: EndingSeasonId;
   readonly roomSeasonLabel: string;
   readonly locationId: LocationId;
+  /** 2–3 real philosophers of the tradition this ending resembles (portrait row) */
+  readonly philosopherIds: readonly PhilosopherId[];
   readonly summaryOpening: string;
   readonly summaryClosing: string;
 }
@@ -271,8 +296,10 @@ export interface EndingEvaluation {
 
 export interface EndingProfileFacts {
   readonly representativeBook: string;
-  readonly lifelongHobby: string;
-  readonly influentialTeacher: string;
+  /** The idea from the age-8 answer (stage_01 cardLabel) */
+  readonly firstAnswer: string;
+  /** Name of the thinker behind the history answer that best matches the ending */
+  readonly influentialThinker: string;
 }
 
 export interface PersonalizedEnding {

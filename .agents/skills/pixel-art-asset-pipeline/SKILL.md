@@ -17,6 +17,15 @@ description: >-
 
 ---
 
+## 0. Current Pipeline — HOPPER_40 (authoritative; supersedes the isometric-room notes below where they conflict)
+
+- **One palette**: `src/assets/palette/hopper_40.json` (written by `scripts/assets/hopper_palette.py`). Flat ochre/cream wall light, long hard sun bands, teal-green/navy shadows, brick/wine accents, lamp yellow; no pure black.
+- **Targets** (`scripts/assets/hopper_batch.json`): scenes 480×288 (`public/pixel/scenes/`, PixelLab 400×240 refit), faces 160×160 per growth stage × `neutral|curious|pushback` (`public/pixel/faces/child_<n>_<expr>.png`), endings 480×360 (`public/pixel/endings/`, card draws them at exactly ×2), philosopher busts generated 96×96 → shipped 48×48 (`public/pixel/philosophers/<id>.png`).
+- **Pixelcore scenes (not shipped)**: procedural experiments in `art/pixelcore/<scene>/`; the user preferred the painted plates, so the shipped scenes stay `legacy-conversion`. Ship one only on request with `python3 scripts/assets/import_pixelcore.py <scene>`.
+- **Generate** (paid; ask the user to approve the count first): `node scripts/generate-pixellab-hopper.mjs plan` → `run --category <c> --execute --max <calls>` → **look at every candidate in `assets-raw/cand/`** → `pick <name> <a|b>` (quantizes + writes manifest `source: pixellab`). Prompts describe style only — no artist or brand names.
+- **Interim**: `pnpm art:convert` palette-converts legacy painted JPGs (`source: legacy-conversion`) and never overwrites a PixelLab pick or a Pixelcore plate.
+- **Gate**: `pnpm lint:assets` — manifest coverage, size, HOPPER_40-only colours, binary alpha; prints what is still pending a redraw (Pixelcore or PixelLab).
+
 ## 1. Visual Charter (16-Bit Painterly Isometric Cutaway Quietness)
 
 - **Camera & Composition (Locked)**: **Isometric floating cutaway room diorama** (quarter-view miniature room box on a clean floating plinth: two back walls meeting at the top corner, open front sides, large left window + sill + warm floor/table lamps, right door/poster/bookshelf/desk, cozy wood floor & rug — composition reference `docs/design/references/isometric_room_composition_ref.jpg`). Never copy reference textures/furniture; produce original 16-bit painterly pixel art.

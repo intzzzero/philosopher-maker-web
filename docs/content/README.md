@@ -1,7 +1,7 @@
-# 원고 및 콘텐츠 매핑 (`docs/content/`)
+# 원고 및 콘텐츠 근거 (`docs/content/`)
 
-게임 원고 초안, 검증된 `PHILOSOZZY` 실제 발행 에세이 매핑표, 문체 검수 체크리스트, 그리고 향후 영문 로컬라이제이션 원고를 보관합니다.
+게임 원고의 근거 자료와 향후 영문 로컬라이제이션 원고를 보관합니다.
 
-- [essays-mapping.md](./essays-mapping.md) — MVP 대표 4종 엔딩과 대조 검증 완료된 `PHILOSOZZY` 실제 발행 에세이 8편 매핑표 (`status: published`)
-- 모든 `philosozzy.com/essays/<slug>/` 링크는 `../philosozzy/src/content/stories/`에서 실제 `status: published` 상태와 제목을 확인한 항목만 기록합니다.
-- 실제 게임 런타임 데이터는 안정적 ID 기반으로 `src/data/`에 TypeScript/JSON 모듈로 반영합니다.
+- [philosophy-sources.md](./philosophy-sources.md) — 아이의 질문 8개, 보호자 대답 32개, 엔딩별 철학자 2~3명의 원전(저작·절) 근거표. 게임 문답에 들어가는 모든 철학적 주장은 이 표에 출전이 있어야 합니다.
+- 게임 대사는 PHILOSOZZY 에세이에 기반하지 않으며, 에세이 링크도 두지 않습니다.
+- 실제 게임 런타임 데이터는 안정적 ID 기반으로 `src/data/`에 TypeScript 모듈로 반영합니다.

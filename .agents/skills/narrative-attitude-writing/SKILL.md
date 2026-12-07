@@ -3,7 +3,7 @@ name: narrative-attitude-writing
 description: >-
   Guides authoring choices, diary reactions, prop-inspect memories, 16yo/18yo
   tension-and-variation responses, 30yo personalized life summaries, ending titles
-  and living attitude sentences, and verified PHILOSOZZY essay links for
+  and living attitude sentences, and source-backed philosophical Q&A for
   Philosopher Maker (Web Edition). Use whenever writing or revising docs/design/DESIGN_01*,
   docs/content/*, or src/data/* narrative copy.
 ---
@@ -13,7 +13,7 @@ description: >-
 ## Authoritative References
 - Core plan & MVP 4 endings: `docs/plan/PLAN_v2.md` (§1, §4, §5, §6, §7)
 - Global invariants: `AGENTS.md` (§2.1, §2.2, §2.7, §2.10)
-- Sibling brand archive (read-only): `/Users/intzzzero/Dev/MyApps/philosozzy/editorial/attitudes.yaml` & `src/content/stories/`
+- Philosophy evidence table: `docs/content/philosophy-sources.md`
 
 ---
 
@@ -52,11 +52,15 @@ description: >-
 
 ---
 
-## 3. Verified `PHILOSOZZY` Essay Mapping
+## 3. Philosophical Accuracy (replaces the retired PHILOSOZZY essay mapping)
 
-- Only attach essays whose `.mdx` file in `/Users/intzzzero/Dev/MyApps/philosozzy/src/content/stories/` has `status: published` (never `draft: true` or unverified slugs).
-- Format canonical URLs as `https://philosozzy.com/essays/<slug>/` and record the essay ID (`PZ-YYYY-NNN`), exact title, and slug in `src/data/essays.ts`.
-- Present essay links **only on the final result screen after the common ending**, framed gently as *"이 태도와 닮았지만 조금 다른 길을 걸었던 이야기"*.
+- Each `childQuestion` is a genuine classical problem (epistemology, eudaimonia, personal identity, free will, authority, suffering, justice, meaning) asked in a child's words.
+- Each choice paraphrases a **documented** position of a real, deceased thinker: set `thinkerId` (`src/data/philosophers.ts`) and `source` (work + section, Korean citation style), and add the row to `docs/content/philosophy-sources.md` in the same change.
+- `label` is the guardian talking straight to the child (`~야`, `~봐`, `~자`), never hearsay (`~래`, `~대`) or a quotation. `source` is evidence for docs only and is never displayed in dialogue.
+- `childReply`/`tensionReply`: the child reports what it tried, saw or felt and what it concluded by itself (`~해 봤더니 ~더라고요`, `~인 것 같아요`). Never repeat the guardian's words back, never use the thinker's imagery as a quote, never name a philosopher. At 16/18 pushback comes from the child's own feeling, then its own conclusion.
+- Keep each choice's `primaryTrait`/`secondaryTrait` consistent with the thinker's position; trait weights drive the `4^8` balance, so rerun `pnpm sim:paths` after any change.
+- Endings list 2–3 philosophers (`philosopherIds`) whose tradition truly matches the ending's signature traits; `schoolSubtitle` must name a real school/tradition accurately.
+- No PHILOSOZZY essay links or essay-derived dialogue.
 
 ---
 

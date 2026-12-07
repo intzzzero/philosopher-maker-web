@@ -71,7 +71,7 @@ export function assembleSummary(
 
   if (bookFragment && hobbyFragment) {
     lines.push(
-      `${withGwaWa(bookFragment)} ${withEunNeun(hobbyFragment)} 아직도 이 방의 습관으로 남아 있다.`,
+      `${withGwaWa(bookFragment)} ${withEunNeun(hobbyFragment)} 아직도 마음 한쪽에 남아 있다.`,
     );
   }
 
