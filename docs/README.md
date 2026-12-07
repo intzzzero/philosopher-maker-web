@@ -12,14 +12,15 @@
 
 구현에 앞서 확정할 설계 규격은 [design/README.md](./design/README.md) 목록을 따라 작성합니다.
 
-| # | 예정 문서 | 범위 |
-| --- | --- | --- |
-| 01 | `DESIGN_01_narrative_choices.md` | 8단계 × 4선택지(32개) 시나리오, 반응 일기, 16·18세 변주 대사, 소품 6슬롯 일기 |
-| 02 | `DESIGN_02_growth_engine.md` | 6개 성향 축, 경험 태그, 동점 규칙, MVP 4종(확장 16종) 판정 매트릭스 및 `4^8` 검증 기준 |
-| 03 | `DESIGN_03_diorama_time.md` | 연속 시간 시계(`timeOfDay`, `seasonProgress`), 2단 템포, 8중 레이어 좌표·조명 커브, 외부 확장 2컷 |
-| 04 | `DESIGN_04_art_audio_spec.md` | 16비트 픽셀 밀도·팔레트·4계절 변주, 인물 4단계·소품 6슬롯 시트, Pixelcore 검증, 재즈 오디오 |
-| 05 | `DESIGN_05_editorial_ui_card.md` | `PHILOSOZZY` 편집 지면 토큰, 공통 엔딩 타이밍, 개인화 결과 카드 Canvas 규격, 공유·접근성 |
+| # | 문서 | 상태 | 범위 |
+| --- | --- | --- | --- |
+| 01 | [DESIGN_01_narrative_choices.md](./design/DESIGN_01_narrative_choices.md) | 작성 완료 | 8단계 × 4선택지(32개) 시나리오, 반응 일기, 16·18세 변주 대사, 소품 6슬롯 일기 (MVP 4종 → 최종 16종) |
+| 02 | [DESIGN_02_growth_engine.md](./design/DESIGN_02_growth_engine.md) | 작성 완료 | 6개 성향 축, 경험 태그, 동점 규칙, MVP 4종(최종 16종) 판정 매트릭스 및 `4^8` 검증 기준 |
+| 03 | [DESIGN_03_diorama_time.md](./design/DESIGN_03_diorama_time.md) | 작성 완료 | 연속 시간 시계(`timeOfDay`, `seasonProgress`), 2단 템포, 8중 레이어 좌표·조명 커브, 외부 확장 2컷 |
+| 04 | [DESIGN_04_art_audio_spec.md](./design/DESIGN_04_art_audio_spec.md) | 작성 완료 | 16비트 픽셀 밀도·팔레트·4계절 변주, 인물 4단계·소품 6슬롯 시트, Pixelcore 검증(Canvas 2D 런타임 채택), 재즈 오디오 |
+| 05 | `DESIGN_05_editorial_ui_card.md` | 예정 (Stage 3) | `PHILOSOZZY` 편집 지면 토큰, 공통 엔딩 타이밍, 개인화 결과 카드 Canvas 규격, 공유·접근성 |
 
 ## 3. 원고 및 콘텐츠 매핑 (`docs/content/`)
 
-- [content/README.md](./content/README.md) — 검증된 `philosozzy.com/essays/` 에세이 매핑표, 문체 금칙어 대조, 향후 영문 로컬라이제이션 원고 보관 위치.
+- [content/README.md](./content/README.md) — 원고·콘텐츠 보관 안내
+- [content/essays-mapping.md](./content/essays-mapping.md) — `status: published` 대조 검증을 마친 `philosozzy.com/essays/` 실제 에세이 8편 매핑표

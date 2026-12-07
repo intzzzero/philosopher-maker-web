@@ -18,10 +18,16 @@
 - 현재 기준 기획안 (v0.2): [docs/plan/PLAN_v2.md](./docs/plan/PLAN_v2.md)
 - 구현 체크리스트: [docs/CHECKLIST.md](./docs/CHECKLIST.md)
 
-## 기술 스택 (예정)
+## 기술 스택 & 실행 명령
 
-- **Web:** Astro + React (게임 아일랜드) + TypeScript
-- **Core:** 프레임워크 독립 순수 TypeScript 판정·서사 엔진 (`src/engine/`)
+- **Web:** Astro 7 + React 19 (게임 아일랜드) + TypeScript
+- **Core:** 프레임워크 독립 순수 TypeScript 판정·서사 엔진 (`src/engine/`, MVP 4종 검증 완료 → 최종 16종 확장 예정)
 - **Visual:** 연속 시간 시계 기반 8중 레이어드 2D 컴포지터 + Canvas 2D 결과 카드 합성 (`src/diorama/`)
 - **Design System:** `PHILOSOZZY` 편집 지면 토큰(Paper/Ink/Jazz Blue, 직각 그리드, 리디바탕 + Pretendard Variable)
 - **Deploy:** Cloudflare Workers Static Assets + R2 (`bucket.philosozzy.com`)
+
+```bash
+pnpm install      # 의존성 설치
+pnpm dev          # 로컬 개발 서버 (/prototype/ 에서 Stage 2 디오라마 시제품 확인)
+pnpm verify       # lint:agents · lint:copy · check · test · sim:paths · build 일괄 검증
+```

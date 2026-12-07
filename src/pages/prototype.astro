@@ -1,0 +1,287 @@
+---
+import DioramaPrototype from '../components/DioramaPrototype';
+import '../styles/tokens.css';
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>디오라마 시간 시제품 — 철학자 키우기 · PHILOSOZZY</title>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div class="page__top">
+          <p class="page__eyebrow">PHILOSOZZY · STAGE 2 PROTOTYPE</p>
+          <a href="/" class="page__back">처음으로</a>
+        </div>
+        <h1 class="page__title">디오라마 시간 시제품 &amp; Pixelcore 검증</h1>
+        <p class="page__desc">
+          연속 밤낮 순환(21초/일), 선택 직후 2.6초 고속 타임랩스(&lt;3Hz), 8중 레이어드 2D 컴포지터,
+          소품 6슬롯 들춰보기, 그리고 동일 컴포지터 기반 1080×1350 결과 카드 합성을 검증합니다.
+        </p>
+      </header>
+
+      <DioramaPrototype client:load />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: var(--leading-normal);
+  }
+
+  .page {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: var(--space-8) var(--gutter) var(--space-16);
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .page__header {
+    border-block-end: 1px solid var(--border);
+    padding-block-end: var(--space-6);
+  }
+
+  .page__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin-block-end: var(--space-3);
+  }
+
+  .page__eyebrow {
+    margin: 0;
+    font-size: var(--text-meta);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-wide);
+    color: var(--primary);
+  }
+
+  .page__back {
+    font-size: var(--text-meta);
+    font-weight: var(--weight-semibold);
+    color: var(--primary);
+    text-decoration: none;
+  }
+
+  .page__back:hover,
+  .page__back:focus-visible {
+    text-decoration: underline;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 4px;
+  }
+
+  .page__title {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-serif);
+    font-weight: var(--weight-normal);
+    font-size: var(--text-title);
+    line-height: var(--leading-tight);
+  }
+
+  .page__desc {
+    margin: 0;
+    font-size: var(--text-ui);
+    color: var(--muted-foreground);
+  }
+
+  .proto {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .proto__meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .proto__counter {
+    display: inline-block;
+    margin-inline-end: var(--space-3);
+    font-size: var(--text-meta);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-wide);
+    color: var(--primary);
+  }
+
+  .proto__stage-label {
+    font-size: var(--text-meta);
+    color: var(--muted-foreground);
+  }
+
+  .proto__stage-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--foreground);
+    background: #1e2423;
+    overflow: hidden;
+  }
+
+  .proto__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .proto__hitbox {
+    position: absolute;
+    padding: 0;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 0;
+  }
+
+  .proto__hitbox:hover,
+  .proto__hitbox:focus-visible,
+  .proto__hitbox--active {
+    border-color: var(--primary);
+    background: rgb(0 43 114 / 12%);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  .proto__diary {
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    background: var(--background);
+    min-height: 5.5rem;
+  }
+
+  .proto__diary-eyebrow {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-meta);
+    font-weight: var(--weight-semibold);
+    color: var(--primary);
+  }
+
+  .proto__diary-text {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--leading-read);
+  }
+
+  .proto__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .proto__btn {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--border-strong);
+    border-radius: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+  }
+
+  .proto__btn:hover,
+  .proto__btn:focus-visible {
+    border-color: var(--primary);
+    color: var(--primary);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .proto__btn--primary {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .proto__btn--primary:hover,
+  .proto__btn--primary:focus-visible {
+    color: var(--primary-foreground);
+    opacity: 0.92;
+  }
+
+  .proto__btn--ghost {
+    min-height: 36px;
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .proto__bench {
+    margin: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  .proto__bench dt {
+    font-size: var(--text-caption);
+    color: var(--muted-foreground);
+    margin-block-end: var(--space-1);
+  }
+
+  .proto__bench dd {
+    margin: 0;
+    font-size: var(--text-meta);
+    font-weight: var(--weight-semibold);
+  }
+
+  .proto__card-preview {
+    border: 1px solid var(--border);
+    padding: var(--space-4);
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .proto__card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-meta);
+    color: var(--muted-foreground);
+  }
+
+  .proto__link {
+    color: var(--primary);
+    font-weight: var(--weight-bold);
+    text-decoration: none;
+  }
+
+  .proto__link:hover,
+  .proto__link:focus-visible {
+    text-decoration: underline;
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  .proto__card-img {
+    display: block;
+    width: min(100%, 26rem);
+    height: auto;
+    border: 1px solid var(--border);
+    margin: 0 auto;
+  }
+</style>
