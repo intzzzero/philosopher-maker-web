@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & Astro
+dist/
+.astro/
+.wrangler/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Raw / Intermediate Art & Audio Staging
+assets-raw/
+*.aseprite-bak
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Logs & Test Output
+*.log
+coverage/
