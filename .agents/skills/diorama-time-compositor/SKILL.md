@@ -47,9 +47,10 @@ Every state must visibly express **both day/night AND season** inside and outsid
 
 ---
 
-## 3. 8-Layer 2D Compositor Order
+## 3. Isometric Floating Cutaway Composition & 8-Layer 2D Compositor Order
 
-Composite strictly in this painter's order on a crisp low-res logical pixel canvas scaled with `imageSmoothingEnabled = false` (`image-rendering: pixelated`):
+- **Camera & Framing (Locked)**: Render an **isometric (quarter-view / 2:1) floating cutaway room diorama** resting on a clean plinth—two exposed back walls meeting at the top corner (left back wall with a large angled window, sill, and warm lamps; right back wall with corner door, framed wall note/poster, bookshelf/cabinet/desk), open front sides showing warm wood floor, rug, seating, and the growing virtual child (see composition reference `docs/design/references/isometric_room_composition_ref.jpg`; do not copy reference textures—author original 16-bit painterly pixel art).
+- Composite strictly in this painter's order on a crisp low-res logical pixel canvas scaled with `imageSmoothingEnabled = false` (`image-rendering: pixelated`):
 
 1. **Sky & Celestial Layer**: Interpolated sky palette from `timeOfDay` + sun/moon/star trajectory.
 2. **Exterior Layer**: Growing tree (age 8→30 scale) × season foliage + distant roofs/hills + night-only emissive streetlamp/window mask.

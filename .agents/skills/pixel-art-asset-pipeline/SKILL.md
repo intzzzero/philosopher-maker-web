@@ -17,9 +17,11 @@ description: >-
 
 ---
 
-## 1. Visual Charter (16-Bit Painterly Quietness)
+## 1. Visual Charter (16-Bit Painterly Isometric Cutaway Quietness)
 
+- **Camera & Composition (Locked)**: **Isometric floating cutaway room diorama** (quarter-view miniature room box on a clean floating plinth: two back walls meeting at the top corner, open front sides, large left window + sill + warm floor/table lamps, right door/poster/bookshelf/desk, cozy wood floor & rug — composition reference `docs/design/references/isometric_room_composition_ref.jpg`). Never copy reference textures/furniture; produce original 16-bit painterly pixel art.
 - **Mood**: 16-bit pixel-art vocabulary + European classical study textures + Edward Hopper-like quiet light and spatial stillness. Never replicate any copyrighted painting or third-party game screen.
+- **No Crude Geometric Placeholders**: Never ship basic `fillRect` geometric boxes as final art. Every room, exterior, prop, and character layer must use authentic painterly pixel art with shading, wood grain, fabric folds, and soft volumetric light pools.
 - **Seed Palette (`PLAN_v1` / `PLAN_v2`)**:
   - `#1E2423`, `#34473D`, `#66765B`, `#A6A47D`, `#D6C5A0`, `#E9DFC8`, `#997458`, `#61536E`
   - Keep final palette unified across room, exterior, props, characters, and result card; seasonal shifts and day/night lighting harmonize via controlled light ramps rather than garish neon saturation.
