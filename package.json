@@ -1,0 +1,38 @@
+{
+  "name": "philosopher-maker-web",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.20.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "astro": "ASTRO_TELEMETRY_DISABLED=1 astro",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check && tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "sim:paths": "tsx scripts/simulate-paths.ts",
+    "lint:agents": "node scripts/lint-agents.mjs",
+    "lint:copy": "tsx scripts/lint-copy.ts",
+    "verify": "pnpm lint:agents && pnpm lint:copy && pnpm check && pnpm test && pnpm sim:paths && pnpm build"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.0",
+    "astro": "^7.2.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
+  }
+}

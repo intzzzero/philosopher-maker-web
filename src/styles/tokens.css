@@ -1,0 +1,125 @@
+/*
+ * PHILOSOZZY Editorial Sheet Tokens (Philosopher Maker — Web Edition)
+ * Derived from ../philosozzy/src/styles/tokens.css
+ */
+
+:root {
+  /* Typography */
+  --font-sans:
+    'Pretendard Variable', pretendard, system-ui, -apple-system, blinkmacsystemfont, 'Segoe UI',
+    roboto, 'Helvetica Neue', arial, sans-serif;
+  --font-serif: ridibatang, 'Pretendard Variable', pretendard, 'Iowan Old Style', serif;
+
+  --text-display: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+  --text-title: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+  --text-body: 1.0625rem;
+  --text-ui: 0.9375rem;
+  --text-meta: 0.8125rem;
+  --text-caption: 0.75rem;
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-normal: 1.65;
+  --leading-read: 1.9;
+
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.12em;
+
+  /* Raw Color Tokens — Paper / Ink / Jazz Blue */
+  --color-bg: #f5f5f2;
+  --color-text: #111111;
+  --color-muted: #6f6f6f;
+  --color-border: #d8d8d3;
+  --color-border-strong: #8a8a86;
+  --color-fill-subtle: rgb(17 17 17 / 5%);
+  --color-primary: #002b72;
+  --color-primary-fg: #f5f5f2;
+  --color-highlight: #bac5d3;
+
+  --color-invert-bg: #111111;
+  --color-invert-fg: #f5f5f2;
+  --color-invert-muted: #9a9a96;
+  --color-invert-border: #2c2c2b;
+  --color-invert-border-strong: #6f6f6c;
+  --color-invert-primary: #8fb6f2;
+  --color-invert-primary-fg: #111111;
+
+  /* Semantic Bridge */
+  --background: var(--color-bg);
+  --foreground: var(--color-text);
+  --muted-foreground: var(--color-muted);
+  --border: var(--color-border);
+  --border-strong: var(--color-border-strong);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-primary-fg);
+  --fill-subtle: var(--color-fill-subtle);
+  --focus-ring: var(--color-primary);
+
+  /* Spacing & Square Geometry */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius-sm: 0;
+  --radius-md: 0;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 220ms;
+  --duration-panel: 420ms;
+
+  /* Layout */
+  --measure: 42rem;
+  --gutter: clamp(1rem, 3vw, 2rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-bg: #121212;
+    --color-text: #eeeeeb;
+    --color-muted: #9b9b98;
+    --color-border: #2b2b2a;
+    --color-border-strong: #6d6d6a;
+    --color-fill-subtle: rgb(238 238 235 / 6%);
+    --color-primary: #8fb6f2;
+    --color-primary-fg: #121212;
+    --color-highlight: #04265f;
+    --color-invert-bg: #eeeeeb;
+    --color-invert-fg: #121212;
+    --color-invert-muted: #6b6b6b;
+    --color-invert-border: #d8d8d3;
+    --color-invert-border-strong: #878783;
+    --color-invert-primary: #002b72;
+    --color-invert-primary-fg: #eeeeeb;
+  }
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #121212;
+  --color-text: #eeeeeb;
+  --color-muted: #9b9b98;
+  --color-border: #2b2b2a;
+  --color-border-strong: #6d6d6a;
+  --color-fill-subtle: rgb(238 238 235 / 6%);
+  --color-primary: #8fb6f2;
+  --color-primary-fg: #121212;
+  --color-highlight: #04265f;
+  --color-invert-bg: #eeeeeb;
+  --color-invert-fg: #121212;
+  --color-invert-muted: #6b6b6b;
+  --color-invert-border: #d8d8d3;
+  --color-invert-border-strong: #878783;
+  --color-invert-primary: #002b72;
+  --color-invert-primary-fg: #eeeeeb;
+}

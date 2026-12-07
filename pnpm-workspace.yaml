@@ -1,0 +1,5 @@
+# pnpm 11 reads allowBuilds from pnpm-workspace.yaml rather than package.json.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
