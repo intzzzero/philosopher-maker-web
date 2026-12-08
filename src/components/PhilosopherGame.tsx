@@ -543,7 +543,7 @@ export default function PhilosopherGame() {
           <p className="pm-intro__desc">
             아이에게 당신의 말로 답해 주세요. 여덟 살 봄부터 서른 살까지, 아이가 자기 생각을 키워 가는 시간을 지켜보세요.
           </p>
-          <p className="pm-intro__meta">{JOURNEY.length}개의 물음 · 무료 · 가입 없이 플레이</p>
+          <p className="pm-intro__meta">{JOURNEY.length}개의 물음</p>
           <div className="pm-intro__actions">
             {resumeStage && (
               <button type="button" className="pm-btn pm-btn--primary" onClick={resumeSavedRun}>
