@@ -3,12 +3,14 @@ import PhilosopherGame from '../components/PhilosopherGame';
 import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/game.css';
+import Analytics from '../components/Analytics.astro';
 ---
 
 <!doctype html>
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
+    <Analytics />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
@@ -53,7 +55,7 @@ import '../styles/game.css';
     </main>
 
     <footer class="site-footer" aria-label="사이트 정보 및 라이선스">
-      <p class="site-footer__brand"><a href="https://philosozzy.com/">PHILOSOZZY</a> · Jazz thinks. Philosophy listens.</p>
+      <p class="site-footer__brand"><a href="https://philosozzy.com/" data-ga-event="home_click" data-ga-label="footer">PHILOSOZZY</a> · Jazz thinks. Philosophy listens.</p>
       <p>이 페이지에는 리디주식회사에서 제공한 리디바탕 글꼴이 사용되어 있습니다.</p>
     </footer>
   </body>

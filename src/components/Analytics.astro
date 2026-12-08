@@ -1,0 +1,22 @@
+---
+/*
+ * GA4, shared with philosozzy.com (same measurement ID; filter by hostname jam.philosozzy.com).
+ * Production builds only. Besides page views it counts clicks on links tagged with
+ * `data-ga-event` (the PHILOSOZZY home links); game funnel events go through
+ * `src/components/analytics.ts`. AGENTS.md §8: never send choice text or dialogue.
+ */
+const GA4_ID = import.meta.env.PUBLIC_GA4_ID ?? 'G-9JKF075PPY';
+const enabled = Boolean(GA4_ID) && import.meta.env.PROD;
+const bootstrap = `window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('js', new Date());
+gtag('config', ${JSON.stringify(GA4_ID)}, { anonymize_ip: true });
+document.addEventListener('click', function (event) {
+  var link = event.target instanceof Element && event.target.closest('[data-ga-event]');
+  if (link) gtag('event', link.getAttribute('data-ga-event'), { link_label: link.getAttribute('data-ga-label') || '' });
+});`;
+---
+
+{enabled && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} />}
+{enabled && <script is:inline set:html={bootstrap} />}

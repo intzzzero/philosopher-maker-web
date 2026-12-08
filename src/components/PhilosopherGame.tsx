@@ -44,6 +44,7 @@ import { DialogueBox, type FaceExpression } from './game/DialogueBox';
 import { PhilosopherRow } from './game/PhilosopherRow';
 import { PixelStage } from './game/PixelStage';
 import { StatusPanel } from './game/StatusPanel';
+import { trackGameEvent } from './analytics';
 import { clearSavedRun, loadSavedRun, saveRun, type SavedRun } from './run-storage';
 
 type GameAct = 'intro' | 'playing' | 'ending_story' | 'common_ending' | 'result';
@@ -333,6 +334,7 @@ export default function PhilosopherGame() {
     setAct('playing');
     soundRef.current?.unlock();
     syncAudio('playing', 8, 'spring');
+    trackGameEvent({ name: 'game_start', resumed: false });
   }, [reducedMotion, syncAudio]);
 
   const resumeSavedRun = useCallback(() => {
@@ -364,6 +366,7 @@ export default function PhilosopherGame() {
     setAct('playing');
     soundRef.current?.unlock();
     syncAudio('playing', scene.age, season);
+    trackGameEvent({ name: 'game_start', resumed: true });
   }, [savedResume, reducedMotion, syncAudio]);
 
   const handleToggleMute = useCallback(() => {
@@ -413,6 +416,7 @@ export default function PhilosopherGame() {
       setRecentBoosts([]);
       setAct('ending_story');
       syncAudio('ending_story', 30, 'spring');
+      trackGameEvent({ name: 'game_complete', endingId: ending.ending.id });
       return;
     }
     const nextStage = getCurrentStage(gameState);
@@ -496,6 +500,7 @@ export default function PhilosopherGame() {
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     setShareStatus('결과 카드 이미지(PNG)를 저장했습니다.');
+    trackGameEvent({ name: 'card_download' });
   }, [cardBlob, personalizedEnding]);
 
   const handleNativeShare = useCallback(async () => {
@@ -511,11 +516,13 @@ export default function PhilosopherGame() {
           // available through the "결과 텍스트 복사" button.
           await navigator.share({ files: [file] });
           setShareStatus('결과 카드를 공유했습니다.');
+          trackGameEvent({ name: 'card_share', withFile: true });
           return;
         }
       }
       await navigator.share({ title, text, url: window.location.href });
       setShareStatus('결과 링크를 공유했습니다.');
+      trackGameEvent({ name: 'card_share', withFile: false });
     } catch {
       // user cancelled the share sheet
     }
@@ -698,7 +705,9 @@ export default function PhilosopherGame() {
         </details>
 
         <p className="pm-home-link">
-          <a href={BRAND_CREDIT.homeUrl}>{BRAND_CREDIT.brand}</a>
+          <a href={BRAND_CREDIT.homeUrl} data-ga-event="home_click" data-ga-label="result">
+            {BRAND_CREDIT.brand}
+          </a>
           <span aria-hidden="true"> · </span>
           <span>{BRAND_CREDIT.tagline}</span>
         </p>
