@@ -506,7 +506,10 @@ export default function PhilosopherGame() {
       if (cardBlob && typeof File !== 'undefined') {
         const file = new File([cardBlob], `philosopher-${personalizedEnding.ending.id}.png`, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ title, text, files: [file] });
+          // Share the PNG alone. WebKit's share sheet turns title/text sent alongside a file into
+          // a second attachment, so "Copy" put the card on the clipboard twice. The caption stays
+          // available through the "결과 텍스트 복사" button.
+          await navigator.share({ files: [file] });
           setShareStatus('결과 카드를 공유했습니다.');
           return;
         }
