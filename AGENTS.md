@@ -9,8 +9,8 @@ Shared workspace instructions for **Antigravity (`agy`)**, **Codex**, **Gemini C
 - **Title**: **철학자 키우기 / Philosopher Maker (Web Edition)**
 - **Brand**: **PHILOSOZZY** (*"Jazz thinks. Philosophy listens."* — always uppercase `PHILOSOZZY` in UI, copy, and metadata).
 - **Concept**: A 3–5 minute free, ad-free, account-free pixel-art web game where the player guides a person from age 8 to 30 across **two seasonal cycles** and **continuous day/night passage**, discovering at the end that the player's own choices and standards are already philosophy.
-- **Stack**: **Astro + React (game island) + TypeScript** + Pure TS deterministic game engine (`src/engine/`) + 8-layer 2D diorama & Canvas result-card compositor (`src/diorama/`) + **Cloudflare Workers Static Assets** (`philosopher.philosozzy.com`) + R2 (`bucket.philosozzy.com`).
-- **Sibling Brand Repo**: the `philosozzy` web magazine repo is a **read-only reference for brand tokens only**. Game dialogue is **not** based on PHILOSOZZY essays, and the game never links to them.
+- **Stack**: **Astro + React (game island) + TypeScript** + Pure TS deterministic game engine (`src/engine/`) + 8-layer 2D diorama & Canvas result-card compositor (`src/diorama/`) + **Cloudflare Workers Static Assets** (`jam.philosozzy.com`) + R2 (`bucket.philosozzy.com`).
+- **Sibling Brand Repo**: the `philosozzy` web magazine repo is a **read-only reference for brand tokens only**. Game dialogue is **not** based on PHILOSOZZY essays and the game never links to them; it links only to the magazine home (`https://philosozzy.com/`) from the footer and result page, never during the common-ending sequence. The magazine nav links back here as `JAM`.
 - **Art pipeline reference**: `../ihateovertime` (palette-locked PixelLab → `quantize_2d.py` → manifest/audit flow), adapted here under `scripts/assets/`.
 - **Authoritative Docs**:
   - Documentation index: [docs/README.md](./docs/README.md)

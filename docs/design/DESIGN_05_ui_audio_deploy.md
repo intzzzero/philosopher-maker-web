@@ -51,4 +51,4 @@
 ## 4. 무가입 저장 & 정적 배포 (`Cloudflare Workers Static Assets`)
 
 - **로컬 저장 (`src/engine/storage.ts`):** `localStorage` 키 `philosopher_maker_run_v1`에 안정적 ID 배열(`{ version: 1, choiceIds }`)만 저장. 원문이나 개인정보는 저장·전송하지 않음.
-- **정적 배포:** `astro build` 정적 산출물(`dist/`)을 Cloudflare Workers Static Assets(`wrangler.jsonc`, `philosopher.philosozzy.com`)로 배포. 본게임 페이지(`/`) 번들에서 Pixelcore WebGL2 벤치마크 모듈을 완전히 분리해 모바일 초기 로딩을 최소화한다.
+- **정적 배포:** `astro build` 정적 산출물(`dist/`)을 Cloudflare Workers Static Assets(`wrangler.jsonc`, `jam.philosozzy.com`)로 배포. 본게임 페이지(`/`) 번들에서 Pixelcore WebGL2 벤치마크 모듈을 완전히 분리해 모바일 초기 로딩을 최소화한다.

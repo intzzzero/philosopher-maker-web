@@ -693,6 +693,12 @@ export default function PhilosopherGame() {
             ))}
           </div>
         </details>
+
+        <p className="pm-home-link">
+          <a href={BRAND_CREDIT.homeUrl}>{BRAND_CREDIT.brand}</a>
+          <span aria-hidden="true"> · </span>
+          <span>{BRAND_CREDIT.tagline}</span>
+        </p>
       </section>
     );
   }

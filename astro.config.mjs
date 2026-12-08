@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 
 export default defineConfig({
-  site: 'https://philosopher.philosozzy.com',
+  site: 'https://jam.philosozzy.com',
   output: 'static',
   build: {
     inlineStylesheets: 'always',

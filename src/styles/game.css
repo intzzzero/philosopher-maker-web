@@ -69,6 +69,26 @@ button {
   color: var(--color-gold);
 }
 
+.site-footer__brand a,
+.pm-home-link a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.pm-home-link {
+  margin: var(--space-6) 0 0;
+  text-align: center;
+  font-size: var(--text-caption);
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+.pm-home-link a {
+  font-weight: var(--weight-semibold);
+  color: var(--color-gold);
+}
+
 /* ── Game Container ───────────────────────────────────────────────────────── */
 
 .pm-shell {

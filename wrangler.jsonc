@@ -10,7 +10,7 @@
   },
   "routes": [
     {
-      "pattern": "philosopher.philosozzy.com",
+      "pattern": "jam.philosozzy.com",
       "custom_domain": true
     }
   ]

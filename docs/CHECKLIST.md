@@ -68,7 +68,7 @@
 - [ ] iPhone Safari, 중급 Android Chrome, 데스크톱 브라우저 실기기 테스트 (로딩, 픽셀 선명도, 발열, 저장·공유)
 - [ ] 키보드 내비게이션, 포커스 링, 스크린리더(ARIA), WCAG AA 대비 검증
 - [ ] `localStorage` 이어하기 및 데이터 초기화 기능 검증
-- [ ] Cloudflare Workers Static Assets 배포 (`philosopher.philosozzy.com`)
+- [ ] Cloudflare Workers Static Assets 배포 (`jam.philosozzy.com`)
 - [ ] 소규모 공개 후 지표(시작률·완주율·플레이 시간·소품 탐색률·공유율) 및 정성 피드백 수집
 
 ## Stage 5. 최종 16종 엔딩 완성 및 확장 판단 (MVP 검증 후)

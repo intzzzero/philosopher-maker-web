@@ -34,6 +34,7 @@ export const COMMON_ENDING_CODA = COMMON_ENDING_CODA_LINES.join('\n');
 export const BRAND_CREDIT = {
   brand: 'PHILOSOZZY',
   tagline: 'Jazz thinks. Philosophy listens.',
+  homeUrl: 'https://philosozzy.com/',
   gameTitleKo: '철학자 키우기',
   gameTitleEn: 'PHILOSOPHER MAKER',
   ridiLicenseNotice: '이 사이트는 리디주식회사의 RIDIBatang을 사용합니다.',
