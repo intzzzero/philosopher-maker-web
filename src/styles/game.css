@@ -188,43 +188,21 @@ button {
 /* ── Intro Screen ─────────────────────────────────────────────────────────── */
 
 .pm-intro {
-  max-width: 760px;
+  max-width: 1000px;
   margin: 0.5rem auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  padding-left: clamp(1rem, 3vw, 2rem);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgb(0 0 0 / 45%);
-}
-
-.pm-intro__visual {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #181a18;
-  overflow: hidden;
-}
-
-.pm-intro__visual img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.pm-intro__vignette {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgb(18 18 16 / 15%) 0%, rgb(27 26 23 / 88%) 100%);
-  pointer-events: none;
 }
 
 .pm-intro__body {
-  padding: clamp(1.4rem, 3.5vw, 2.25rem);
-  text-align: center;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.85rem;
 }
 
@@ -248,10 +226,11 @@ button {
 
 .pm-intro__desc {
   margin: 0;
-  max-width: 34rem;
+  font-family: var(--font-serif);
   font-size: var(--text-body);
   color: var(--color-text);
-  line-height: 1.75;
+  line-height: var(--leading-read);
+  word-break: keep-all;
 }
 
 .pm-intro__meta {
@@ -263,9 +242,19 @@ button {
 .pm-intro__actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.75rem;
-  margin-top: 0.6rem;
+}
+
+.pm-intro__actions .pm-btn {
+  min-height: 44px;
+  border-radius: 0;
+}
+
+@media (max-width: 740px) {
+  .pm-intro {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0;
+  }
 }
 
 /* ── Buttons ──────────────────────────────────────────────────────────────── */
@@ -855,15 +844,14 @@ button {
   margin: 0;
 }
 
-/* ── Act 4: Sacred Verbatim 6-Line Common Ending ──────────────────────────── */
+/* ── Act 4: Common Ending ─────────────────────────────────────────────────── */
 
 .pm-common {
-  min-height: 70vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-12) var(--space-4);
+  height: 75vh;
+  height: 75svh;
+  overflow-y: auto;
+  overflow-anchor: none;
+  padding: clamp(1.5rem, 7svh, 4rem) var(--space-4);
   background: #10100e;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -872,6 +860,7 @@ button {
 .pm-common__poem {
   width: 100%;
   max-width: 30rem;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
@@ -884,25 +873,15 @@ button {
 .pm-common__line {
   margin: 0;
   white-space: pre-wrap;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 720ms var(--ease-out), transform 720ms var(--ease-out);
-}
-
-.pm-common__line--visible {
-  opacity: 1;
-  transform: translateY(0);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  animation: pm-common-reveal 720ms var(--ease-out) both;
 }
 
 .pm-common__credit {
   margin-top: 2.75rem;
   text-align: center;
-  opacity: 0;
-  transition: opacity 850ms var(--ease-out);
-}
-
-.pm-common__credit--visible {
-  opacity: 1;
+  animation: pm-common-reveal 850ms var(--ease-out) both;
 }
 
 .pm-common__brand {
@@ -921,14 +900,15 @@ button {
 
 .pm-common__next {
   margin-top: 2rem;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 550ms var(--ease-out);
+  text-align: center;
+  animation: pm-common-reveal 550ms var(--ease-out) both;
 }
 
-.pm-common__next--visible {
-  opacity: 1;
-  pointer-events: auto;
+@keyframes pm-common-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 /* ── Act 5: Reference-Matched Collectible Dark Philosopher Result Card ────── */
@@ -1223,10 +1203,6 @@ button {
   overflow: hidden;
   cursor: default;
   user-select: none;
-}
-
-.pm-intro .pm-pixel-stage {
-  border-bottom: var(--hp-px) solid var(--hp-ink);
 }
 
 .pm-pixel-stage__canvas {

@@ -32,6 +32,8 @@ export const LOCATION_IDS = [
   'lakeside',
   'meadow',
   'forest',
+  'school_corridor',
+  'train_platform',
 ] as const;
 
 export type LocationId = (typeof LOCATION_IDS)[number];

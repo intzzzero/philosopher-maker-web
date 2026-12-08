@@ -24,6 +24,13 @@ export const COMMON_ENDING_VERBATIM = `그 어떤 철학자도
 
   당신 또한 철학자다.`;
 
+export const COMMON_ENDING_CODA_LINES = [
+  '스스로 겪고 깨우치며 살아온 날들에는',
+  '  저마다의 철학이 깃든다.',
+] as const;
+
+export const COMMON_ENDING_CODA = COMMON_ENDING_CODA_LINES.join('\n');
+
 export const BRAND_CREDIT = {
   brand: 'PHILOSOZZY',
   tagline: 'Jazz thinks. Philosophy listens.',

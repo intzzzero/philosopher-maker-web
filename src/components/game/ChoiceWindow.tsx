@@ -5,7 +5,7 @@ const KEYS = ['A', 'B', 'C', 'D'] as const;
 
 interface ChoiceWindowProps {
   readonly title: string;
-  readonly choices: readonly ChoiceDefinition[];
+  readonly choices: readonly Pick<ChoiceDefinition, 'id' | 'label'>[];
   readonly onSelect: (choiceId: string) => void;
 }
 

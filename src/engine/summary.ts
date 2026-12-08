@@ -77,10 +77,10 @@ export function assembleSummary(
 
   if (hardshipFragment && worldFragment) {
     const turnConnector = evaluation.hadTension
-      ? '어린 시절과는 다른 길에서 부딪히기도 했지만,'
+      ? '어릴 적 배운 생각과 스스로 부딪히기도 했지만,'
       : '지나온 계절이 차곡차곡 이어지며,';
     lines.push(
-      `${turnConnector} ${withGwaWa(hardshipFragment)} ${withIGa(worldFragment)} 지금의 시선을 만들었다.`,
+      `${turnConnector} ${withGwaWa(hardshipFragment)} ${withIGa(worldFragment)} 지금의 태도를 만들었다.`,
     );
   }
 

@@ -2,7 +2,7 @@
 
 The game's questions and answers are built on real philosophy, not on PHILOSOZZY essays. This table is their only source of evidence.
 
-- Every guardian answer (`src/data/choices.ts`) restates a position the thinker actually held, in the guardian's own words. The answer is never written as a direct quotation of the original text.
+- Every guardian answer (`src/data/choices.ts` and `src/data/conversations.ts`) restates a documented position in the guardian's own words.
 - Every ending's philosopher row (`src/data/endings.ts` → `philosopherIds`) lists 2–3 real philosophers whose tradition the ending most resembles.
 - Rule: if a claim can't be backed up in this table, it doesn't go into the game. When you change an answer, update this table at the same time. `src/data/__tests__/philosophy-data.test.ts` checks that every ID appears here.
 
@@ -13,7 +13,7 @@ Citation format: author, work, section (by the original's chapter/section scheme
 ## 1. 단계별 문답 (8 stages × 4 answers)
 
 ### Stage 01 · 8세 · 「안다는 것」 — epistemology
-> 선생님이 그렇다고 하면 그게 맞는 거예요? 뭘 "안다"는 건 어떻게 하는 거예요?
+> 선생님이 그렇다고 하면 다 맞는 거예요? 뭔가를 진짜로 안다는 건 어떻게 알 수 있어요?
 
 | Choice | Thinker | Source | Position restated |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Citation format: author, work, section (by the original's chapter/section scheme
 | d | `polanyi` Michael Polanyi (1891–1976) | *The Tacit Dimension* (1966) ch. 1 | "We can know more than we can tell." Tacit knowledge is passed on by working beside a practitioner, the way an apprentice learns. |
 
 ### Stage 06 · 18세 · 「고통과 실패」 — suffering (tension stage)
-> 열심히 했는데 다 어긋났어요. 이렇게 힘든 일은 대체 왜 있는 거예요?
+> 열심히 준비했는데 다 틀어졌어요. 이렇게 힘든 일은 대체 왜 겪어야 해요?
 
 | Choice | Thinker | Source | Position restated |
 |---|---|---|---|
@@ -73,7 +73,7 @@ Citation format: author, work, section (by the original's chapter/section scheme
 | d | `simone_weil` Simone Weil (1909–1943) | *Attente de Dieu*, "Réflexions sur le bon usage des études scolaires" | Loving your neighbour fully means being able to ask a sufferer "What are you going through?" Attention is the purest generosity. |
 
 ### Stage 07 · 20세 · 「함께 사는 법」 — social & political philosophy
-> 바깥에는 저랑 다른 사람이 너무 많아요. 어떻게 해야 같이 잘 사는 거예요?
+> 세상에는 저랑 다른 사람이 너무 많아요. 생각이 다른 이들과 어떻게 함께 살아가야 할까요?
 
 | Choice | Thinker | Source | Position restated |
 |---|---|---|---|
@@ -83,7 +83,7 @@ Citation format: author, work, section (by the original's chapter/section scheme
 | d | `laozi` 노자 (전통적 연대 c. 6th c. BC) | 『도덕경』 8장 "上善若水 水善利萬物而不爭 處衆人之所惡" | The highest good is like water: it benefits all things without contending and settles in low places others avoid. |
 
 ### Stage 08 · 24세 · 「삶의 의미」 — meaning of life
-> 제 길로 나가기 전에 하나만 물을게요. 결국 사는 건 무엇을 위해서예요?
+> 제 길로 떠나기 전에 하나만 물을게요. 사람은 결국 무엇을 위해 사는 거예요?
 
 | Choice | Thinker | Source | Position restated |
 |---|---|---|---|
@@ -94,7 +94,45 @@ Citation format: author, work, section (by the original's chapter/section scheme
 
 ---
 
-## 2. 엔딩 × 철학자 (16 endings, portrait row)
+## 2. 성장 사이의 문답 (4 scenes × 4 answers)
+
+### 9세 · 공평하게 나누기
+
+| Choice | Thinker | 원전 | 답변의 근거 |
+|---|---|---|---|
+| `conversation_09_a` | `aristotle` | [『니코마코스 윤리학』 V.3](https://classics.mit.edu/Aristotle/nicomachaen.5.v.html) | 분배의 비례를 함께한 일에 비례해 몫을 나누는 방식으로 적용한다. |
+| `conversation_09_b` | `mill` | [『공리주의』 제5장](https://laits.utexas.edu/poltheory/mill/util/util.c05.html) | 누구에게나 행복과 그 수단에 대한 동등한 청구가 있다는 논지를 그림에 참여할 몫에 적용한다. |
+| `conversation_09_c` | `mencius` | [『맹자』 공손추 상 6](https://afe.easia.columbia.edu/ps/china/mencius_human_nature.pdf) | 곤경에 처한 사람에게 먼저 가는 측은지심이 인의 싹이라는 대목을 분필이 없는 아이에게 적용한다. |
+| `conversation_09_d` | `rawls` | [『정의론』 §24](https://laisve.lt/wp-content/uploads/2023/04/Rawls-A-Theory-of-Justice.pdf#page=141) | 자기 처지를 모르는 상태에서 규칙을 고르는 무지의 베일을 도착 순서에 빗댄다. |
+
+### 13세 · 친구에게 해 줄 말
+
+| Choice | Thinker | 원전 | 답변의 근거 |
+|---|---|---|---|
+| `conversation_13_a` | `cicero` | [『우정에 관하여』 §§89–91](https://sourcebooks.web.fordham.edu/ancient/cicero-friendship.asp) | 우정에서 조언은 숨김없이 하되 거칠게 하지 않는다. |
+| `conversation_13_b` | `confucius` | [『논어』 안연 23](https://en.wikisource.org/wiki/The_Chinese_Classics/Volume_1/Confucian_Analects/XII) | 친구에게 성의껏 권하고, 받아들일 수 없어 하면 멈춘다. |
+| `conversation_13_c` | `mill` | [『자유론』 제2장](https://www.gutenberg.org/files/34901/34901-h/34901-h.htm) | 한쪽 견해에 머물지 않고 실제로 다른 견해를 들어야 자기 판단의 근거를 알 수 있다. |
+| `conversation_13_d` | `seneca` | [『루킬리우스에게 보내는 편지』 3.2–3](https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_3) | 신뢰할 만하다고 판단한 벗에게는 걱정과 생각을 터놓는다. |
+
+### 17세 · 어디까지 말해도 될까
+
+| Choice | Thinker | 원전 | 답변의 근거 |
+|---|---|---|---|
+| `conversation_17_a` | `mill` | [『자유론』 제1장](https://www.gutenberg.org/files/34901/34901-h/34901-h.htm) | 타인에게 끼치는 해악이 자유의 한계가 된다는 원칙을 사진을 다시 보내는 행위에 적용한다. |
+| `conversation_17_b` | `kant` | [『윤리형이상학 정초』 제2절, AA 4:429](https://www.gutenberg.org/files/5682/5682-h/5682-h.htm) | 타인을 단순한 수단으로 삼지 않는다는 인간성 정식을 사진 속 당사자의 의사를 확인하는 행동으로 옮긴다. |
+| `conversation_17_c` | `confucius` | [『논어』 위령공 24](https://en.wikisource.org/wiki/The_Chinese_Classics/Volume_1/Confucian_Analects/XV) | 자신에게 원하지 않는 일을 남에게도 하지 않는 서(恕)의 관점에서 생각한다. |
+| `conversation_17_d` | `epictetus` | [『엥케이리디온』 §33](https://epictetus-enchiridion.org/en/read/) | 필요한 말 위주로 하며 남을 평가하는 이야기를 삼가라는 지침을 대화방에 적용한다. |
+
+### 22세 · 내 하루의 값
+
+| Choice | Thinker | 원전 | 답변의 근거 |
+|---|---|---|---|
+| `conversation_22_a` | `seneca` | [『인생의 짧음에 관하여』 1.3–4](https://www.intratext.com/IXT/ENG1323/_P1.HTM) | 시간이 부족하다는 판단에 앞서 자기 시간을 어디에 쓰는지 살핀다. |
+| `conversation_22_b` | `thoreau` | [『월든』 「경제」](https://www.gutenberg.org/files/205/205-h/205-h.htm) | 무엇을 얻는 데 드는 비용에는 그 대가로 내놓는 삶의 시간도 포함된다. |
+| `conversation_22_c` | `aristotle` | [『정치학』 VIII.3](https://classics.mit.edu/Aristotle/politics.8.eight.html) | 여가는 일의 회복 수단에 그치지 않으며 그 자체로 즐기고 쓸 줄 알아야 한다. |
+| `conversation_22_d` | `epicurus` | [「메노이케우스에게 보내는 편지」 §§127–131](https://classics.mit.edu/Epicurus/menoec.html) | 필요한 욕구와 그렇지 않은 욕구를 가리고, 넉넉하지 않을 때도 가진 것으로 즐길 수 있는지 살핀다. |
+
+## 3. 엔딩 × 철학자 (16 endings, portrait row)
 
 | Ending | Signature traits | `schoolSubtitle` | Philosophers (row order) | Why they fit |
 |---|---|---|---|---|
@@ -115,7 +153,7 @@ Citation format: author, work, section (by the original's chapter/section scheme
 | memory 기록 | experience + skepticism | 영국 경험론 | `locke` (1632–1704, *Essay* II.1, tabula rasa), `hume` | All knowledge comes from experience; doubt about causation and the self. |
 | harmony 여백 | balanced | 중도와 중용의 사상 | `buddha` (중도, 초전법륜경 SN 56.11), `aristotle` (*NE* II.6, the mean) | The middle way between two extremes, and virtue as a mean. |
 
-## 3. 표기 원칙
+## 4. 표기 원칙
 - Names follow common Korean usage in published translations (e.g., 메를로퐁티, 키르케고르).
-- When a thinker's exact words can't be checked against an established translation, don't use quotation marks; restate the idea in the guardian's voice instead. Choice labels are the guardian's speech, which a child can follow. The original source appears only as the small `source` note under the child's reaction.
+- Choice labels paraphrase the position in everyday speech the child can follow. Thinker IDs and source references stay in the data and this document.
 - Portraits are 96×96 Hopper-palette pixel portraits, created for this game by PixelLab. They are not copies of any particular painting or photograph.

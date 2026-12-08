@@ -80,6 +80,8 @@ describe('Diorama continuous clock & lighting', () => {
     // Advance 0.5s into the leap, then trigger fast-settle
     for (let i = 0; i < 30; i++) clock = stepClock(clock, 1 / 60);
     clock = fastSettleLeap(clock);
+    expect(clock.leap?.waves).toBe(0);
+    expect(clock.leap?.fromTimeOfDay).toBe(clock.timeOfDay);
     expect(clock.leap?.fastSettling).toBe(true);
 
     // Step frame-by-frame until it settles (must settle within 0.35s)
@@ -130,8 +132,12 @@ describe('Diorama continuous clock & lighting', () => {
       toAge: 12,
       toTimeOfDay: 0.64,
     });
+    for (let i = 0; i < 20; i++) activeLeap = stepClock(activeLeap, 1 / 60);
+    const phaseBeforeToggle = activeLeap.timeOfDay;
     activeLeap = setReducedMotion(activeLeap, true);
     expect(activeLeap.leap?.waves).toBe(0);
+    expect(activeLeap.leap?.fromTimeOfDay).toBe(phaseBeforeToggle);
+    expect(activeLeap.leap?.elapsedSec).toBe(0);
   });
 
   it('lights up interior lamp and exterior streetlamps smoothly at night, off at noon', () => {

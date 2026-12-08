@@ -3,6 +3,8 @@
  * Prose hygiene, length guard, 16-ending completeness, and verbatim common-ending linter.
  */
 
+import { CONVERSATIONS } from '../src/data/conversations';
+import { LOCATION_IDS, type ChoiceDefinition } from '../src/engine/types';
 import { PHILOSOPHERS,
   BRAND_CREDIT,
   CHOICES,
@@ -75,13 +77,14 @@ if (BRAND_CREDIT.brand !== 'PHILOSOZZY') {
   errors.push(`Brand name must be uppercase PHILOSOZZY, found: ${BRAND_CREDIT.brand}`);
 }
 
-// 2. Locations (6)
-if (LOCATIONS.length !== 6) {
-  errors.push(`Expected 6 locations, found ${LOCATIONS.length}.`);
+// 2. Locations
+const locationIds = new Set(LOCATIONS.map((location) => location.id));
+if (LOCATIONS.length !== LOCATION_IDS.length || LOCATION_IDS.some((id) => !locationIds.has(id))) {
+  errors.push('Location catalog must cover each declared location ID exactly once.');
 }
 
 // 3. Stages (8)
-for (const stage of STAGES) {
+for (const stage of [...STAGES, ...CONVERSATIONS]) {
   checkText(`stage:${stage.id}.prompt`, stage.prompt, 64);
   checkText(`stage:${stage.id}.childQuestion`, stage.childQuestion, 75);
   if (!stage.childQuestion.includes('?')) {
@@ -93,9 +96,14 @@ for (const stage of STAGES) {
 if (CHOICES.length !== 32) {
   errors.push(`Expected 32 choices, found ${CHOICES.length}.`);
 }
-for (const choice of CHOICES) {
+const conversationChoices = CONVERSATIONS.flatMap((scene) => scene.choices);
+const allChoices: readonly (Pick<ChoiceDefinition, 'id' | 'label' | 'childReply'> &
+  Partial<Pick<ChoiceDefinition, 'cardLabel' | 'tensionReply' | 'summaryFragment'>>)[] = [
+    ...CHOICES, ...conversationChoices,
+  ];
+for (const choice of allChoices) {
   checkText(`choice:${choice.id}.label`, choice.label, 30);
-  checkText(`choice:${choice.id}.cardLabel`, choice.cardLabel, 24);
+  if (choice.cardLabel) checkText(`choice:${choice.id}.cardLabel`, choice.cardLabel, 24);
   checkText(`choice:${choice.id}.childReply`, choice.childReply, 72);
   if (choice.tensionReply) {
     checkText(`choice:${choice.id}.tensionReply`, choice.tensionReply, 72);
@@ -159,5 +167,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Copy lint passed (${LOCATIONS.length} locations, ${STAGES.length} stages, ${CHOICES.length} choices, ${PROPS.length} props, ${ENDINGS.length} standalone endings, verbatim 6-line common ending intact).`,
+  `Copy lint passed (${LOCATIONS.length} locations, ${STAGES.length + CONVERSATIONS.length} questions, ${CHOICES.length + conversationChoices.length} answers, ${PROPS.length} props, ${ENDINGS.length} standalone endings, verbatim 6-line common ending intact).`,
 );

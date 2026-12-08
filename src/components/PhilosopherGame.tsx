@@ -7,11 +7,13 @@ import {
 import {
   BRAND_CREDIT,
   CHOICES_BY_ID,
+  COMMON_ENDING_CODA_LINES,
   COMMON_ENDING_LINES,
   LOCATIONS_BY_ID,
   PHILOSOPHERS_BY_ID,
   STAGES,
 } from '../data/index';
+import { CONVERSATIONS, getConversationAfter, type Conversation } from '../data/conversations';
 import { renderResultCardBlob } from '../diorama/card-renderer';
 import {
   createClockState,
@@ -42,7 +44,7 @@ import { DialogueBox, type FaceExpression } from './game/DialogueBox';
 import { PhilosopherRow } from './game/PhilosopherRow';
 import { PixelStage } from './game/PixelStage';
 import { StatusPanel } from './game/StatusPanel';
-import { clearSavedRun, loadSavedRun, saveRun } from './run-storage';
+import { clearSavedRun, loadSavedRun, saveRun, type SavedRun } from './run-storage';
 
 type GameAct = 'intro' | 'playing' | 'ending_story' | 'common_ending' | 'result';
 
@@ -54,21 +56,30 @@ type GameAct = 'intro' | 'playing' | 'ending_story' | 'common_ending' | 'result'
 type Beat = 'arrive' | 'narration' | 'question' | 'reaction' | 'leap';
 
 const CHILD_NAME = '아이';
+const COMMON_ENDING_SEQUENCE = [...COMMON_ENDING_LINES, ...COMMON_ENDING_CODA_LINES];
+const JOURNEY = [...STAGES, ...CONVERSATIONS].sort((left, right) => left.age - right.age);
+
+function getConversationProgress(nextStageIndex: number): number {
+  return nextStageIndex - 0.5;
+}
 
 function getGrowthStageForAge(age: number): 0 | 1 | 2 | 3 {
   if (age <= 10) return 0;
   if (age <= 14) return 1;
-  if (age <= 24) return 2;
+  if (age < 20) return 2;
   return 3;
 }
 
 export default function PhilosopherGame() {
   const soundRef = useRef<SoundscapeController | null>(null);
+  const commonEndingRef = useRef<HTMLElement | null>(null);
 
   const [act, setAct] = useState<GameAct>('intro');
   const [beat, setBeat] = useState<Beat>('arrive');
   const [gameState, setGameState] = useState<GameState>(() => createInitialState());
-  const [savedResume, setSavedResume] = useState<GameState | null>(null);
+  const [savedResume, setSavedResume] = useState<SavedRun | null>(null);
+  const [conversation, setConversation] = useState<Conversation>();
+  const [conversationReply, setConversationReply] = useState('');
 
   const [activeLocationId, setActiveLocationId] = useState<LocationId>('study');
   const [stormyEvening, setStormyEvening] = useState(false);
@@ -98,23 +109,25 @@ export default function PhilosopherGame() {
   );
 
   const currentStage = useMemo(() => getCurrentStage(gameState), [gameState]);
-  const choices = useMemo(() => getAvailableChoices(gameState), [gameState]);
+  const stageChoices = useMemo(() => getAvailableChoices(gameState), [gameState]);
+  const currentQuestion = conversation ?? currentStage;
+  const choices = conversation?.choices ?? stageChoices;
   const lastHistoryEntry =
     gameState.history.length > 0 ? gameState.history[gameState.history.length - 1]! : null;
 
   const activeLocation = LOCATIONS_BY_ID[activeLocationId];
-  const activeAge = beat === 'reaction' && lastHistoryEntry ? lastHistoryEntry.age : hud.age;
+  const activeAge = beat === 'reaction' ? (conversation?.age ?? lastHistoryEntry?.age ?? hud.age) : hud.age;
   const growthStage = getGrowthStageForAge(activeAge);
 
   const speechText =
     act !== 'playing'
       ? ''
       : beat === 'narration'
-        ? (currentStage?.prompt ?? '')
+        ? (currentQuestion?.prompt ?? '')
         : beat === 'question'
-          ? (currentStage?.childQuestion ?? '')
+          ? (currentQuestion?.childQuestion ?? '')
           : beat === 'reaction'
-            ? (lastHistoryEntry?.reactionText ?? '')
+            ? (conversation ? conversationReply : (lastHistoryEntry?.reactionText ?? ''))
             : '';
   const speechDone = typedCount >= speechText.length;
 
@@ -130,7 +143,7 @@ export default function PhilosopherGame() {
   useEffect(() => {
     soundRef.current = createSoundscape();
     const restored = loadSavedRun();
-    if (restored && !restored.completed) setSavedResume(restored);
+    if (restored && !restored.state.completed) setSavedResume(restored);
 
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotionState(mq.matches);
@@ -242,7 +255,7 @@ export default function PhilosopherGame() {
     setCommonContinueVisible(false);
 
     if (reducedMotion) {
-      setCommonVisibleLines(COMMON_ENDING_LINES.length);
+      setCommonVisibleLines(COMMON_ENDING_SEQUENCE.length);
       setCommonCreditVisible(true);
       setCommonContinueVisible(true);
       return;
@@ -251,11 +264,30 @@ export default function PhilosopherGame() {
     COMMON_ENDING_LINES.forEach((_, idx) => {
       timers.push(window.setTimeout(() => setCommonVisibleLines(idx + 1), 650 + idx * 1450));
     });
-    const creditAt = 650 + COMMON_ENDING_LINES.length * 1450 + 600;
+    const codaStartAt = 650 + COMMON_ENDING_LINES.length * 1450 + 300;
+    COMMON_ENDING_CODA_LINES.forEach((_, idx) => {
+      timers.push(
+        window.setTimeout(
+          () => setCommonVisibleLines(COMMON_ENDING_LINES.length + idx + 1),
+          codaStartAt + idx * 1450,
+        ),
+      );
+    });
+    const creditAt = codaStartAt + (COMMON_ENDING_CODA_LINES.length - 1) * 1450 + 2800;
     timers.push(window.setTimeout(() => setCommonCreditVisible(true), creditAt));
     timers.push(window.setTimeout(() => setCommonContinueVisible(true), creditAt + 1400));
     return () => timers.forEach((id) => window.clearTimeout(id));
   }, [act, reducedMotion, syncAudio]);
+
+  useEffect(() => {
+    if (act === 'common_ending') commonEndingRef.current?.focus();
+  }, [act]);
+
+  useEffect(() => {
+    const ending = commonEndingRef.current;
+    if (!ending || reducedMotion || ending.scrollHeight <= ending.clientHeight) return;
+    ending.scrollTo({ top: ending.scrollHeight, behavior: 'smooth' });
+  }, [commonVisibleLines, commonCreditVisible, commonContinueVisible, reducedMotion]);
 
   // Pre-render the share card PNG on the result screen
   useEffect(() => {
@@ -282,6 +314,8 @@ export default function PhilosopherGame() {
     clearSavedRun();
     setSavedResume(null);
     setGameState(createInitialState());
+    setConversation(undefined);
+    setConversationReply('');
     setBeat('arrive');
     setActiveLocationId(STAGES[0]!.locationId);
     setStormyEvening(false);
@@ -303,27 +337,33 @@ export default function PhilosopherGame() {
 
   const resumeSavedRun = useCallback(() => {
     if (!savedResume) return;
-    const stage = getCurrentStage(savedResume) ?? STAGES[0]!;
-    setGameState(savedResume);
+    const { state, conversation: pending } = savedResume;
+    const stage = getCurrentStage(state) ?? STAGES[0]!;
+    const scene = pending ?? stage;
+    const seasonProgress = pending ? getConversationProgress(stage.index) : stage.index;
+    const season = getSeasonFromProgress(seasonProgress);
+    setGameState(state);
+    setConversation(pending);
+    setConversationReply('');
     setBeat('arrive');
-    setActiveLocationId(stage.locationId);
-    setStormyEvening(stage.id === 'stage_06');
+    setActiveLocationId(scene.locationId);
+    setStormyEvening(scene.id === 'stage_06');
     setRecentBoosts([]);
     clockRef.current = createClockState({
-      timeOfDay: stage.startTimeOfDay,
-      seasonProgress: stage.index,
-      age: stage.age,
+      timeOfDay: scene.startTimeOfDay,
+      seasonProgress,
+      age: scene.age,
       reducedMotion,
     });
     setHud({
-      age: stage.age,
-      seasonLabel: stage.seasonLabel,
-      timeLabel: getTimeOfDayLabelKo(stage.startTimeOfDay),
+      age: scene.age,
+      seasonLabel: getSeasonLabelKo(season),
+      timeLabel: getTimeOfDayLabelKo(scene.startTimeOfDay),
       isLeaping: false,
     });
     setAct('playing');
     soundRef.current?.unlock();
-    syncAudio('playing', stage.age, getSeasonFromProgress(stage.index));
+    syncAudio('playing', scene.age, season);
   }, [savedResume, reducedMotion, syncAudio]);
 
   const handleToggleMute = useCallback(() => {
@@ -341,10 +381,19 @@ export default function PhilosopherGame() {
       soundRef.current?.unlock();
       soundRef.current?.playChoiceChime();
 
+      if (conversation) {
+        const answer = conversation.choices.find((item) => item.id === choiceId);
+        if (!answer) return;
+        setConversationReply(answer.childReply);
+        saveRun(gameState);
+        setBeat('reaction');
+        return;
+      }
+
       const choice = CHOICES_BY_ID[choiceId];
       const nextState = applyChoice(gameState, choiceId);
       setGameState(nextState);
-      saveRun(nextState);
+      saveRun(nextState, getConversationAfter(choice?.stageId));
       if (choice) {
         setActiveLocationId(choice.locationId);
         setRecentBoosts(
@@ -353,7 +402,7 @@ export default function PhilosopherGame() {
       }
       setBeat('reaction');
     },
-    [act, beat, gameState],
+    [act, beat, conversation, gameState],
   );
 
   const leaveReaction = useCallback(() => {
@@ -368,18 +417,23 @@ export default function PhilosopherGame() {
     }
     const nextStage = getCurrentStage(gameState);
     if (!nextStage) return;
+    const pending = conversation ? undefined : getConversationAfter(lastHistoryEntry?.stageId);
+    const scene = pending ?? nextStage;
+    const seasonProgress = pending ? getConversationProgress(nextStage.index) : nextStage.index;
     soundRef.current?.playPropInspect();
-    setActiveLocationId(nextStage.locationId);
-    setStormyEvening(nextStage.id === 'stage_06');
+    setConversation(pending);
+    setConversationReply('');
+    setActiveLocationId(scene.locationId);
+    setStormyEvening(scene.id === 'stage_06');
     setRecentBoosts([]);
     clockRef.current = startLeapTransition(clockRef.current, {
-      toSeasonProgress: nextStage.index,
-      toAge: nextStage.age,
-      toTimeOfDay: nextStage.startTimeOfDay,
+      toSeasonProgress: seasonProgress,
+      toAge: scene.age,
+      toTimeOfDay: scene.startTimeOfDay,
     });
-    syncAudio('playing', nextStage.age, getSeasonFromProgress(nextStage.index));
+    syncAudio('playing', scene.age, getSeasonFromProgress(seasonProgress));
     setBeat('leap');
-  }, [gameState, syncAudio]);
+  }, [conversation, gameState, lastHistoryEntry, syncAudio]);
 
   /** Click / Enter / Space on the talk window: finish typing first, then move to the next beat. */
   const handleAdvance = useCallback(() => {
@@ -466,9 +520,11 @@ export default function PhilosopherGame() {
 
   // ── Act 1: Intro ─────────────────────────────────────────────────────────
   if (act === 'intro') {
+    const resumeStage = savedResume ? (savedResume.conversation ?? getCurrentStage(savedResume.state)) : null;
     return (
-      <section className="pm-intro" aria-label="철학자 키우기 시작 화면">
+      <section className="pm-intro" aria-labelledby="pm-intro-title">
         <PixelStage
+          locationId="study"
           plateSrc={LOCATIONS_BY_ID.study.imagePath}
           plateAlt="아침 볕이 드는 창가 서재"
           clockRef={clockRef}
@@ -476,22 +532,24 @@ export default function PhilosopherGame() {
           leaping={false}
         />
         <div className="pm-intro__body">
-          <p className="pm-eyebrow">PHILOSOPHER MAKER</p>
-          <h1 className="pm-intro__title">철학자 키우기</h1>
+          <p className="pm-eyebrow">여덟 살, 봄</p>
+          <h1 id="pm-intro-title" className="pm-intro__title">철학자 키우기</h1>
           <p className="pm-intro__desc">
-            여덟 살 봄부터 서른 살까지, 아이는 계절마다 당신에게 하나씩 묻습니다. 안다는 것, 좋은 삶,
-            자유와 고통에 대해. 당신의 대답이 한 아이를 철학자로 키웁니다.
+            창가에 아이의 책상이 있습니다. 숙제를 하다 보면 공책에 적힌 것보다 궁금한 게 더 많아질 때가 있죠.
           </p>
-          <p className="pm-intro__meta">16종의 철학자 엔딩 · 8개의 물음 · 3~5분 완결 · 무료·무가입</p>
+          <p className="pm-intro__desc">
+            아이에게 당신의 말로 답해 주세요. 여덟 살 봄부터 서른 살까지, 아이가 자기 생각을 키워 가는 모습을 함께 지켜봅니다.
+          </p>
+          <p className="pm-intro__meta">{JOURNEY.length}개의 물음 · 무료 · 가입 없이 플레이</p>
           <div className="pm-intro__actions">
-            <button type="button" className="pm-btn pm-btn--primary" onClick={startFreshRun}>
-              여정 시작하기
-            </button>
-            {savedResume && (
-              <button type="button" className="pm-btn pm-btn--outline" onClick={resumeSavedRun}>
-                이어서 키우기 ({getCurrentStage(savedResume)?.age ?? 8}세)
+            {resumeStage && (
+              <button type="button" className="pm-btn pm-btn--primary" onClick={resumeSavedRun}>
+                이어서 키우기 ({resumeStage.age}세)
               </button>
             )}
+            <button type="button" className={`pm-btn pm-btn--${resumeStage ? 'outline' : 'primary'}`} onClick={startFreshRun}>
+              {resumeStage ? '처음부터 키우기' : '여정 시작하기'}
+            </button>
           </div>
         </div>
       </section>
@@ -501,23 +559,25 @@ export default function PhilosopherGame() {
   // ── Act 4: Verbatim 6-line common ending ─────────────────────────────────
   if (act === 'common_ending') {
     return (
-      <section className="pm-common" aria-label="공통 엔딩 메시지">
+      <section className="pm-common" aria-label="공통 엔딩 메시지" ref={commonEndingRef} tabIndex={0}>
         <div className="pm-common__poem">
-          {COMMON_ENDING_LINES.map((line, idx) => (
-            <p key={idx} className={`pm-common__line${idx < commonVisibleLines ? ' pm-common__line--visible' : ''}`}>
-              {line}
-            </p>
+          {COMMON_ENDING_SEQUENCE.slice(0, commonVisibleLines).map((line) => (
+            <p key={line} className="pm-common__line">{line}</p>
           ))}
         </div>
-        <div className={`pm-common__credit${commonCreditVisible ? ' pm-common__credit--visible' : ''}`}>
-          <p className="pm-common__brand">{BRAND_CREDIT.brand}</p>
-          <p className="pm-common__tagline">{BRAND_CREDIT.tagline}</p>
-        </div>
-        <div className={`pm-common__next${commonContinueVisible ? ' pm-common__next--visible' : ''}`}>
-          <button type="button" className="pm-btn pm-btn--outline" onClick={() => setAct('result')}>
-            결과 카드 보기
-          </button>
-        </div>
+        {commonCreditVisible && (
+          <div className="pm-common__credit">
+            <p className="pm-common__brand">{BRAND_CREDIT.brand}</p>
+            <p className="pm-common__tagline">{BRAND_CREDIT.tagline}</p>
+          </div>
+        )}
+        {commonContinueVisible && (
+          <div className="pm-common__next">
+            <button type="button" className="pm-btn pm-btn--outline" onClick={() => setAct('result')}>
+              결과 카드 보기
+            </button>
+          </div>
+        )}
       </section>
     );
   }
@@ -638,9 +698,13 @@ export default function PhilosopherGame() {
   }
 
   // ── Act 2: Raising gameplay — pixel scene first, talk window only while speaking ──
-  const pushback = beat === 'reaction' && lastHistoryEntry?.tensionKind === 'pushback';
+  const pushback = !conversation && beat === 'reaction' && lastHistoryEntry?.tensionKind === 'pushback';
   const faceExpression: FaceExpression = beat === 'question' ? 'curious' : pushback ? 'pushback' : 'neutral';
   const talking = beat === 'narration' || beat === 'question' || beat === 'reaction';
+  const questionIndex = JOURNEY.findIndex((part) => part.id === currentQuestion?.id);
+  const progressIndex = beat === 'reaction' && !conversation && lastHistoryEntry
+    ? JOURNEY.findIndex((part) => part.id === lastHistoryEntry.stageId)
+    : questionIndex;
 
   return (
     <div className="pm-shell">
@@ -651,12 +715,12 @@ export default function PhilosopherGame() {
           </span>
           <span className="pm-location-pill">{activeLocation.name}</span>
         </div>
-        <div className="pm-timeline" aria-label="8단계 성장 진행도">
+        <div className="pm-timeline" aria-label={`${JOURNEY.length}단계 성장 진행도`}>
           <span>8세</span>
           <span className="pm-timeline__dots">
-            {STAGES.map((st, idx) => {
-              const done = idx < gameState.currentStageIndex;
-              const current = idx === gameState.currentStageIndex && !gameState.completed;
+            {JOURNEY.map((st, idx) => {
+              const done = idx < progressIndex || (beat === 'reaction' && idx === progressIndex);
+              const current = !done && idx === progressIndex;
               return (
                 <span
                   key={st.id}
@@ -689,6 +753,7 @@ export default function PhilosopherGame() {
 
       <div className="pm-play">
         <PixelStage
+          locationId={activeLocation.id}
           plateSrc={activeLocation.imagePath}
           plateAlt={`${activeLocation.name} — ${hud.seasonLabel} ${hud.timeLabel}`}
           clockRef={clockRef}
@@ -712,7 +777,7 @@ export default function PhilosopherGame() {
             </div>
           )}
 
-          {beat === 'question' && speechDone && currentStage && (
+          {beat === 'question' && speechDone && currentQuestion && (
             <ChoiceWindow title="아이에게 어떻게 대답할까요?" choices={choices} onSelect={handleSelectChoice} />
           )}
 
@@ -723,8 +788,8 @@ export default function PhilosopherGame() {
               text={speechText}
               typedCount={typedCount}
               tag={
-                beat === 'question' && currentStage
-                  ? `0${currentStage.index + 1}/08 · ${currentStage.topic}`
+                beat === 'question' && currentQuestion
+                  ? `${String(questionIndex + 1).padStart(2, '0')}/${JOURNEY.length} · ${currentQuestion.topic}`
                   : pushback
                     ? '아이만의 생각이 자라났다'
                     : undefined

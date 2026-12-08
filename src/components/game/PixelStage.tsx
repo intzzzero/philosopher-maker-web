@@ -1,6 +1,7 @@
-import { useEffect, useRef, type MutableRefObject, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { renderPixelAtmosphere } from '../../diorama/atmosphere';
 import type { DioramaClockState } from '../../diorama/types';
+import type { LocationId } from '../../engine/types';
 
 export const PLATE_WIDTH = 480;
 export const PLATE_HEIGHT = 288;
@@ -19,13 +20,27 @@ function loadPlate(src: string): HTMLImageElement {
 }
 
 interface PixelStageProps {
+  readonly locationId: LocationId;
   readonly plateSrc: string;
   readonly plateAlt: string;
-  readonly clockRef: MutableRefObject<DioramaClockState>;
+  readonly clockRef: RefObject<DioramaClockState>;
   readonly stormy: boolean;
   readonly leaping: boolean;
   readonly onClick?: () => void;
   readonly children?: ReactNode;
+}
+
+interface ScenePlate {
+  readonly locationId: LocationId;
+  readonly image: HTMLImageElement;
+  readonly stormy: boolean;
+}
+
+function drawScene(ctx: CanvasRenderingContext2D, plate: ScenePlate, clock: DioramaClockState): void {
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, PLATE_WIDTH, PLATE_HEIGHT);
+  ctx.drawImage(plate.image, 0, 0, PLATE_WIDTH, PLATE_HEIGHT);
+  renderPixelAtmosphere(ctx, PLATE_WIDTH, PLATE_HEIGHT, clock, plate.locationId, plate.stormy);
 }
 
 /**
@@ -33,46 +48,51 @@ interface PixelStageProps {
  * with `image-rendering: pixelated`. The atmosphere is drawn into the same low-res buffer, so day/night
  * and season particles stay whole pixels. Dialogue/choice windows are passed in as overlay children.
  */
-export function PixelStage({ plateSrc, plateAlt, clockRef, stormy, leaping, onClick, children }: PixelStageProps) {
+export function PixelStage({ locationId, plateSrc, plateAlt, clockRef, stormy, leaping, onClick, children }: PixelStageProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const stateRef = useRef({ plateSrc, stormy, previous: null as HTMLImageElement | null, swapAt: 0 });
+  const targetRef = useRef({ locationId, plateSrc, stormy });
 
   useEffect(() => {
-    const state = stateRef.current;
-    if (state.plateSrc !== plateSrc) {
-      state.previous = loadPlate(state.plateSrc);
-      state.swapAt = performance.now();
-      state.plateSrc = plateSrc;
-    }
-    state.stormy = stormy;
-    loadPlate(plateSrc);
-  }, [plateSrc, stormy]);
+    targetRef.current = { locationId, plateSrc, stormy };
+  }, [locationId, plateSrc, stormy]);
 
   useEffect(() => {
+    const ctx = canvasRef.current?.getContext('2d');
+    if (!ctx) return;
+    const previousCanvas = document.createElement('canvas');
+    previousCanvas.width = PLATE_WIDTH;
+    previousCanvas.height = PLATE_HEIGHT;
+    const previousCtx = previousCanvas.getContext('2d');
+    let current: ScenePlate | undefined;
+    let previous: ScenePlate | undefined;
+    let swapAt = 0;
     let raf = 0;
     const draw = (now: number) => {
-      const canvas = canvasRef.current;
-      const ctx = canvas?.getContext('2d');
-      if (canvas && ctx && !document.hidden) {
-        const state = stateRef.current;
-        const plate = loadPlate(state.plateSrc);
-        ctx.imageSmoothingEnabled = false;
-        ctx.clearRect(0, 0, PLATE_WIDTH, PLATE_HEIGHT);
-        if (plate.complete && plate.naturalWidth > 0) {
-          ctx.drawImage(plate, 0, 0, PLATE_WIDTH, PLATE_HEIGHT);
+      if (!document.hidden) {
+        const target = targetRef.current;
+        const image = loadPlate(target.plateSrc);
+        const clock = clockRef.current;
+        if (
+          image.complete && image.naturalWidth > 0 &&
+          (image !== current?.image || target.locationId !== current.locationId || target.stormy !== current.stormy)
+        ) {
+          previous = current;
+          current = { image, locationId: target.locationId, stormy: target.stormy };
+          swapAt = now;
+        }
+        if (current) {
+          drawScene(ctx, current, clock);
         } else {
           ctx.fillStyle = '#1F2A3A';
           ctx.fillRect(0, 0, PLATE_WIDTH, PLATE_HEIGHT);
         }
-        // Stepped dissolve between plates: 4 discrete opacity steps over 480ms (no smooth crossfade).
-        const prev = state.previous;
-        const elapsed = now - state.swapAt;
-        if (prev && prev.complete && elapsed < 480 && !clockRef.current.reducedMotion) {
-          ctx.globalAlpha = 1 - Math.floor(elapsed / 120) / 4;
-          ctx.drawImage(prev, 0, 0, PLATE_WIDTH, PLATE_HEIGHT);
+        const elapsed = now - swapAt;
+        if (previous && previousCtx && elapsed < 480 && !clock.reducedMotion) {
+          drawScene(previousCtx, previous, clock);
+          ctx.globalAlpha = 1 - elapsed / 480;
+          ctx.drawImage(previousCanvas, 0, 0);
           ctx.globalAlpha = 1;
         }
-        renderPixelAtmosphere(ctx, PLATE_WIDTH, PLATE_HEIGHT, clockRef.current, state.stormy);
       }
       raf = window.requestAnimationFrame(draw);
     };

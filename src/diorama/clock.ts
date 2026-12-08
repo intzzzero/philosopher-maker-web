@@ -60,15 +60,17 @@ export function setReducedMotion(
 ): DioramaClockState {
   if (clock.reducedMotion === reducedMotion) return clock;
   if (reducedMotion && clock.leap) {
-    // Settle leap cleanly without rapid waves when reduced motion is turned on
     return {
       ...clock,
       reducedMotion: true,
       leap: {
         ...clock.leap,
+        fromTimeOfDay: clock.timeOfDay,
+        fromSeasonProgress: clock.seasonProgress,
+        fromAge: clock.visualAge,
         waves: 0,
         durationSec: REDUCED_MOTION_FADE_SEC,
-        elapsedSec: Math.min(clock.leap.elapsedSec, REDUCED_MOTION_FADE_SEC),
+        elapsedSec: 0,
       },
     };
   }
@@ -120,27 +122,17 @@ export function fastSettleLeap(clock: DioramaClockState): DioramaClockState {
     return clock;
   }
 
-  // Rescale elapsed/duration so current progress continues smoothly and lands in ~0.22s
-  const progress = Math.max(0, Math.min(1, clock.leap.elapsedSec / clock.leap.durationSec));
-  if (progress >= 0.99 || clock.reducedMotion) {
-    return {
-      ...clock,
-      mode: 'ambient',
-      leap: null,
-      seasonProgress: clock.leap.toSeasonProgress,
-      visualAge: clock.leap.toAge,
-      timeOfDay: clock.leap.toTimeOfDay,
-      calendarFlipProgress: 0,
-    };
-  }
-
-  const newDuration = FAST_SETTLE_REMAINING_SEC / (1 - progress);
+  // Drop remaining rotations so a quick advance never compresses them into a flash.
   return {
     ...clock,
     leap: {
       ...clock.leap,
-      elapsedSec: progress * newDuration,
-      durationSec: newDuration,
+      fromTimeOfDay: clock.timeOfDay,
+      fromSeasonProgress: clock.seasonProgress,
+      fromAge: clock.visualAge,
+      waves: 0,
+      elapsedSec: 0,
+      durationSec: FAST_SETTLE_REMAINING_SEC,
       fastSettling: true,
     },
   };
@@ -165,15 +157,10 @@ export function stepClock(clock: DioramaClockState, rawDeltaSec: number): Dioram
       leap.fromSeasonProgress + (leap.toSeasonProgress - leap.fromSeasonProgress) * easedT;
     const nextVisualAge = leap.fromAge + (leap.toAge - leap.fromAge) * easedT;
 
-    // Shortest forward day-phase delta + smooth integer/half wave sweep (< 3Hz)
-    let shortestForward = wrapUnit(leap.toTimeOfDay - leap.fromTimeOfDay);
-    if (clock.reducedMotion) {
-      // Static calm crossfade along shortest signed arc (no full-day spin)
-      if (shortestForward > 0.5) shortestForward -= 1;
-    }
-    const totalDayTravel = clock.reducedMotion
-      ? shortestForward
-      : leap.waves + shortestForward;
+    // Abbreviated and reduced-motion leaps follow the shortest arc with no extra rotations.
+    const forward = wrapUnit(leap.toTimeOfDay - leap.fromTimeOfDay);
+    const dayDelta = leap.waves === 0 && forward > 0.5 ? forward - 1 : forward;
+    const totalDayTravel = leap.waves + dayDelta;
     const nextTimeOfDay = wrapUnit(leap.fromTimeOfDay + totalDayTravel * easedT);
 
     // Wall clock hands spin briskly during normal leap, stay still under reduced motion

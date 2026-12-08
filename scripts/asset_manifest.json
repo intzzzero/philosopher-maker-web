@@ -806,6 +806,19 @@
       "palette_locked": true
     },
     {
+      "path": "public/pixel/scenes/scene_school_corridor.png",
+      "size": [
+        480,
+        288
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "a",
+      "prompt": "empty school corridor just after class, straight-on wide perspective at a child's eye level, tall windows to the left, an empty wooden bench and muted teal classroom doors, autumn trees beyond the glass, long rectangular bands of ochre afternoon sun on cream plaster and matte tile, deep teal-green and navy shadows, sparse quiet mid-century realist painterly composition with clear crisp 16-bit pixel clusters, no people, no writing, no border",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
       "path": "public/pixel/scenes/scene_square.png",
       "size": [
         480,
@@ -824,6 +837,19 @@
       ],
       "source": "legacy-conversion",
       "from": "public/scenes/scene_study.jpg",
+      "palette": "HOPPER_40",
+      "palette_locked": true
+    },
+    {
+      "path": "public/pixel/scenes/scene_train_platform.png",
+      "size": [
+        480,
+        288
+      ],
+      "source": "pixellab",
+      "model": "generate-image-pixflux",
+      "candidate": "b",
+      "prompt": "quiet small railway platform at dusk with an empty wooden bench, cream station wall and muted teal doorway to the left, navy iron canopy, tracks receding past a low brick building on the right, low amber sunlight casting long hard-edged shadows, a single warm lamp, simple architecture, spacious restrained mid-century realist painterly 16-bit pixel art with crisp colour clusters, no people, no letters, no signs with text, no border",
       "palette": "HOPPER_40",
       "palette_locked": true
     }
