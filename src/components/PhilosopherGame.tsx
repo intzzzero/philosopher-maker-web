@@ -468,14 +468,14 @@ export default function PhilosopherGame() {
     const { ending, profileFacts } = personalizedEnding;
     const names = ending.philosopherIds.map((id) => PHILOSOPHERS_BY_ID[id].nameKo).join(' · ');
     const shareText = [
-      `[철학자 키우기] 내가 키워낸 철학자: ${ending.title} (${ending.schoolSubtitle})`,
+      `[철학자 키우기] 내가 키워 낸 철학자: ${ending.title} (${ending.schoolSubtitle})`,
       '',
       `“${ending.attitudeSentence}”`,
       '',
       `· 대표 저서: ${profileFacts.representativeBook}`,
       `· 마음에 남은 첫 대답: ${profileFacts.firstAnswer}`,
       `· 가장 큰 영향을 준 사상가: ${profileFacts.influentialThinker}`,
-      `· 닮은 길을 걸었던 철학자: ${names}`,
+      `· 닮은 길을 걸었던 철학자들: ${names}`,
       '',
       `${window.location.origin}/`,
     ].join('\n');
@@ -501,7 +501,7 @@ export default function PhilosopherGame() {
   const handleNativeShare = useCallback(async () => {
     if (!personalizedEnding || typeof navigator === 'undefined' || !navigator.share) return;
     const title = `철학자 키우기 — ${personalizedEnding.ending.title}`;
-    const text = `당신이 키워낸 철학자: ${personalizedEnding.ending.title} (${personalizedEnding.ending.schoolSubtitle})\n“${personalizedEnding.ending.attitudeSentence}”`;
+    const text = `내가 키워 낸 철학자: ${personalizedEnding.ending.title} (${personalizedEnding.ending.schoolSubtitle})\n“${personalizedEnding.ending.attitudeSentence}”`;
     try {
       if (cardBlob && typeof File !== 'undefined') {
         const file = new File([cardBlob], `philosopher-${personalizedEnding.ending.id}.png`, { type: 'image/png' });
@@ -538,7 +538,7 @@ export default function PhilosopherGame() {
             창가에 아이의 책상이 있습니다. 숙제를 하다 보면 공책에 적힌 것보다 궁금한 게 더 많아질 때가 있죠.
           </p>
           <p className="pm-intro__desc">
-            아이에게 당신의 말로 답해 주세요. 여덟 살 봄부터 서른 살까지, 아이가 자기 생각을 키워 가는 모습을 함께 지켜봅니다.
+            아이에게 당신의 말로 답해 주세요. 여덟 살 봄부터 서른 살까지, 아이가 자기 생각을 키워 가는 시간을 지켜보세요.
           </p>
           <p className="pm-intro__meta">{JOURNEY.length}개의 물음 · 무료 · 가입 없이 플레이</p>
           <div className="pm-intro__actions">
@@ -630,7 +630,7 @@ export default function PhilosopherGame() {
             <img className="pm-pixel-img" src={ending.illustrationPath} alt={`${ending.title} 일러스트`} width={480} height={360} />
           </div>
           <header className="pm-result-card__header">
-            <p className="pm-result-card__eyebrow">당신이 키워낸 철학자</p>
+            <p className="pm-result-card__eyebrow">당신이 키워 낸 철학자</p>
             <h1 className="pm-result-card__title">{ending.title}</h1>
             <p className="pm-result-card__school">{ending.schoolSubtitle}</p>
           </header>
@@ -658,7 +658,7 @@ export default function PhilosopherGame() {
           <blockquote className="pm-result-card__quote">“{ending.attitudeSentence}”</blockquote>
           <PhilosopherRow ids={ending.philosopherIds} />
           <button type="button" className="pm-result-card__copy-cta" onClick={handleCopyResultText}>
-            나의 철학자 결과 복사
+            철학자 결과 텍스트 복사
           </button>
         </article>
 
@@ -791,7 +791,7 @@ export default function PhilosopherGame() {
                 beat === 'question' && currentQuestion
                   ? `${String(questionIndex + 1).padStart(2, '0')}/${JOURNEY.length} · ${currentQuestion.topic}`
                   : pushback
-                    ? '아이만의 생각이 자라났다'
+                    ? '아이만의 생각'
                     : undefined
               }
               extra={

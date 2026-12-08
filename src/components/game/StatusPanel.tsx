@@ -61,7 +61,7 @@ export function StatusPanel({ id, open, gameState, boosted, onClose }: StatusPan
         </div>
         <div className="pm-memories">
           {room.props.length === 0 ? (
-            <p className="pm-memory-empty">아이와 나눈 대답이 방 안의 물건으로 하나씩 남습니다.</p>
+            <p className="pm-memory-empty">아이에게 건넨 대답이 방 안의 물건으로 하나씩 남습니다.</p>
           ) : (
             room.props.map((prop) => {
               const isOpen = expanded === prop.slotId;
@@ -77,7 +77,7 @@ export function StatusPanel({ id, open, gameState, boosted, onClose }: StatusPan
                     <span className="pm-memory-item__name">{prop.name}</span>
                     <span className="pm-memory-item__age">{prop.age}세</span>
                   </span>
-                  {isOpen && <p className="pm-memory-item__note">“{prop.inspectMemory}”</p>}
+                  {isOpen && <p className="pm-memory-item__note">{prop.inspectMemory}</p>}
                 </button>
               );
             })

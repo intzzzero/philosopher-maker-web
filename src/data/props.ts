@@ -15,7 +15,7 @@ export const PROPS: readonly PropDefinition[] = [
     seasonLabel: '봄',
     name: '반쯤 녹은 밀랍 조각',
     visualHint: '촛대 옆 접시에 놓인 녹다 굳은 밀랍 조각',
-    inspectMemory: '여덟 살 봄, 눈으로 본 것도 의심해 보겠다며 아이가 촛대 옆에서 챙겨 둔 밀랍 조각이다.',
+    inspectMemory: '여덟 살 봄, 눈으로 본 것도 다 믿지 않겠다며 아이가 서재 촛대에서 떼어 둔 밀랍 조각이다.',
   },
   {
     id: 'prop_01_b',
@@ -129,7 +129,7 @@ export const PROPS: readonly PropDefinition[] = [
     seasonLabel: '가을',
     name: '줄 없는 관찰 공책',
     visualHint: '창가 스툴 위에 연필과 함께 얹힌 두꺼운 공책',
-    inspectMemory: '열두 살 가을, 눈 감고 떠오른 바람 소리와 배고픔을 적어 둔 아이의 공책이다.',
+    inspectMemory: '열두 살 가을, 눈을 감았을 때 느껴진 바람 소리와 배고픔을 적어 둔 아이의 공책이다.',
   },
   {
     id: 'prop_03_d',
@@ -140,7 +140,7 @@ export const PROPS: readonly PropDefinition[] = [
     seasonLabel: '가을',
     name: '친구들이 지어 준 별명 쪽지',
     visualHint: '창가 벽에 핀으로 꽂은 색색 쪽지',
-    inspectMemory: '열두 살 가을, 친구마다 다르게 불러 준 아이의 별명들이 적혀 있다.',
+    inspectMemory: '열두 살 가을, 친구마다 다르게 불러 준 아이의 별명들이 적혀 있는 쪽지다.',
   },
 
   // Slot 4 — 14세 겨울 (책상 모서리: 자유와 운명)
@@ -186,7 +186,7 @@ export const PROPS: readonly PropDefinition[] = [
     seasonLabel: '겨울',
     name: '고마움이 적힌 작은 쪽지',
     visualHint: '책상 모서리 클립에 꽂힌 감사 쪽지',
-    inspectMemory: '열네 살 겨울, 학급 일을 함께 바꾸려 애쓴 아이에게 친구들이 건넨 고마움의 쪽지다.',
+    inspectMemory: '열네 살 겨울, 주변 상황부터 하나씩 바꿔 보려 애쓰다 친구에게 받은 고마움의 쪽지다.',
   },
 
   // Slot 5 — 16세 봄 (벽 메모: 누구의 말을 믿을까)
@@ -243,9 +243,9 @@ export const PROPS: readonly PropDefinition[] = [
     choiceId: 'choice_06_a',
     age: 18,
     seasonLabel: '여름',
-    name: '식어가는 보리차 잔',
+    name: '식어 가는 보리차 잔',
     visualHint: '책상 스탠드 아래 놓인 투박한 찻잔',
-    inspectMemory: '열여덟 살 소나기 내리던 밤, 오늘 밤부터 버티자며 아이가 두 손으로 감쌌던 잔이다.',
+    inspectMemory: '열여덟 살 소나기 내리던 밤, 당장 오늘 밤만 버티자며 아이가 두 손으로 감쌌던 잔이다.',
   },
   {
     id: 'prop_06_b',

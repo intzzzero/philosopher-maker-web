@@ -73,7 +73,7 @@ Citation format: author, work, section (by the original's chapter/section scheme
 | d | `simone_weil` Simone Weil (1909–1943) | *Attente de Dieu*, "Réflexions sur le bon usage des études scolaires" | Loving your neighbour fully means being able to ask a sufferer "What are you going through?" Attention is the purest generosity. |
 
 ### Stage 07 · 20세 · 「함께 사는 법」 — social & political philosophy
-> 세상에는 저랑 다른 사람이 너무 많아요. 생각이 다른 이들과 어떻게 함께 살아가야 할까요?
+> 세상에는 저랑 다른 사람이 너무 많아요. 생각이 다른 사람들과 어떻게 함께 살아가야 할까요?
 
 | Choice | Thinker | Source | Position restated |
 |---|---|---|---|
@@ -83,7 +83,7 @@ Citation format: author, work, section (by the original's chapter/section scheme
 | d | `laozi` 노자 (전통적 연대 c. 6th c. BC) | 『도덕경』 8장 "上善若水 水善利萬物而不爭 處衆人之所惡" | The highest good is like water: it benefits all things without contending and settles in low places others avoid. |
 
 ### Stage 08 · 24세 · 「삶의 의미」 — meaning of life
-> 제 길로 떠나기 전에 하나만 물을게요. 사람은 결국 무엇을 위해 사는 거예요?
+> 집을 떠나기 전에 하나만 물을게요. 사람은 결국 무엇을 위해 사는 거예요?
 
 | Choice | Thinker | Source | Position restated |
 |---|---|---|---|

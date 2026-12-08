@@ -10,7 +10,7 @@ export const LOCATIONS: readonly LocationDefinition[] = [
   {
     id: 'library',
     name: '오래된 도서관',
-    subtitle: '높은 아치와 종이 냄새가 머무는 곳',
+    subtitle: '높은 아치 아래 종이 냄새가 머무는 곳',
     imagePath: '/pixel/scenes/scene_library.png',
   },
   {

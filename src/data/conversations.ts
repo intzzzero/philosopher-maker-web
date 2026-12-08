@@ -23,33 +23,33 @@ export const CONVERSATIONS: readonly Conversation[] = [
     locationId: 'square',
     startTimeOfDay: 0.56,
     topic: '공평하게 나누기',
-    prompt: '광장 바닥에 분필로 마을을 그리고 나니, 새 분필이 몇 개 안 남았습니다.',
+    prompt: '광장 바닥에 분필로 마을을 그리다 보니, 새 분필이 몇 개 안 남았습니다.',
     childQuestion: '남은 분필은 어떻게 나눠요? 많이 그린 애랑 늦게 온 애가 똑같이 가져도 돼요?',
     choices: [
       {
         id: 'conversation_09_a',
-        label: '열심히 많이 그린 친구에게 더 챙겨 줘 봐',
+        label: '열심히 많이 그린 친구 몫을 더 챙겨 주자',
         childReply: '그럼 집을 크게 그린 애뿐 아니라, 바닥을 혼자 치운 애 몫도 챙겨 줘야겠어요.',
         thinkerId: 'aristotle',
         source: '『니코마코스 윤리학』 V.3',
       },
       {
         id: 'conversation_09_b',
-        label: '누구나 그림을 그릴 수 있게 똑같이 나눠 줘 봐',
+        label: '누구나 그릴 수 있게 똑같이 나눠 주자',
         childReply: '늦게 온 애도 분필을 받으니까 제 집 옆에 우체국을 그렸어요.',
         thinkerId: 'mill',
         source: '『공리주의』 제5장',
       },
       {
         id: 'conversation_09_c',
-        label: '분필이 하나도 없는 친구부터 챙겨 줘 봐',
+        label: '분필이 하나도 없는 친구부터 먼저 주자',
         childReply: '남은 분필을 빈손으로 서 있던 애한테 먼저 건넸어요. 제 건 조금 짧아도 괜찮았어요.',
         thinkerId: 'mencius',
         source: '『맹자』 공손추 상 6',
       },
       {
         id: 'conversation_09_d',
-        label: '누가 맨 나중에 올지 모른다고 생각하고 나눠 봐',
+        label: '다음엔 네가 제일 늦을 수도 있다고 치고 나눠 봐',
         childReply: '생각해 보니 다음엔 제가 마지막에 올 수도 있어요. 제일 늦은 애 몫도 꼭 남겨 둘래요.',
         thinkerId: 'rawls',
         source: '『정의론』 §24',
@@ -63,9 +63,9 @@ export const CONVERSATIONS: readonly Conversation[] = [
     locationId: 'school_corridor',
     startTimeOfDay: 0.63,
     topic: '친구에게 해 줄 말',
-    prompt: '방과 후 복도에서 친구를 만나고 돌아온 아이가 발걸음을 멈춥니다.',
+    prompt: '방과 후 학교 복도. 친구와 헤어지고 걸어오던 아이가 발걸음을 멈춥니다.',
     childQuestion:
-      '친구가 아까 발표를 좀 실수했는데 괜찮았냐고 물어요. 친구라면 듣기 좋은 말만 해 주는 게 맞아요?',
+      '친구가 아까 발표에서 좀 실수했는데 괜찮았냐고 물어요. 친구라면 듣기 좋은 말만 해 주는 게 맞아요?',
     choices: [
       {
         id: 'conversation_13_a',
@@ -76,22 +76,22 @@ export const CONVERSATIONS: readonly Conversation[] = [
       },
       {
         id: 'conversation_13_b',
-        label: '성의껏 말해 주되, 받아들일지는 친구에게 맡겨',
-        childReply: '한 번만 진심으로 말해 주고 더 재촉하지 않았어요. 다음 날 친구가 먼저 같이 연습하자고 했어요.',
+        label: '진심으로 말해 주고, 받아들일지는 친구에게 맡겨',
+        childReply: '한 번만 솔직하게 말해 주고 더 다그치지 않았어요. 다음 날 친구가 먼저 같이 연습하자고 했어요.',
         thinkerId: 'confucius',
         source: '『논어』 안연 23',
       },
       {
         id: 'conversation_13_c',
-        label: '네 생각만 말하지 말고 다른 애들 얘기도 같이 들어 봐',
+        label: '듣기 좋은 말보다 다른 애들 얘기도 같이 물어봐',
         childReply: '앞줄이랑 뒷줄 친구 얘기가 다르더라고요. 여러 의견을 모으니 어디를 고칠지 바로 보였어요.',
         thinkerId: 'mill',
         source: '『자유론』 제2장',
       },
       {
         id: 'conversation_13_d',
-        label: '믿는 친구라면 너도 서툴렀던 경험을 먼저 털어놔 봐',
-        childReply: '저도 지난번에 첫 문장부터 떨렸다고 먼저 꺼냈어요. 그러자 친구도 아쉬웠던 점을 편하게 말했어요.',
+        label: '믿는 친구라면 네가 실수했던 얘기를 먼저 꺼내 봐',
+        childReply: '저도 지난번에 첫 문장부터 떨렸다고 먼저 털어놨어요. 그랬더니 친구도 아쉬웠던 점을 편하게 말했어요.',
         thinkerId: 'seneca',
         source: '『루킬리우스에게 보내는 편지』 3.2–3',
       },
@@ -118,7 +118,7 @@ export const CONVERSATIONS: readonly Conversation[] = [
       },
       {
         id: 'conversation_17_b',
-        label: '사진 속 친구에게 먼저 허락을 구해 봐',
+        label: '사진 속 친구 뜻도 안 묻고 옮겨선 안 되지',
         childReply: '다들 웃는 이모티콘만 달았지, 정작 사진 속 친구한테는 아무도 안 물어봤더라고요.',
         thinkerId: 'kant',
         source: '『윤리형이상학 정초』 제2절, AA 4:429',
@@ -146,7 +146,7 @@ export const CONVERSATIONS: readonly Conversation[] = [
     locationId: 'train_platform',
     startTimeOfDay: 0.71,
     topic: '내 하루의 값',
-    prompt: '승강장에서 집으로 가는 기차를 기다립니다. 주말에도 일할 수 있느냐는 연락이 옵니다.',
+    prompt: '승강장에서 집으로 가는 기차를 기다리던 아이에게, 주말에도 일할 수 있느냐는 연락이 옵니다.',
     childQuestion:
       '쉬는 날에도 일하면 돈을 더 벌 수 있잖아요. 쉬고 싶다는 이유만으로 거절해도 될까요?',
     choices: [
@@ -159,7 +159,7 @@ export const CONVERSATIONS: readonly Conversation[] = [
       },
       {
         id: 'conversation_22_b',
-        label: '그 돈과 맞바꾸는 네 하루의 값도 생각해 봐',
+        label: '그 돈과 맞바꾸는 네 하루의 값도 따져 보자',
         childReply: '일하는 다섯 시간만 계산했는데, 오가는 시간까지 더하니 하루가 반이나 지나가더라고요.',
         thinkerId: 'thoreau',
         source: '『월든』 「경제」',
@@ -173,7 +173,7 @@ export const CONVERSATIONS: readonly Conversation[] = [
       },
       {
         id: 'conversation_22_d',
-        label: '그 돈으로 사고 싶은 게 정말 필요한지 생각해 봐',
+        label: '그 돈으로 사고 싶은 게 정말 필요한지 돌아봐',
         childReply: '새 이어폰을 사고 싶어서 일하려던 거였는데, 지금 가진 걸로도 음악이 잘 들리더라고요.',
         thinkerId: 'epicurus',
         source: '「메노이케우스에게 보내는 편지」 §§127–131',

@@ -16,7 +16,7 @@ export const ENDINGS: readonly EndingDefinition[] = [
       '그는 평생 작은 뜰을 가꾸며 살았다. 많은 재산을 모으지도, 큰 이름을 남기지도 않았다.',
       '그러나 그의 집에는 늘 사람들이 찾아왔고, 그곳에서만큼은 누구도 발걸음을 재촉하지 않았다.',
     ],
-    attitudeSentence: '삶을 채우기 위해 더 모을 것보다, 마음을 가볍게 비워 낼 것이 더 많았다.',
+    attitudeSentence: '삶을 채우려 더 모을 것보다, 마음을 가볍게 비워 낼 것이 훨씬 많다.',
     illustrationPath: '/pixel/endings/ending_garden.png',
     signatureTraits: ['temperance', 'experience'],
     affinityWeights: { freedom: 10, reason: 0, experience: 110, skepticism: 0, temperance: 115, solidarity: 5 },
@@ -33,7 +33,7 @@ export const ENDINGS: readonly EndingDefinition[] = [
     schoolSubtitle: '실존주의',
     representativeBook: '혼자 앉아 생각할 의자 하나',
     bioParagraphs: [
-      '그는 남의 기준에 기대지 않은 채 자기 방 스탠드 아래서 오래 생각에 잠겼다. 외로움을 피해야 할 결핍으로 여기지 않았다.',
+      '그는 남의 시선에 기대지 않은 채 자기 방 스탠드 아래서 오래 생각에 잠겼다. 외로움을 피해야 할 결핍으로 여기지 않았다.',
       '혼자 보내는 밤을 견디는 동안, 그는 남의 눈치에 흔들리지 않는 자기만의 기준을 세웠다.',
     ],
     attitudeSentence: '혼자서 온전히 설 수 있을 때, 누군가와 나란히 앉는 일도 숨이 막히지 않는다.',
@@ -44,7 +44,7 @@ export const ENDINGS: readonly EndingDefinition[] = [
     roomSeasonLabel: '새벽녘 열린 창가',
     locationId: 'study',
     philosopherIds: ['kierkegaard', 'sartre'],
-    summaryOpening: '서른 살 새벽녘, 불을 켠 창가 너머로 찬 공기와 멀리 깨어나는 마을 불빛이 보인다.',
+    summaryOpening: '서른 살 새벽녘, 불을 켠 창가 너머로 찬 공기가 스며들고 멀리 깨어나는 마을 불빛이 보인다.',
     summaryClosing: '세상에서 도망치지 않으면서도, 어디서든 자기 의자 하나쯤은 펼 수 있는 사람으로 자랐다.',
   },
   {
@@ -84,8 +84,8 @@ export const ENDINGS: readonly EndingDefinition[] = [
     roomSeasonLabel: '비 갠 뒤의 여름 아침',
     locationId: 'square',
     philosopherIds: ['william_james', 'dewey'],
-    summaryOpening: '서른 살, 소나기가 갠 여름 아침 돌길 위로 갓 구운 빵 봉투와 낡은 수첩을 들고 나선다.',
-    summaryClosing: '거창한 해답을 기다리지 않고, 오늘 만나는 얼굴과 눈앞의 한 걸음을 아끼며 살아간다.',
+    summaryOpening: '서른 살, 소나기가 갠 여름 아침 돌길로 갓 구운 빵 봉투와 낡은 수첩을 들고 나선다.',
+    summaryClosing: '거창한 해답을 기다리지 않고, 오늘 만나는 얼굴과 눈앞의 한 걸음을 아끼며 살아가는 어른이 되었다.',
   },
   {
     id: 'ending_wanderer',
@@ -156,7 +156,7 @@ export const ENDINGS: readonly EndingDefinition[] = [
       '그는 혼자 쓰는 글보다 이웃과 마주 앉아 나누는 대화를 귀하게 여겼다. 다른 처지의 이야기를 끝까지 듣다 보면 생각의 모서리가 둥글어졌다.',
       '누군가를 이기려 다투지 않고 같이 살기 위한 합의를 찾는 모임에 그의 이름은 늘 먼저 불렸다.',
     ],
-    attitudeSentence: '혼자 세운 완벽한 논리보다 여럿이 뜻맞춰 만든 작은 합의가 더 멀리 간다.',
+    attitudeSentence: '혼자 세운 완벽한 논리보다 여럿이 뜻을 맞춰 만든 작은 합의가 더 멀리 간다.',
     illustrationPath: '/pixel/endings/ending_agora.png',
     signatureTraits: ['solidarity', 'reason'],
     affinityWeights: { freedom: 0, reason: 110, experience: 5, skepticism: 0, temperance: 0, solidarity: 115 },
@@ -174,7 +174,7 @@ export const ENDINGS: readonly EndingDefinition[] = [
     representativeBook: '만져 본 뒤에야 아는 세계',
     bioParagraphs: [
       '그는 머릿속으로만 굴리는 생각보다 나뭇결과 흙을 직접 만지며 얻는 깨달음을 믿었다. 대패질 한 번에도 손의 힘과 기다림이 고스란히 담겼다.',
-      '눈앞의 사물을 오래 관찰하고 손으로 고쳐 쓰는 동안, 그의 말과 글에는 누구보다 구체적인 설득력이 생겼다.',
+      '눈앞의 사물을 오래 관찰하고 손으로 다루고 고치는 동안, 그의 말과 글에는 누구보다 구체적인 설득력이 생겼다.',
     ],
     attitudeSentence: '백 번 머리로 계산하는 것보다 한 번 손끝으로 만져 본 감각이 더 정확할 때가 있다.',
     illustrationPath: '/pixel/endings/ending_craft.png',
@@ -184,7 +184,7 @@ export const ENDINGS: readonly EndingDefinition[] = [
     roomSeasonLabel: '햇살 드는 공방의 오후',
     locationId: 'study',
     philosopherIds: ['husserl', 'merleau_ponty'],
-    summaryOpening: '서른 살 오후, 대팻밥이 쌓인 작업대 위에서 나뭇결을 손끝으로 천천히 살피고 있다.',
+    summaryOpening: '서른 살 오후, 대팻밥이 쌓인 작업대 위에서 나뭇결을 손끝으로 천천히 살핀다.',
     summaryClosing: '뜬구름 같은 말 대신 직접 만들고 고쳐 본 경험에서 자기만의 기준을 세웠다.',
   },
   {
@@ -194,7 +194,7 @@ export const ENDINGS: readonly EndingDefinition[] = [
     representativeBook: '말하지 않기로 고른 문장들',
     bioParagraphs: [
       '그는 모든 일에 재빨리 의견을 보태지 않았다. 물결이 가라앉기를 기다리듯, 생각이 정리될 때까지 오래 침묵했다.',
-      '옳다 그르다를 급히 정하지 않고 판단을 잠시 멈춰 두자, 오히려 마음이 편안해진다는 걸 그는 오래전에 알았다.',
+      '옳다 그르다를 급히 정하지 않고 판단을 잠시 멈춰 두면, 오히려 마음이 편안해진다는 걸 그는 오래전에 알았다.',
     ],
     attitudeSentence: '섣불리 꺼낸 열 마디보다, 끝까지 아껴 둔 한 번의 침묵이 마음을 지켜 준다.',
     illustrationPath: '/pixel/endings/ending_silence.png',
@@ -233,7 +233,7 @@ export const ENDINGS: readonly EndingDefinition[] = [
     schoolSubtitle: '유가',
     representativeBook: '따뜻한 국물과 나눠 앉은 자리',
     bioParagraphs: [
-      '그는 요란한 선언보다 차 한 잔과 갓 구운 빵을 건네는 저녁을 믿었다. 욕심을 덜어 낸 만큼 곁의 사람에게 건넬 몫이 넉넉해졌다.',
+      '그는 요란한 선언보다 차 한 잔과 갓 구운 빵을 건네는 저녁을 믿었다. 욕심을 덜어 낸 만큼 곁의 사람과 나눌 몫이 넉넉해졌다.',
       '힘든 날이면 이웃이 편하게 들러 한 그릇 먹고 숨을 돌릴 수 있는 부엌을 늘 열어 두었다.',
     ],
     attitudeSentence: '세상을 바꾸는 큰 말보다 오늘 지친 이에게 내어 주는 따뜻한 국물 한 그릇이 먼저다.',
@@ -276,7 +276,7 @@ export const ENDINGS: readonly EndingDefinition[] = [
       '그는 남들이 아직 잠든 이른 아침, 맑은 머리로 하늘과 들판을 바라보며 하루를 열었다. 상상력과 이치가 그에게는 한 몸이었다.',
       '익숙한 울타리 너머를 꿈꾸되 공상에 머물지 않고, 차근차근 자기만의 방향을 그려 나갔다.',
     ],
-    attitudeSentence: '아무도 걷지 않은 이른 아침 공기를 마실 때, 자유로운 생각이 시작된다.',
+    attitudeSentence: '아무도 깨지 않은 이른 아침 공기를 마실 때, 자유로운 생각이 시작된다.',
     illustrationPath: '/pixel/endings/ending_horizon.png',
     signatureTraits: ['freedom', 'reason'],
     affinityWeights: { freedom: 115, reason: 115, experience: 0, skepticism: 10, temperance: 0, solidarity: 0 },
@@ -291,7 +291,7 @@ export const ENDINGS: readonly EndingDefinition[] = [
     id: 'ending_memory',
     title: '기록의 철학자',
     schoolSubtitle: '영국 경험론',
-    representativeBook: '지나간 오후를 다시 읽어내는 일',
+    representativeBook: '지나간 오후를 다시 읽어 내는 일',
     bioParagraphs: [
       '그는 겪어 본 계절과 흔들렸던 밤을 빠짐없이 공책에 남겼다. 어제 맞다고 믿었던 문장을 오늘 다시 고쳐 쓰는 일이 그의 오랜 공부였다.',
       '책장 가득 꽂힌 낡은 공책 사이에서, 그는 살아 낸 시간 자체가 믿을 만한 스승임을 배웠다.',
@@ -326,7 +326,7 @@ export const ENDINGS: readonly EndingDefinition[] = [
     locationId: 'forest',
     philosopherIds: ['buddha', 'aristotle'],
     summaryOpening: '서른 살 봄, 꽃잎이 천천히 내리는 숲속 나무 아래에서 빈 노트를 무릎에 올려 둔다.',
-    summaryClosing: '배움과 쉼, 질문과 나눔 사이에서 균형을 잡으며 자기만의 속도로 살아간다.',
+    summaryClosing: '배움과 쉼, 질문과 나눔 사이에서 균형을 잡으며 자기만의 속도로 살아가는 어른이 되었다.',
   },
 ] as const;
 

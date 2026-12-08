@@ -171,7 +171,7 @@ export async function renderResultCardCanvas(
   ctx.textAlign = 'center';
   ctx.fillStyle = '#9D9689';
   ctx.font = '500 24px "Pretendard Variable", pretendard, system-ui, sans-serif';
-  ctx.fillText('당신이 키워낸 철학자', centerX, y);
+  ctx.fillText('당신이 키워 낸 철학자', centerX, y);
 
   y += 74;
   ctx.fillStyle = '#E6D5B8';
