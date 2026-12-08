@@ -47,61 +47,61 @@ interface SkyStop {
 }
 
 const SKY_STOPS: readonly SkyStop[] = [
-  // 0.00 Midnight (deep indigo/charcoal)
+  // 0.00 Midnight (deep Hopper indigo)
   {
     t: 0.0,
-    top: { r: 22, g: 27, b: 38 },
-    mid: { r: 30, g: 36, b: 48 },
-    horizon: { r: 44, g: 48, b: 62 },
+    top: { r: 18, g: 24, b: 40 },
+    mid: { r: 28, g: 38, b: 58 },
+    horizon: { r: 44, g: 54, b: 76 },
   },
-  // 0.22 Dawn
+  // 0.22 Dawn (soft lavender-rose to apricot horizon)
   {
     t: 0.22,
-    top: { r: 58, g: 66, b: 86 },
-    mid: { r: 122, g: 112, b: 120 },
-    horizon: { r: 214, g: 174, b: 138 },
+    top: { r: 58, g: 68, b: 94 },
+    mid: { r: 136, g: 118, b: 130 },
+    horizon: { r: 228, g: 176, b: 136 },
   },
   // 0.34 Clear Morning
   {
     t: 0.34,
-    top: { r: 118, g: 146, b: 158 },
-    mid: { r: 170, g: 186, b: 178 },
-    horizon: { r: 233, g: 223, b: 200 },
+    top: { r: 112, g: 146, b: 164 },
+    mid: { r: 168, g: 188, b: 184 },
+    horizon: { r: 238, g: 226, b: 198 },
   },
   // 0.50 Midday
   {
     t: 0.5,
-    top: { r: 102, g: 138, b: 156 },
-    mid: { r: 158, g: 178, b: 176 },
-    horizon: { r: 224, g: 218, b: 198 },
+    top: { r: 92, g: 134, b: 160 },
+    mid: { r: 152, g: 180, b: 186 },
+    horizon: { r: 228, g: 222, b: 202 },
   },
   // 0.68 Late Afternoon / Copper Dusk
   {
     t: 0.68,
-    top: { r: 92, g: 88, b: 110 },
-    mid: { r: 168, g: 122, b: 96 },
-    horizon: { r: 222, g: 162, b: 110 },
+    top: { r: 76, g: 82, b: 114 },
+    mid: { r: 182, g: 118, b: 88 },
+    horizon: { r: 238, g: 162, b: 102 },
   },
-  // 0.78 Twilight
+  // 0.78 Twilight / Blue Hour
   {
     t: 0.78,
-    top: { r: 42, g: 44, b: 62 },
-    mid: { r: 84, g: 74, b: 98 },
-    horizon: { r: 142, g: 106, b: 102 },
+    top: { r: 34, g: 42, b: 68 },
+    mid: { r: 74, g: 72, b: 106 },
+    horizon: { r: 148, g: 100, b: 98 },
   },
   // 0.90 Night
   {
     t: 0.9,
-    top: { r: 24, g: 29, b: 40 },
-    mid: { r: 34, g: 39, b: 52 },
-    horizon: { r: 48, g: 52, b: 66 },
+    top: { r: 20, g: 26, b: 42 },
+    mid: { r: 30, g: 40, b: 60 },
+    horizon: { r: 46, g: 56, b: 78 },
   },
   // 1.00 Wrap to Midnight
   {
     t: 1.0,
-    top: { r: 22, g: 27, b: 38 },
-    mid: { r: 30, g: 36, b: 48 },
-    horizon: { r: 44, g: 48, b: 62 },
+    top: { r: 18, g: 24, b: 40 },
+    mid: { r: 28, g: 38, b: 58 },
+    horizon: { r: 44, g: 54, b: 76 },
   },
 ];
 

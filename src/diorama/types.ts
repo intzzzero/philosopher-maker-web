@@ -32,6 +32,8 @@ export interface DioramaClockState {
   readonly visualAge: number;
   /** Accumulated monotonic wall-clock seconds for subtle idle / particle loops */
   readonly elapsedSec: number;
+  /** Smoothly accelerated monotonic phase for clouds & weather (ramps up/down seamlessly during leap) */
+  readonly weatherPhase?: number;
   /** Wall clock hand rotation angle in turns (1 turn = 12 hours / 0.5 day) */
   readonly wallClockTurns: number;
   /** Desk calendar flip pulse in [0, 1] during leap transitions */

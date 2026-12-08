@@ -46,6 +46,7 @@ export function createClockState(options?: {
     seasonProgress,
     visualAge: age,
     elapsedSec: 0,
+    weatherPhase: 0,
     wallClockTurns: timeOfDay * 2,
     calendarFlipProgress: 0,
     mode: 'ambient',
@@ -152,6 +153,12 @@ export function stepClock(clock: DioramaClockState, rawDeltaSec: number): Dioram
     const nextLeapElapsed = leap.elapsedSec + dt;
     const linearT = Math.min(1, nextLeapElapsed / leap.durationSec);
     const easedT = smoothstep(linearT);
+    const prevWeatherPhase = clock.weatherPhase ?? clock.elapsedSec;
+    const leapWindScale =
+      clock.reducedMotion || leap.fastSettling ? 1 : 1 + 1.8 * Math.sin(linearT * Math.PI);
+    const nextWeatherPhase = clock.reducedMotion
+      ? prevWeatherPhase
+      : prevWeatherPhase + dt * leapWindScale;
 
     const nextSeasonProgress =
       leap.fromSeasonProgress + (leap.toSeasonProgress - leap.fromSeasonProgress) * easedT;
@@ -177,6 +184,7 @@ export function stepClock(clock: DioramaClockState, rawDeltaSec: number): Dioram
         seasonProgress: leap.toSeasonProgress,
         visualAge: leap.toAge,
         elapsedSec: nextElapsed,
+        weatherPhase: nextWeatherPhase,
         wallClockTurns: leap.toTimeOfDay * 2,
         calendarFlipProgress: 0,
         mode: 'ambient',
@@ -190,6 +198,7 @@ export function stepClock(clock: DioramaClockState, rawDeltaSec: number): Dioram
       seasonProgress: nextSeasonProgress,
       visualAge: nextVisualAge,
       elapsedSec: nextElapsed,
+      weatherPhase: nextWeatherPhase,
       wallClockTurns: nextWallClockTurns,
       calendarFlipProgress,
       leap: {
@@ -210,10 +219,12 @@ export function stepClock(clock: DioramaClockState, rawDeltaSec: number): Dioram
 
   const dayAdvance = dt / AMBIENT_DAY_DURATION_SEC;
   const nextTimeOfDay = wrapUnit(clock.timeOfDay + dayAdvance);
+  const nextWeatherPhase = (clock.weatherPhase ?? clock.elapsedSec) + dt;
   return {
     ...clock,
     timeOfDay: nextTimeOfDay,
     elapsedSec: nextElapsed,
+    weatherPhase: nextWeatherPhase,
     wallClockTurns: clock.wallClockTurns + dayAdvance * 2,
     calendarFlipProgress: 0,
   };

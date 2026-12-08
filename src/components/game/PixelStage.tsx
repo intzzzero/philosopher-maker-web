@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
-import { renderPixelAtmosphere } from '../../diorama/atmosphere';
+import { renderPixelScene } from '../../diorama/atmosphere';
 import type { DioramaClockState } from '../../diorama/types';
 import type { LocationId } from '../../engine/types';
 
@@ -39,8 +39,7 @@ interface ScenePlate {
 function drawScene(ctx: CanvasRenderingContext2D, plate: ScenePlate, clock: DioramaClockState): void {
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, PLATE_WIDTH, PLATE_HEIGHT);
-  ctx.drawImage(plate.image, 0, 0, PLATE_WIDTH, PLATE_HEIGHT);
-  renderPixelAtmosphere(ctx, PLATE_WIDTH, PLATE_HEIGHT, clock, plate.locationId, plate.stormy);
+  renderPixelScene(ctx, plate.image, PLATE_WIDTH, PLATE_HEIGHT, clock, plate.locationId, plate.stormy);
 }
 
 /**
