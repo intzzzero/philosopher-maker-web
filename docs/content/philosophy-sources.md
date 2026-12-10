@@ -118,10 +118,10 @@ Citation format: author, work, section (by the original's chapter/section scheme
 
 | Choice | Thinker | 원전 | 답변의 근거 |
 |---|---|---|---|
-| `conversation_17_a` | `mill` | [『자유론』 제1장](https://www.gutenberg.org/files/34901/34901-h/34901-h.htm) | 타인에게 끼치는 해악이 자유의 한계가 된다는 원칙을 사진을 다시 보내는 행위에 적용한다. |
+| `conversation_17_a` | `mill` | [『자유론』 제1장](https://www.gutenberg.org/files/34901/34901-h/34901-h.htm) | 타인에게 끼치는 해악이 자유의 한계가 된다는 원칙을 사진을 돌려 보는 행위에 적용한다. |
 | `conversation_17_b` | `kant` | [『윤리형이상학 정초』 제2절, AA 4:429](https://www.gutenberg.org/files/5682/5682-h/5682-h.htm) | 타인을 단순한 수단으로 삼지 않는다는 인간성 정식을 사진 속 당사자의 의사를 확인하는 행동으로 옮긴다. |
 | `conversation_17_c` | `confucius` | [『논어』 위령공 24](https://en.wikisource.org/wiki/The_Chinese_Classics/Volume_1/Confucian_Analects/XV) | 자신에게 원하지 않는 일을 남에게도 하지 않는 서(恕)의 관점에서 생각한다. |
-| `conversation_17_d` | `epictetus` | [『엥케이리디온』 §33](https://epictetus-enchiridion.org/en/read/) | 필요한 말 위주로 하며 남을 평가하는 이야기를 삼가라는 지침을 대화방에 적용한다. |
+| `conversation_17_d` | `epictetus` | [『엥케이리디온』 §33](https://epictetus-enchiridion.org/en/read/) | 필요한 말 위주로 하며 남을 평가하는 이야기를 삼가라는 지침을 사진 이야기를 덮는 선택에 적용한다. |
 
 ### 22세 · 내 하루의 값
 
@@ -132,26 +132,28 @@ Citation format: author, work, section (by the original's chapter/section scheme
 | `conversation_22_c` | `aristotle` | [『정치학』 VIII.3](https://classics.mit.edu/Aristotle/politics.8.eight.html) | 여가는 일의 회복 수단에 그치지 않으며 그 자체로 즐기고 쓸 줄 알아야 한다. |
 | `conversation_22_d` | `epicurus` | [「메노이케우스에게 보내는 편지」 §§127–131](https://classics.mit.edu/Epicurus/menoec.html) | 필요한 욕구와 그렇지 않은 욕구를 가리고, 넉넉하지 않을 때도 가진 것으로 즐길 수 있는지 살핀다. |
 
-## 3. 엔딩 × 철학자 (16 endings, portrait row)
+## 3. 엔딩 × 닮은 길을 걸었던 사람들 (16 endings, portrait row)
 
-| Ending | Signature traits | `schoolSubtitle` | Philosophers (row order) | Why they fit |
+Each ending pairs 2–3 philosophers of its tradition with 1 deceased non-philosopher kindred spirit (poet, writer, painter, scientist, musician, or urban thinker) whose lived attitude reflects the same philosophy.
+
+| Ending | Signature traits | `schoolSubtitle` | Figures (row order) | Why they fit |
 |---|---|---|---|---|
-| garden 정원 | temperance + experience | 에피쿠로스학파 | `epicurus`, `lucretius` (c. 99–55 BC, *De Rerum Natura*) | Epicurus's school was called "the Garden"; its ideal is calm and modest pleasures. |
-| solitude 고독 | freedom + temperance | 실존주의 | `kierkegaard`, `sartre` | The single individual (*den Enkelte*); a self made through free choice. |
-| reason 이성 | reason + skepticism | 대륙 합리론 | `descartes`, `spinoza`, `leibniz` (1646–1716, *Monadologie*) | Reaching clear knowledge by doubt and by deduction. |
-| everyday 일상 | experience + solidarity | 미국 실용주의 | `william_james` (1842–1910, *Pragmatism*), `dewey` | Judging ideas by their consequences in everyday life; inquiry carried out together. |
-| wanderer 길 위 | freedom + experience | 도가 | `zhuangzi` (逍遙遊), `laozi` | Wandering free (소요유) and following nature (무위자연). |
-| question 질문 | skepticism + freedom | 소크라테스의 문답과 회의 | `socrates`, `montaigne` | Socratic questioning (elenchus) and admitting ignorance; Montaigne's "Que sais-je?" |
-| architect 질서 | reason + temperance | 스토아학파 | `epictetus`, `seneca`, `marcus_aurelius` (121–180, *Meditations*) | Living in accordance with reason (logos); separating what is up to us from what is not. |
-| agora 광장 | solidarity + reason | 사회계약론과 공화주의 | `rousseau` (*Du contrat social*), `arendt` | The general will and a public realm shared by citizens. |
-| craft 손끝 | experience + reason | 현상학 | `husserl` (1859–1938, "zu den Sachen selbst"), `merleau_ponty` (1908–1961, *Phénoménologie de la perception*) | Back to the things themselves; the body as how we perceive the world. |
-| silence 침묵 | temperance + skepticism | 피론주의 회의학파 | `pyrrho` (c. 360–270 BC), `sextus_empiricus` (c. 2nd c., *Outlines of Pyrrhonism*) | Suspending judgment (epoché) and refraining from assertion (aphasia) lead to calm (ataraxia). |
-| bridge 우정 | solidarity + freedom | 고전 우정론 | `aristotle` (*NE* VIII–IX), `cicero` (106–43 BC, *De Amicitia*) | Friendship as freely shared virtue between equals. |
-| hearth 식탁 | temperance + solidarity | 유가 | `confucius`, `mencius` (c. 372–289 BC, 『맹자』) | Benevolence (仁) and ritual (禮) practised in daily relationships; compassion (측은지심). |
-| lantern 경계 | skepticism + solidarity | 비판적 사회철학 | `marx`, `adorno` (1903–1969, *Minima Moralia*) | Critique of society as it is ("ruthless criticism of all that exists") aimed at human liberation. |
-| horizon 새벽 | freedom + reason | 미국 초월주의 | `emerson` (1803–1882, "Self-Reliance"), `thoreau` | Self-reliance and intuitive reason; a life that wakes up to every morning. |
-| memory 기록 | experience + skepticism | 영국 경험론 | `locke` (1632–1704, *Essay* II.1, tabula rasa), `hume` | All knowledge comes from experience; doubt about causation and the self. |
-| harmony 여백 | balanced | 중도와 중용의 사상 | `buddha` (중도, 초전법륜경 SN 56.11), `aristotle` (*NE* II.6, the mean) | The middle way between two extremes, and virtue as a mean. |
+| garden 정원 | temperance + experience | 에피쿠로스학파 | `epicurus`, `lucretius` (c. 99–55 BC, *De Rerum Natura*), `tasha_tudor` (1915–2008, *Tasha Tudor's Garden*) | Epicurus's school was called "the Garden"; Tasha Tudor lived the same modest, garden-centred self-sufficiency in Vermont. |
+| solitude 고독 | freedom + temperance | 실존주의 | `kierkegaard`, `sartre`, `emily_dickinson` (1830–1886, *Poems*) | The single individual (*den Enkelte*) and free self-making; Emily Dickinson forged an independent inner world in solitude at her desk. |
+| reason 이성 | reason + skepticism | 대륙 합리론 | `descartes`, `spinoza`, `leibniz` (1646–1716, *Monadologie*), `marie_curie` (1867–1934, Nobel Lectures) | Clear inquiry through doubt and deduction; Marie Curie met the unknown not with fear but with patient understanding and proof. |
+| everyday 일상 | experience + solidarity | 미국 실용주의 | `william_james` (1842–1910, *Pragmatism*), `dewey`, `vermeer` (1632–1675, Delft domestic paintings) | Judging ideas in everyday life; Johannes Vermeer found quiet dignity and light in ordinary daily gestures. |
+| wanderer 길 위 | freedom + experience | 도가 | `zhuangzi` (逍遙遊), `laozi`, `matsuo_basho` (1644–1694, 『오쿠노호소미치』) | Wandering free (소요유) and following nature; Matsuo Basho walked the seasons on foot and made the road itself his home. |
+| question 질문 | skepticism + freedom | 소크라테스의 문답과 회의 | `socrates`, `montaigne`, `richard_feynman` (1918–1988, *The Pleasure of Finding Things Out*) | Socratic questioning and Montaigne's "Que sais-je?"; Richard Feynman prized honest doubt and the joy of not knowing yet. |
+| architect 질서 | reason + temperance | 스토아학파 | `epictetus`, `seneca`, `marcus_aurelius` (121–180, *Meditations*), `js_bach` (1685–1750, *The Well-Tempered Clavier*) | Living by logos and disciplined daily order; J. S. Bach built enduring architectural clarity out of steady daily craft. |
+| agora 광장 | solidarity + reason | 사회계약론과 공화주의 | `rousseau` (*Du contrat social*), `arendt`, `jane_jacobs` (1916–2006, *The Death and Life of Great American Cities*) | Shared civic life and public conversation; Jane Jacobs defended neighbourhood sidewalks and living consensus over top-down plans. |
+| craft 손끝 | experience + reason | 현상학 | `husserl` (1859–1938, "zu den Sachen selbst"), `merleau_ponty` (1908–1961, *Phénoménologie de la perception*), `leonardo_da_vinci` (1452–1519, *Notebooks*) | Back to the things themselves and embodied perception; Leonardo da Vinci grounded all knowledge in direct observation and handcraft. |
+| silence 침묵 | temperance + skepticism | 피론주의 회의학파 | `pyrrho` (c. 360–270 BC), `sextus_empiricus` (c. 2nd c., *Outlines of Pyrrhonism*), `john_cage` (1912–1992, *Silence*) | Suspending judgment (epoché) and refraining from hasty assertion; John Cage turned silence into attentive listening. |
+| bridge 우정 | solidarity + freedom | 고전 우정론 | `aristotle` (*NE* VIII–IX), `cicero` (106–43 BC, *De Amicitia*), `saint_exupery` (1900–1944, *Le Petit Prince*) | Friendship as freely shared virtue between equals; Saint-Exupéry wrote of taming and loyalty without possession. |
+| hearth 식탁 | temperance + solidarity | 유가 | `confucius`, `mencius` (c. 372–289 BC, 『맹자』), `baek_seok` (1912–1996, 『사슴』) | Benevolence (仁) and compassion in daily life; poet Baek Seok celebrated humble shared bowls, hearth warmth, and neighbourly affection. |
+| lantern 경계 | skepticism + solidarity | 비판적 사회철학 | `marx`, `adorno` (1903–1969, *Minima Moralia*), `george_orwell` (1903–1950, *Why I Write*) | Critique aimed at human dignity; George Orwell turned plain language into a lantern against taken-for-granted power and injustice. |
+| horizon 새벽 | freedom + reason | 미국 초월주의 | `emerson` (1803–1882, "Self-Reliance"), `thoreau`, `rachel_carson` (1907–1964, *Silent Spring*, *The Sense of Wonder*) | Self-reliance and waking to nature with clear reason; Rachel Carson united scientific rigour with early-morning wonder. |
+| memory 기록 | experience + skepticism | 영국 경험론 | `locke` (1632–1704, *Essay* II.1, tabula rasa), `hume`, `yun_dong_ju` (1917–1945, 『하늘과 바람과 별과 시』) | Learning from lived experience and revising oneself; poet Yun Dong-ju kept notebooks of quiet nightly self-examination and revision. |
+| harmony 여백 | balanced | 중도와 중용의 사상 | `buddha` (중도, 초전법륜경 SN 56.11), `aristotle` (*NE* II.6, the mean), `bill_evans` (1929–1980, *Sunday at the Village Vanguard*) | The middle way and virtue as a mean; jazz pianist Bill Evans shaped lyric balance through the breathing space between notes. |
 
 ## 4. 표기 원칙
 - Names follow common Korean usage in published translations (e.g., 메를로퐁티, 키르케고르).

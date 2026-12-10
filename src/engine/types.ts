@@ -100,6 +100,10 @@ export const PHILOSOPHER_IDS = [
   'locke', 'hume', 'rousseau', 'kant', 'mill', 'kierkegaard', 'emerson', 'thoreau', 'marx',
   'nietzsche', 'william_james', 'dewey', 'husserl', 'mead', 'polanyi', 'sartre', 'arendt',
   'merleau_ponty', 'simone_weil', 'camus', 'adorno', 'popper', 'levinas', 'rawls',
+  // Kindred spirits beyond academic philosophy (writers, artists, scientists, musicians)
+  'tasha_tudor', 'emily_dickinson', 'marie_curie', 'vermeer', 'matsuo_basho', 'richard_feynman',
+  'js_bach', 'jane_jacobs', 'leonardo_da_vinci', 'john_cage', 'saint_exupery', 'baek_seok',
+  'george_orwell', 'rachel_carson', 'yun_dong_ju', 'bill_evans',
 ] as const;
 
 export type PhilosopherId = (typeof PHILOSOPHER_IDS)[number];

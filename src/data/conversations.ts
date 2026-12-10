@@ -105,35 +105,35 @@ export const CONVERSATIONS: readonly Conversation[] = [
     startTimeOfDay: 0.74,
     topic: '어디까지 말해도 될까',
     prompt:
-      '책상 위 공책 옆에 엎어 둔 휴대전화가 울립니다. 반 단체방에 사진이 하나 올라왔습니다.',
+      '서재 책상 위, 친구가 실수하는 순간이 담긴 작은 사진 한 장이 책 사이에 끼워져 있습니다.',
     childQuestion:
-      '친구가 실수한 사진이 단체방에 올라왔어요. 제가 찍은 것도 아닌데 다른 데로 옮기면 제 잘못이에요?',
+      '친구가 실수한 사진을 반 애들이 돌려 보고 있어요. 제가 찍은 것도 아닌데 옆 반에 보여 주면 제 잘못이에요?',
     choices: [
       {
         id: 'conversation_17_a',
-        label: '그 사진을 더 퍼뜨리면 누가 상처받을지 생각해 봐',
-        childReply: '사진이 다른 반까지 퍼지면, 그 애가 누구한테 지워 달라고 해야 할지 막막할 것 같았어요.',
+        label: '그 사진이 더 퍼지면 누가 상처받을지 생각해 봐',
+        childReply: '사진이 옆 반까지 돌면, 그 애가 누구한테 돌려달라 해야 할지 막막할 것 같았어요.',
         thinkerId: 'mill',
         source: '『자유론』 제1장',
       },
       {
         id: 'conversation_17_b',
-        label: '사진 속 친구 뜻도 안 묻고 옮겨선 안 되지',
-        childReply: '다들 웃는 이모티콘만 달았지, 정작 사진 속 친구한테는 아무도 안 물어봤더라고요.',
+        label: '사진 속 친구 뜻도 안 묻고 돌려 봐선 안 되지',
+        childReply: '다들 웃으며 넘겨 봤지, 정작 사진 속 친구한테는 아무도 괜찮은지 안 물어봤더라고요.',
         thinkerId: 'kant',
         source: '『윤리형이상학 정초』 제2절, AA 4:429',
       },
       {
         id: 'conversation_17_c',
         label: '네가 찍힌 사진이어도 괜찮을지 생각해 봐',
-        childReply: '저라면 집에 와서도 누가 보고 있을까 싶어 휴대전화를 계속 확인했을 거예요.',
+        childReply: '저라면 집에 와서도 누가 그 사진을 보고 있을까 싶어 밤새 마음이 편치 않았을 거예요.',
         thinkerId: 'confucius',
         source: '『논어』 위령공 24',
       },
       {
         id: 'conversation_17_d',
         label: '남의 실수를 굳이 옮겨 전할 필요는 없어',
-        childReply: '아무 말도 안 달고 대화방을 닫았어요. 생각보다 금방 다른 얘기로 넘어가더라고요.',
+        childReply: '아무 말도 보태지 않고 사진을 덮어 두었어요. 생각보다 금방 다른 얘기로 넘어가더라고요.',
         thinkerId: 'epictetus',
         source: '『엥케이리디온』 §33',
       },
@@ -174,7 +174,7 @@ export const CONVERSATIONS: readonly Conversation[] = [
       {
         id: 'conversation_22_d',
         label: '그 돈으로 사고 싶은 게 정말 필요한지 돌아봐',
-        childReply: '새 이어폰을 사고 싶어서 일하려던 거였는데, 지금 가진 걸로도 음악이 잘 들리더라고요.',
+        childReply: '새 레코드판을 사고 싶어서 일하려던 거였는데, 지금 가진 판을 다시 걸어도 음악이 참 좋더라고요.',
         thinkerId: 'epicurus',
         source: '「메노이케우스에게 보내는 편지」 §§127–131',
       },

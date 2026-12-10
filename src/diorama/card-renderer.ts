@@ -5,6 +5,119 @@ import type { PersonalizedEnding } from '../engine/types';
 export const SHARE_CARD_WIDTH = 1080;
 export const SHARE_CARD_HEIGHT = 1920;
 
+export interface CardLayoutMetrics {
+  readonly cardTop: number;
+  readonly cardHeight: number;
+  readonly imgY: number;
+  readonly imgHeight: number;
+  readonly eyebrowY: number;
+  readonly titleY: number;
+  readonly schoolY: number;
+  readonly divider1Y: number;
+  readonly bioStartY: number;
+  readonly bioLineStep: number;
+  readonly bioParaGap: number;
+  readonly divider2Y: number;
+  readonly factsStartY: number;
+  readonly factRowStep: number;
+  readonly quoteBoxY: number;
+  readonly quoteBoxHeight: number;
+  readonly quoteLineStep: number;
+  readonly figuresLabelY: number;
+  readonly figuresBustY: number;
+  readonly bustSize: 96 | 192;
+  readonly bustGap: number;
+  readonly figuresRowWidth: number;
+  readonly figuresBottomY: number;
+  readonly footerBaselineY: number;
+  readonly fitsFooter: boolean;
+  readonly fitsWidth: boolean;
+}
+
+/**
+ * Pure vertical/horizontal layout solver for the 1080×1920 share card.
+ * Keeps integer-scaled portraits (×2 = 192px, or 1:1 = 96px fallback) cleanly above the brand footer
+ * across 3- and 4-figure rows without overflow, compacting inter-section gaps on extra-long copy.
+ */
+export function computeCardLayout(params: {
+  readonly bioLineCounts: readonly number[];
+  readonly quoteLineCount: number;
+  readonly figureCount: number;
+}): CardLayoutMetrics {
+  const padY = 24;
+  const cardH = SHARE_CARD_HEIGHT - padY * 2;
+  const innerPad = 36;
+  const contentW = SHARE_CARD_WIDTH - (24 + innerPad) * 2; // 960px
+  const imgY = padY + innerPad;
+  const imgHeight = 720;
+
+  const totalBioLines = params.bioLineCounts.reduce((acc, n) => acc + n, 0);
+  const compact = totalBioLines >= 6 || params.quoteLineCount >= 3;
+
+  const bioLineStep = compact ? 34 : 40;
+  const bioParaGap = compact ? 10 : 14;
+  const factRowStep = compact ? 40 : 48;
+  const quoteLineStep = compact ? 34 : 40;
+
+  const eyebrowY = imgY + imgHeight + (compact ? 42 : 52);
+  const titleY = eyebrowY + (compact ? 64 : 72);
+  const schoolY = titleY + (compact ? 38 : 44);
+  const divider1Y = schoolY + (compact ? 24 : 34);
+  const bioStartY = divider1Y + (compact ? 36 : 46);
+  let y = bioStartY;
+
+  for (const lineCount of params.bioLineCounts) {
+    y += lineCount * bioLineStep + bioParaGap;
+  }
+
+  const divider2Y = y + 2;
+  const factsStartY = divider2Y + (compact ? 36 : 46);
+  y = factsStartY + 3 * factRowStep;
+
+  const quoteBoxY = y + (compact ? 4 : 10);
+  const quoteBoxHeight = Math.max(compact ? 92 : 108, params.quoteLineCount * quoteLineStep + (compact ? 34 : 48));
+
+  const figuresLabelY = quoteBoxY + quoteBoxHeight + (compact ? 32 : 48);
+  const figuresBustY = figuresLabelY + (compact ? 18 : 24);
+  const footerBaselineY = padY + cardH - 30;
+  const safeFooterTop = footerBaselineY - 26;
+
+  const bustGap = params.figureCount >= 4 ? 36 : 48;
+  const bustSize: 96 | 192 = figuresBustY + 192 + 44 <= safeFooterTop ? 192 : 96;
+  const figuresRowWidth =
+    params.figureCount * bustSize + Math.max(0, params.figureCount - 1) * bustGap;
+  const figuresBottomY = figuresBustY + bustSize + 38;
+
+  return {
+    cardTop: padY,
+    cardHeight: cardH,
+    imgY,
+    imgHeight,
+    eyebrowY,
+    titleY,
+    schoolY,
+    divider1Y,
+    bioStartY,
+    bioLineStep,
+    bioParaGap,
+    divider2Y,
+    factsStartY,
+    factRowStep,
+    quoteBoxY,
+    quoteBoxHeight,
+    quoteLineStep,
+    figuresLabelY,
+    figuresBustY,
+    bustSize,
+    bustGap,
+    figuresRowWidth,
+    figuresBottomY,
+    footerBaselineY,
+    fitsFooter: figuresBottomY <= safeFooterTop,
+    fitsWidth: figuresRowWidth <= contentW,
+  };
+}
+
 function loadImage(src: string): Promise<HTMLImageElement | null> {
   if (typeof window === 'undefined' || typeof Image === 'undefined') {
     return Promise.resolve(null);
@@ -39,24 +152,6 @@ function drawPixelFrame(
   });
 }
 
-function drawRoundedRectPath(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number,
-): void {
-  const radius = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.arcTo(x + w, y, x + w, y + h, radius);
-  ctx.arcTo(x + w, y + h, x, y + h, radius);
-  ctx.arcTo(x, y + h, x, y, radius);
-  ctx.arcTo(x, y, x + w, y, radius);
-  ctx.closePath();
-}
-
 function wrapKoreanLines(
   ctx: CanvasRenderingContext2D,
   text: string,
@@ -80,10 +175,9 @@ function wrapKoreanLines(
 }
 
 /**
- * Renders the standalone dark-edition collectible Philosopher Share Card (1080×1680)
- * featuring the dedicated 16-philosopher painterly illustration, title & school subtitle,
- * 2-paragraph life narrative, personalized run facts (대표 저서 / 마음에 남은 첫 대답 / 가장 큰 영향을 준 사상가),
- * and the dark inset signature quote box.
+ * Renders the square dark-study collectible Philosopher Share Card (1080×1920)
+ * matching the outer editorial sheet: crisp square borders, integer-scaled HOPPER_40
+ * ending illustration (×2 = 960×720), bio, run facts, attitude quote, and kindred figures row.
  */
 export async function renderResultCardCanvas(
   personalized: PersonalizedEnding,
@@ -107,28 +201,44 @@ export async function renderResultCardCanvas(
   }
 
   // 1. Deep warm charcoal outer canvas
-  ctx.fillStyle = '#141311';
+  ctx.fillStyle = '#121210';
   ctx.fillRect(0, 0, SHARE_CARD_WIDTH, SHARE_CARD_HEIGHT);
 
-  // 2. Elevated dark editorial inner card with soft border
+  // 2. Square dark editorial inner card with crisp hairline border
   const padX = 24;
   const padY = 24;
   const cardW = SHARE_CARD_WIDTH - padX * 2;
   const cardH = SHARE_CARD_HEIGHT - padY * 2;
-
-  drawRoundedRectPath(ctx, padX, padY, cardW, cardH, 32);
-  ctx.fillStyle = '#1D1C19';
-  ctx.fill();
-  ctx.strokeStyle = '#32302A';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  // 3. Top HOPPER_40 pixel ending illustration at an exact integer scale (480×360 → ×2 = 960×720), no smoothing
   const innerPad = 36;
-  const imgX = padX + innerPad;
-  const imgY = padY + innerPad;
-  const imgW = cardW - innerPad * 2; // 960px
-  const imgH = 720;
+  const contentX = padX + innerPad;
+  const contentW = cardW - innerPad * 2; // 960px
+
+  ctx.fillStyle = '#1B1A17';
+  ctx.fillRect(padX, padY, cardW, cardH);
+  ctx.strokeStyle = '#554E42';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(padX + 1, padY + 1, cardW - 2, cardH - 2);
+
+  // Measure wrapped text lines up front to solve vertical layout deterministically
+  ctx.font = '400 25px "Pretendard Variable", pretendard, system-ui, sans-serif';
+  const wrappedBio = personalized.ending.bioParagraphs.map((para) =>
+    wrapKoreanLines(ctx, para, contentW),
+  );
+  ctx.font = '400 26px ridibatang, "Pretendard Variable", serif';
+  const quoteText = `“${personalized.ending.attitudeSentence}”`;
+  const quoteLines = wrapKoreanLines(ctx, quoteText, contentW - 88);
+
+  const layout = computeCardLayout({
+    bioLineCounts: wrappedBio.map((lines) => lines.length),
+    quoteLineCount: quoteLines.length,
+    figureCount: philosophers.length,
+  });
+
+  // 3. Top HOPPER_40 pixel ending illustration at exact integer scale (480×360 → ×2 = 960×720)
+  const imgX = contentX;
+  const imgY = layout.imgY;
+  const imgW = contentW;
+  const imgH = layout.imgHeight;
 
   ctx.save();
   const k = illustration ? imgW / illustration.naturalWidth : 0;
@@ -136,7 +246,6 @@ export async function renderResultCardCanvas(
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(illustration, imgX, imgY, imgW, imgH);
   } else if (illustration) {
-    // Cover-fit maintaining aspect ratio
     const srcRatio = illustration.naturalWidth / illustration.naturalHeight;
     const dstRatio = imgW / imgH;
     let sx = 0;
@@ -154,64 +263,52 @@ export async function renderResultCardCanvas(
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(illustration, sx, sy, sw, sh, imgX, imgY, imgW, imgH);
   } else {
-    const grad = ctx.createLinearGradient(imgX, imgY, imgX, imgY + imgH);
-    grad.addColorStop(0, '#2C342E');
-    grad.addColorStop(1, '#1A1C19');
-    ctx.fillStyle = grad;
+    ctx.fillStyle = '#1F2A3A';
     ctx.fillRect(imgX, imgY, imgW, imgH);
   }
-
   ctx.restore();
   drawPixelFrame(ctx, imgX, imgY, imgW, imgH, 4);
 
   // 4. Centered Philosopher Title Block
   const centerX = SHARE_CARD_WIDTH / 2;
-  let y = imgY + imgH + 56;
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#9D9689';
+  ctx.fillStyle = '#A0988B';
   ctx.font = '500 24px "Pretendard Variable", pretendard, system-ui, sans-serif';
-  ctx.fillText('당신이 키워 낸 철학자', centerX, y);
+  ctx.fillText('당신이 키워 낸 철학자', centerX, layout.eyebrowY);
 
-  y += 74;
   ctx.fillStyle = '#E6D5B8';
-  ctx.font = '400 66px ridibatang, "Pretendard Variable", serif';
-  ctx.fillText(personalized.ending.title, centerX, y);
+  ctx.font = '400 64px ridibatang, "Pretendard Variable", serif';
+  ctx.fillText(personalized.ending.title, centerX, layout.titleY);
 
-  y += 48;
   ctx.fillStyle = '#B5AD9E';
-  ctx.font = '500 26px "Pretendard Variable", pretendard, system-ui, sans-serif';
-  ctx.fillText(personalized.ending.schoolSubtitle, centerX, y);
+  ctx.font = '500 25px "Pretendard Variable", pretendard, system-ui, sans-serif';
+  ctx.fillText(personalized.ending.schoolSubtitle, centerX, layout.schoolY);
 
   // 5. Divider 1
-  y += 38;
-  const contentX = imgX;
-  const contentW = imgW;
-  ctx.fillStyle = '#2F2D27';
-  ctx.fillRect(contentX, y, contentW, 2);
+  ctx.fillStyle = '#312E28';
+  ctx.fillRect(contentX, layout.divider1Y, contentW, 2);
 
-  // 6. Two Narrative Bio Paragraphs (left-aligned, generous breathing room)
-  y += 50;
+  // 6. Two Narrative Bio Paragraphs
+  let y = layout.bioStartY;
   ctx.textAlign = 'left';
   ctx.fillStyle = '#EAE4D9';
-  ctx.font = '400 26px "Pretendard Variable", pretendard, system-ui, sans-serif';
+  ctx.font = '400 25px "Pretendard Variable", pretendard, system-ui, sans-serif';
 
-  for (const para of personalized.ending.bioParagraphs) {
-    const lines = wrapKoreanLines(ctx, para, contentW);
+  for (const lines of wrappedBio) {
     for (const line of lines) {
       ctx.fillText(line, contentX, y);
-      y += 42;
+      y += layout.bioLineStep;
     }
-    y += 18;
+    y += layout.bioParaGap;
   }
 
   // 7. Divider 2
-  y += 6;
-  ctx.fillStyle = '#2F2D27';
-  ctx.fillRect(contentX, y, contentW, 2);
+  ctx.fillStyle = '#312E28';
+  ctx.fillRect(contentX, layout.divider2Y, contentW, 2);
 
   // 8. Three Personalized Key-Value Life Rows
-  y += 52;
+  y = layout.factsStartY;
   const facts: readonly [string, string][] = [
     ['대표 저서', personalized.profileFacts.representativeBook],
     ['마음에 남은 첫 대답', personalized.profileFacts.firstAnswer],
@@ -221,67 +318,62 @@ export async function renderResultCardCanvas(
   for (const [label, value] of facts) {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#9D9689';
-    ctx.font = '500 25px "Pretendard Variable", pretendard, system-ui, sans-serif';
+    ctx.font = '500 24px "Pretendard Variable", pretendard, system-ui, sans-serif';
     ctx.fillText(label, contentX, y);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = '#F3EDE2';
-    ctx.font = '600 25px "Pretendard Variable", pretendard, system-ui, sans-serif';
+    ctx.font = '600 24px "Pretendard Variable", pretendard, system-ui, sans-serif';
     ctx.fillText(value, contentX + contentW, y);
-    y += 52;
+    y += layout.factRowStep;
   }
 
-  // 9. Dark Inset Signature Quote Box
-  y += 14;
-  ctx.font = 'italic 400 26px ridibatang, "Pretendard Variable", serif';
-  const quoteText = `“${personalized.ending.attitudeSentence}”`;
-  const quoteLines = wrapKoreanLines(ctx, quoteText, contentW - 88);
-  const quoteBoxH = Math.max(122, quoteLines.length * 42 + 54);
-
-  drawRoundedRectPath(ctx, contentX, y, contentW, quoteBoxH, 18);
-  ctx.fillStyle = '#262420';
-  ctx.fill();
-  ctx.strokeStyle = '#38342D';
+  // 9. Square Inset Signature Quote Box with Gold Left Rule
+  ctx.fillStyle = '#23211D';
+  ctx.fillRect(contentX, layout.quoteBoxY, contentW, layout.quoteBoxHeight);
+  ctx.strokeStyle = '#3C3830';
   ctx.lineWidth = 1.5;
-  ctx.stroke();
+  ctx.strokeRect(contentX, layout.quoteBoxY, contentW, layout.quoteBoxHeight);
+  ctx.fillStyle = '#DEC38C';
+  ctx.fillRect(contentX, layout.quoteBoxY, 5, layout.quoteBoxHeight);
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#E8DFCE';
-  const quoteStartY = y + (quoteBoxH - (quoteLines.length - 1) * 42) / 2 + 9;
+  ctx.font = '400 26px ridibatang, "Pretendard Variable", serif';
+  const quoteStartY =
+    layout.quoteBoxY + (layout.quoteBoxHeight - (quoteLines.length - 1) * layout.quoteLineStep) / 2 + 9;
   quoteLines.forEach((line, idx) => {
-    ctx.fillText(line, centerX, quoteStartY + idx * 42);
+    ctx.fillText(line, centerX, quoteStartY + idx * layout.quoteLineStep);
   });
 
-  // 10. Small row of the real philosophers this ending resembles (96px portraits ×2, name only)
-  y += quoteBoxH + 58;
+  // 10. Kindred Figures Row (96px portraits ×2 or 1:1, name only)
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#9D9689';
+  ctx.fillStyle = '#A0988B';
   ctx.font = '500 22px "Pretendard Variable", pretendard, system-ui, sans-serif';
-  ctx.fillText('닮은 길을 걸었던 철학자들', centerX, y);
-  y += 26;
-  // ×2 when the row and its names clear the footer; otherwise 1:1 (still an integer scale)
-  const bust = y + 192 + 56 <= padY + cardH - 72 ? 192 : 96;
-  const gap = 48;
-  const rowW = philosophers.length * bust + (philosophers.length - 1) * gap;
+  ctx.fillText('닮은 길을 걸었던 사람들', centerX, layout.figuresLabelY);
+
+  const bust = layout.bustSize;
+  const gap = layout.bustGap;
+  const rowW = layout.figuresRowWidth;
   philosophers.forEach((p, idx) => {
     const bx = centerX - rowW / 2 + idx * (bust + gap);
     const portrait = portraits[idx] ?? null;
     ctx.fillStyle = '#F1E3C2';
-    ctx.fillRect(bx, y, bust, bust);
+    ctx.fillRect(bx, layout.figuresBustY, bust, bust);
     if (portrait) {
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(portrait, bx, y, bust, bust);
+      ctx.drawImage(portrait, bx, layout.figuresBustY, bust, bust);
     } else {
       ctx.fillStyle = '#1F2A3A';
       ctx.textAlign = 'center';
       ctx.font = '400 44px ridibatang, "Pretendard Variable", serif';
-      ctx.fillText(p.nameKo.slice(0, 1), bx + bust / 2, y + bust / 2 + 15);
+      ctx.fillText(p.nameKo.slice(0, 1), bx + bust / 2, layout.figuresBustY + bust / 2 + 15);
     }
-    drawPixelFrame(ctx, bx, y, bust, bust, 3);
+    drawPixelFrame(ctx, bx, layout.figuresBustY, bust, bust, 3);
     ctx.textAlign = 'center';
     ctx.fillStyle = '#EAE4D9';
-    ctx.font = '500 22px "Pretendard Variable", pretendard, system-ui, sans-serif';
-    ctx.fillText(p.nameKo, bx + bust / 2, y + bust + 40);
+    ctx.font = '500 21px "Pretendard Variable", pretendard, system-ui, sans-serif';
+    ctx.fillText(p.nameKo, bx + bust / 2, layout.figuresBustY + bust + 36);
   });
 
   // 11. Quiet Brand Footer
@@ -291,7 +383,7 @@ export async function renderResultCardCanvas(
   ctx.fillText(
     `PHILOSOPHER MAKER · ${BRAND_CREDIT.brand} · ${BRAND_CREDIT.tagline}`,
     centerX,
-    padY + cardH - 32,
+    layout.footerBaselineY,
   );
 
   ctx.textAlign = 'left';

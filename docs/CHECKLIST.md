@@ -48,8 +48,10 @@
 - [x] **얼굴 12장 PixelLab 재생성:** 엔딩 그림책 화풍, 성장 4단계 기본 표정을 먼저 고른 뒤 그 얼굴을 바탕(init)으로 호기심·반발 표정 생성 → 160×160 맞춤 변환
 - [x] **철학자 초상 33명 PixelLab 생성:** 엔딩 픽셀판과 같은 그림책 화풍으로 192×192 생성 → 96×96 맞춤 변환 (결과 화면 1:1, 공유 카드 ×2)
 - [x] **중복 엔딩 삽화 교체:** 앞서 교체한 7종에 이어 `agora`를 분수대 옆 대화 장면 원본(960×720)으로 교체하고 480×360 HOPPER_40 픽셀판에 반영
-- [ ] **PixelLab 본 작업 (유료, 배치별 사용자 승인 필요):** 장면 6 · 얼굴 12(성장 4 × 표정 3) · 엔딩 16 · 철학자 초상 33 — `pnpm art:plan` 참조. `.env`에 `PIXL_API_KEY` 필요
-- [ ] 생성본 육안 검수 후 `pick` → `pnpm lint:assets`에서 대기 목록 0 확인
+- [x] **화풍 불일치 장면 4종 & `child_2` 3표정 PixelLab 교체:** `scene_meadow`, `scene_forest`, `scene_school_corridor`, `scene_train_platform`을 따뜻한 유럽풍 회화 픽셀 화풍으로 교체하고 `scene-lighting.ts` 좌표 재보정; `child_2` 3표정 재생성 및 `child_1`·`child_3` 배경 그림자 정리
+- [x] **'닮은 길을 걸었던 사람들' 16인 보충 & PixelLab 초상 생성:** 16종 엔딩마다 비철학자 실존 작고 인물(문학·음악·미술·과학) 1명씩 추가(총 49명 초상, `philosophy-sources.md` 근거 등재), `pnpm lint:assets` 85종 전수 통과
+- [x] **인트로~엔딩 전과정 UX/연출/오디오 보강:** 인트로 8세 초상·소리 토글·`og-image.png`, 중간 4문답 저장, 소품 획득 `footnote` 알림, 17·22세 아날로그 각색, 24→30세 6년 시간 도약 연출, `EndingStage` 미세 계절 대기, 공통 엔딩 연(stanza) 호흡, 직각 다크 스터디 UI 통일(데드 CSS 정리), 12단계 여정 연대기, 구간·이벤트 오디오, 미사용 구버전 JPG 5.3MB 정리
+- [ ] **PixelLab 추가 선택 작업 (유료, 필요 시):** 기존 회화 변환본 유지 중인 장면 4종(`study`, `library`, `square`, `lakeside`) · 엔딩 16종 — `pnpm art:plan` 참조
 
 ## Stage 3. MVP 완성 제작 (`DESIGN_05`)
 

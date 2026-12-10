@@ -27,8 +27,13 @@
    "height": 240,
    "view": "side",
    "no_background": false,
-   "description": "empty school corridor just after class, straight-on wide perspective at a child's eye level, tall windows to the left, an empty wooden bench and muted teal classroom doors, autumn trees beyond the glass, long rectangular bands of ochre afternoon sun on cream plaster and matte tile, deep teal-green and navy shadows, sparse quiet mid-century realist painterly composition with clear crisp 16-bit pixel clusters, no people, no writing, no border",
-   "ship_size": [480, 288]
+   "description": "warm classic wooden school hallway after class in late afternoon, tall paned windows along the left opening to golden autumn trees outside, warm amber sunlight slanting across worn honey-oak floorboards, a weathered wooden bench beneath the windows, dark green panelled classroom doors and a small chalkboard along the right plaster wall, warm vintage pendant ceiling lamp, warm European storybook illustration look matching an old wooden study and quiet sunlit village square: fine dark ink linework, rich warm gouache painterly shading, golden ochre afternoon sunlight, deep olive-green and warm umber-navy shadows, lush textured foliage and weathered wood details, crisp 16-bit pixel clusters, gentle realistic perspective, muted nostalgic colour, no people, no text, no watermark, no border",
+   "ship_size": [
+    480,
+    288
+   ],
+   "init": null,
+   "init_strength": null
   },
   {
    "name": "scene_train_platform",
@@ -38,8 +43,13 @@
    "height": 240,
    "view": "side",
    "no_background": false,
-   "description": "quiet small railway platform at dusk with an empty wooden bench, cream station wall and muted teal doorway to the left, navy iron canopy, tracks receding past a low brick building on the right, low amber sunlight casting long hard-edged shadows, a single warm lamp, simple architecture, spacious restrained mid-century realist painterly 16-bit pixel art with crisp colour clusters, no people, no letters, no signs with text, no border",
-   "ship_size": [480, 288]
+   "description": "cozy nostalgic European countryside railway station platform at golden dusk, warm cream plaster and brick station house on the left with arched timber doorway and glowing window, weathered wooden waiting bench under a dark iron-and-timber canopy, steel train tracks curving gently into distant wooded hills under warm sunset clouds and a single glowing vintage platform streetlamp, warm European storybook illustration look matching an old wooden study and quiet sunlit village square: fine dark ink linework, rich warm gouache painterly shading, golden ochre afternoon sunlight, deep olive-green and warm umber-navy shadows, lush textured foliage and weathered wood details, crisp 16-bit pixel clusters, gentle realistic perspective, muted nostalgic colour, no people, no text, no watermark, no border",
+   "ship_size": [
+    480,
+    288
+   ],
+   "init": null,
+   "init_strength": null
   },
   {
    "name": "scene_library",
@@ -95,11 +105,11 @@
    "out": "public/pixel/scenes/scene_meadow.png",
    "width": 400,
    "height": 240,
-   "init": "public/pixel/scenes/scene_meadow.png",
-   "init_strength": 300,
+   "init": null,
+   "init_strength": null,
    "view": "side",
    "no_background": false,
-   "description": "open hillside meadow with a lone white farmhouse and a dirt road, tall grass bending in wind, high clouds, strong sun, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+   "description": "wide scenic sunlit countryside hillside meadow in early autumn, a single grand gnarled oak tree on the grassy ridge casting dappled shadow, winding ochre dirt footpath with rustic wooden fence climbing the hill through tall swaying golden-green meadow grass and wildflowers, distant rolling wooded hills under soft cream clouds, warm European storybook illustration look matching an old wooden study and quiet sunlit village square: fine dark ink linework, rich warm gouache painterly shading, golden ochre afternoon sunlight, deep olive-green and warm umber-navy shadows, lush textured foliage and weathered wood details, crisp 16-bit pixel clusters, gentle realistic perspective, muted nostalgic colour, no people, no text, no watermark, no border",
    "ship_size": [
     480,
     288
@@ -111,11 +121,11 @@
    "out": "public/pixel/scenes/scene_forest.png",
    "width": 400,
    "height": 240,
-   "init": "public/pixel/scenes/scene_forest.png",
-   "init_strength": 300,
+   "init": null,
+   "init_strength": null,
    "view": "side",
    "no_background": false,
-   "description": "edge of a pine forest with a narrow road and a lone gas-station-like wooden shed, dark tree wall, late light on the road, quiet realist mid-century scene-painting look: flat planes of warm ochre and cream sunlight, long diagonal light shapes across bare walls, deep teal-green and navy shadows, simplified geometric architecture, sparse contemplative mood, muted saturated colour, crisp 16-bit pixel clusters, no text, no watermark, no border",
+   "description": "quiet sunlit woodland walking path winding into a peaceful deciduous forest, tall mossy oak and birch trunks framing the dappled dirt trail, lush layered green and amber canopy leaves above, soft warm shafts of afternoon sun filtering onto ferns and a weathered wooden trail bench on the left, warm European storybook illustration look matching an old wooden study and quiet sunlit village square: fine dark ink linework, rich warm gouache painterly shading, golden ochre afternoon sunlight, deep olive-green and warm umber-navy shadows, lush textured foliage and weathered wood details, crisp 16-bit pixel clusters, gentle realistic perspective, muted nostalgic colour, no people, no text, no watermark, no border",
    "ship_size": [
     480,
     288
@@ -233,7 +243,7 @@
    "init_strength": null,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European young adult of 20 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, calm attentive face looking at the viewer, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "description": "head-and-shoulders portrait of the same Korean-European teenager of 17 with short messy chestnut hair, no glasses, olive knit vest over white collared shirt, calm steady thoughtful face looking at the viewer, plain flat warm cream background with no cast shadow behind head, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
    "ship_size": [
     160,
     160
@@ -246,11 +256,11 @@
    "out": "public/pixel/faces/child_2_curious.png",
    "width": 192,
    "height": 192,
-   "init": "assets-raw/cand/child_3_neutral__b.png",
-   "init_strength": 300,
+   "init": "assets-raw/cand/child_2_neutral__a.png",
+   "init_strength": 320,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European young adult of 20 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, curious slightly raised eyebrows, lips parted as if asking a question, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "description": "head-and-shoulders portrait of the same Korean-European teenager of 17 with short messy chestnut hair, slim round glasses, olive knit vest over white collared shirt, curious slightly raised eyebrows, eyes bright, lips slightly parted asking a sincere question, plain flat warm cream background with no cast shadow behind head, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
    "ship_size": [
     160,
     160
@@ -263,11 +273,11 @@
    "out": "public/pixel/faces/child_2_pushback.png",
    "width": 192,
    "height": 192,
-   "init": "assets-raw/cand/child_3_neutral__b.png",
-   "init_strength": 300,
+   "init": "assets-raw/cand/child_2_neutral__a.png",
+   "init_strength": 240,
    "view": "side",
    "no_background": false,
-   "description": "head-and-shoulders portrait of the same Korean-European young adult of 20 with round glasses with short messy chestnut hair, olive waistcoat, white shirt, frowning slightly, unconvinced, chin lowered, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
+   "description": "head-and-shoulders portrait of the same Korean-European teenager of 17 with short messy chestnut hair, slim round glasses, olive knit vest over white collared shirt, clearly knitted furrowed eyebrows, sceptical searching gaze slightly narrowed, lips firmly pressed together in quiet disagreement and independent thought, plain flat warm cream background with no cast shadow behind head, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, muted saturated colour, no text, no watermark, no border",
    "ship_size": [
     160,
     160
@@ -1140,6 +1150,278 @@
    "view": "side",
    "no_background": false,
    "description": "head-and-shoulders portrait of 20th-century German man, bald head, round glasses, suit and tie, three-quarter view, plain warm cream wall behind, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "tasha_tudor",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/tasha_tudor.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of gentle elderly American woman illustrator and gardener, silver hair tied under a soft floral headscarf, small round spectacles, patterned cotton shawl over linen dress, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "emily_dickinson",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/emily_dickinson.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of 19th-century New England woman poet, dark chestnut hair parted cleanly in the middle and drawn back, serene dark eyes, simple high-necked white cotton dress, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "marie_curie",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/marie_curie.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of early 20th-century Polish-French woman scientist, wavy light-brown hair pinned up neatly, resolute calm eyes, dark high-collar wool dress, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "vermeer",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/vermeer.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of 17th-century Dutch painter, shoulder-length wavy brown hair, soft dark velvet beret, white linen collar over dark doublet, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "matsuo_basho",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/matsuo_basho.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of 17th-century Japanese travelling poet in dark hemp traveller robe and small woven sedge hat resting at his shoulders, weathered gentle face, thin grey beard, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "richard_feynman",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/richard_feynman.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of mid-20th-century American physicist, wavy greying hair swept back, lively warm eyes with slight knowing smile, open-collar shirt and tweed jacket, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "js_bach",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/js_bach.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of 18th-century German Baroque composer, powdered curled wig, broad composed face, dark velvet coat with white pleated cravat, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "jane_jacobs",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/jane_jacobs.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of mid-20th-century American-Canadian woman urban writer, short greying bob haircut with bangs, thick dark-rimmed glasses, warm tweed jacket, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "leonardo_da_vinci",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/leonardo_da_vinci.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of Renaissance Italian polymath and artist, long flowing silver beard and wavy hair, deep observant eyes, soft dark velvet cap and cloak, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "john_cage",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/john_cage.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of 20th-century American avant-garde composer, short cropped dark hair, gentle open smile, workshirt and simple dark jacket, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "saint_exupery",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/saint_exupery.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of 1930s French aviator and writer, short swept-back brown hair, kind far-seeing eyes, brown leather flight jacket with warm wool scarf, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "baek_seok",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/baek_seok.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of 1930s Korean poet, neatly swept-back dark hair, gentle poetic gaze, white shirt and dark wool tweed jacket, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "george_orwell",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/george_orwell.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of 1940s British writer, thin narrow face, neat dark moustache, slightly tousled dark hair, worn brown tweed jacket and knit tie, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "rachel_carson",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/rachel_carson.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of 1950s American woman marine biologist and author, soft short wavy hair, clear attentive eyes, collared blouse and dark cardigan, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "yun_dong_ju",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/yun_dong_ju.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of 1940s young Korean poet, neat short dark hair, round wire-rimmed glasses, clear introspective eyes, dark student wool coat and white collar, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
+   "fit": true
+  },
+  {
+   "name": "bill_evans",
+   "category": "philosophers",
+   "out": "public/pixel/philosophers/bill_evans.png",
+   "width": 192,
+   "height": 192,
+   "ship_size": [
+    96,
+    96
+   ],
+   "init": null,
+   "init_strength": null,
+   "view": "side",
+   "no_background": false,
+   "description": "head-and-shoulders portrait of 1960s American jazz pianist, neatly combed-back dark hair, classic dark horn-rimmed glasses, contemplative gentle face, white shirt, slim tie and dark suit, three-quarter view, plain flat warm cream wall behind with no shadow, storybook illustration look matching a quiet book-cover painting: fine dark ink linework, soft gouache colour, warm ochre and cream afternoon light falling from the left, deep teal-green and navy shadows, gentle realistic proportions, calm thoughtful expression, muted saturated colour, no text, no watermark, no border",
    "fit": true
   }
  ]

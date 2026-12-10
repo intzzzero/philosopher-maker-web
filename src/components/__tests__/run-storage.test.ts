@@ -33,25 +33,54 @@ describe('Account-free localStorage run persistence', () => {
     expect(raw).not.toContain('도감');
 
     const restored = loadSavedRun(store);
-    expect(restored).toEqual({ state, conversation: undefined });
+    expect(restored).toEqual({ state, conversation: undefined, conversationChoices: {} });
 
     clearSavedRun(store);
     expect(loadSavedRun(store)).toBeNull();
   });
 
-  it('resumes a pending conversation and advances without changing the underlying eight-choice record', () => {
+  it('resumes a pending conversation and records chosen conversation IDs without changing the 8-stage engine', () => {
     const store = createMemoryStorage();
     const state = applyChoice(createInitialState(), 'choice_01_b');
     const conversation = getConversationAfter('stage_01')!;
 
-    saveRun(state, conversation, store);
+    saveRun(state, conversation, store, {});
     expect(JSON.parse(store.getItem(STORAGE_KEY)!)).toEqual({
-      version: 1, choiceIds: ['choice_01_b'], pendingConversationId: 'conversation_09',
+      version: 1,
+      choiceIds: ['choice_01_b'],
+      pendingConversationId: 'conversation_09',
     });
-    expect(loadSavedRun(store)).toEqual({ state, conversation });
+    expect(loadSavedRun(store)).toEqual({ state, conversation, conversationChoices: {} });
 
-    saveRun(state, undefined, store);
-    expect(loadSavedRun(store)).toEqual({ state, conversation: undefined });
+    saveRun(state, undefined, store, { conversation_09: 'conversation_09_c' });
+    expect(loadSavedRun(store)).toEqual({
+      state,
+      conversation: undefined,
+      conversationChoices: { conversation_09: 'conversation_09_c' },
+    });
+  });
+
+  it('ignores unknown conversation choice IDs while remaining backwards-compatible', () => {
+    const store = createMemoryStorage();
+    const state = applyChoice(createInitialState(), 'choice_01_a');
+    store.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        choiceIds: ['choice_01_a'],
+        conversationChoices: {
+          conversation_09: 'conversation_09_b',
+          unknown_conv: 'bogus_choice',
+        },
+      }),
+    );
+
+    const restored = loadSavedRun(store);
+    expect(restored).toEqual({
+      state,
+      conversation: undefined,
+      conversationChoices: { conversation_09: 'conversation_09_b' },
+    });
   });
 
   it('safely returns null on corrupt or empty storage', () => {

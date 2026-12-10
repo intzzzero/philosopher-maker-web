@@ -823,16 +823,16 @@ function drawLitWindowsAndLamps(
     }
   }
 
-  // 3. Subtle gleam along train platform steel rails catching dusk/lamp light
+  // 3. Subtle gleam along train platform curved steel rails catching dusk/lamp light
   if (location === 'train_platform') {
     const gleam = Math.max(light.goldenHour * 0.55, light.lampGlow * 0.48);
     if (gleam > 0.05) {
       ctx.fillStyle = light.lampGlow > light.goldenHour ? LAMP_CORE : LAMP_MID;
       for (let i = 0; i < 10; i++) {
         const t = i / 10;
-        const y = Math.round(lerp(130, 276, t));
-        const rxLeft = Math.round(lerp(350, 398, t));
-        const rxRight = Math.round(lerp(364, 466, t));
+        const y = Math.round(lerp(174, 282, t));
+        const rxLeft = Math.round(284 + Math.sin(t * 2.2) * 38 + t * 34);
+        const rxRight = Math.round(308 + Math.sin(t * 2.0) * 44 + t * 114);
         const shimmer = reducedMotion ? 0.7 : 0.45 + 0.55 * Math.sin(phase * 1.4 + i * 1.3);
         ctx.globalAlpha = gleam * shimmer * 0.42;
         pixel(ctx, rxLeft, y, 2, 3);

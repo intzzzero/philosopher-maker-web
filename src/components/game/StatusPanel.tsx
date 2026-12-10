@@ -1,19 +1,56 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { CONVERSATIONS } from '../../data/conversations';
 import { deriveRoomState, TRAIT_IDS, TRAIT_LABELS_KO, type GameState, type TraitId } from '../../engine/index';
+import type { ConversationChoicesRecord } from '../run-storage';
 
 interface StatusPanelProps {
   readonly id: string;
   readonly open: boolean;
   readonly gameState: GameState;
+  readonly conversationChoices: ConversationChoicesRecord;
   readonly boosted: readonly { trait: TraitId; amount: number }[];
+  readonly latestPropId?: string | null;
   readonly onClose: () => void;
 }
 
-/** Princess Maker-style status window: trait bars + memory log. Opened on demand from the top bar. */
-export function StatusPanel({ id, open, gameState, boosted, onClose }: StatusPanelProps) {
+/** Princess Maker-style status window: trait bars, 6-slot memories, and intermediate conversation log. */
+export function StatusPanel({
+  id,
+  open,
+  gameState,
+  conversationChoices,
+  boosted,
+  latestPropId,
+  onClose,
+}: StatusPanelProps) {
   const [expanded, setExpanded] = useState<string | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const room = useMemo(() => deriveRoomState(gameState), [gameState]);
   const boostedSet = useMemo(() => new Set(boosted.map((b) => b.trait)), [boosted]);
+
+  const recordedConversations = useMemo(
+    () =>
+      CONVERSATIONS.flatMap((conv) => {
+        const pickedId = conversationChoices[conv.id];
+        if (!pickedId) return [];
+        const picked = conv.choices.find((c) => c.id === pickedId);
+        return picked ? [{ conv, picked }] : [];
+      }),
+    [conversationChoices],
+  );
+
+  useEffect(() => {
+    if (!open) return;
+    closeBtnRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -21,7 +58,7 @@ export function StatusPanel({ id, open, gameState, boosted, onClose }: StatusPan
     <aside id={id} className="pm-status pm-pixel-frame" aria-label="성장 상태창">
       <div className="pm-status__head">
         <h2 className="pm-panel__title">상태창</h2>
-        <button type="button" className="pm-icon-btn" onClick={onClose}>
+        <button ref={closeBtnRef} type="button" className="pm-icon-btn" onClick={onClose}>
           닫기
         </button>
       </div>
@@ -65,11 +102,12 @@ export function StatusPanel({ id, open, gameState, boosted, onClose }: StatusPan
           ) : (
             room.props.map((prop) => {
               const isOpen = expanded === prop.slotId;
+              const isFresh = latestPropId === prop.propId;
               return (
                 <button
                   key={prop.slotId}
                   type="button"
-                  className={`pm-memory-item${isOpen ? ' pm-memory-item--open' : ''}`}
+                  className={`pm-memory-item${isOpen ? ' pm-memory-item--open' : ''}${isFresh ? ' pm-memory-item--fresh' : ''}`}
                   onClick={() => setExpanded((prev) => (prev === prop.slotId ? null : prop.slotId))}
                   aria-expanded={isOpen}
                 >
@@ -84,6 +122,35 @@ export function StatusPanel({ id, open, gameState, boosted, onClose }: StatusPan
           )}
         </div>
       </section>
+
+      {recordedConversations.length > 0 && (
+        <section className="pm-panel">
+          <div className="pm-panel__head">
+            <h3 className="pm-panel__title">성장 사이의 대화</h3>
+            <span className="pm-panel__sub">{recordedConversations.length}/4 기록</span>
+          </div>
+          <div className="pm-memories">
+            {recordedConversations.map(({ conv, picked }) => {
+              const isOpen = expanded === conv.id;
+              return (
+                <button
+                  key={conv.id}
+                  type="button"
+                  className={`pm-memory-item${isOpen ? ' pm-memory-item--open' : ''}`}
+                  onClick={() => setExpanded((prev) => (prev === conv.id ? null : conv.id))}
+                  aria-expanded={isOpen}
+                >
+                  <span className="pm-memory-item__top">
+                    <span className="pm-memory-item__name">{conv.topic}</span>
+                    <span className="pm-memory-item__age">{conv.age}세</span>
+                  </span>
+                  {isOpen && <p className="pm-memory-item__note">{picked.childReply}</p>}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </aside>
   );
 }

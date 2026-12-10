@@ -84,9 +84,12 @@ export function startLeapTransition(
     toSeasonProgress: number;
     toAge: number;
     toTimeOfDay: number;
+    durationSec?: number;
   },
 ): DioramaClockState {
-  const durationSec = clock.reducedMotion ? REDUCED_MOTION_FADE_SEC : LEAP_DURATION_SEC;
+  const durationSec = clock.reducedMotion
+    ? REDUCED_MOTION_FADE_SEC
+    : (target.durationSec ?? LEAP_DURATION_SEC);
   const shortestForward = wrapUnit(wrapUnit(target.toTimeOfDay) - clock.timeOfDay);
   const fullRotations = clock.reducedMotion ? 0 : shortestForward >= 0.5 ? 1 : LEAP_DAY_WAVES;
 

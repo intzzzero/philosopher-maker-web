@@ -22,6 +22,7 @@ from PIL import Image, ImageEnhance  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / "public"
+LEGACY_SRC = ROOT / "assets-raw" / "legacy"
 MANIFEST = ROOT / "scripts" / "asset_manifest.json"
 
 FINAL_SOURCES = {"pixellab", "pixelcore"}  # redraws the legacy conversion never overwrites
@@ -70,13 +71,15 @@ def main() -> None:
             return by_path[str(dst.relative_to(ROOT))]
         return convert_one(src, dst, size, palette, crop, clean)
 
-    for src in sorted((PUBLIC / "scenes").glob("scene_*.jpg")):
+    for src in sorted((LEGACY_SRC / "scenes").glob("scene_*.jpg")):
         entries.append(convert(src, PUBLIC / "pixel" / "scenes" / f"{src.stem}.png", SCENE_SIZE, palette))
-    for src in sorted((PUBLIC / "endings").glob("ending_*.jpg")):
+    for src in sorted((LEGACY_SRC / "endings").glob("ending_*.jpg")):
         entries.append(convert(src, PUBLIC / "pixel" / "endings" / f"{src.stem}.png", ENDING_SIZE, palette))
     # Faces: crop the head-and-shoulders square, then snap. Expressions beyond neutral come from PixelLab.
     for i in range(4):
-        src = PUBLIC / "portraits" / f"portrait_stage_{i}.jpg"
+        src = LEGACY_SRC / "portraits" / f"portrait_stage_{i}.jpg"
+        if not src.exists():
+            continue
         dst = PUBLIC / "pixel" / "faces" / f"child_{i}_neutral.png"
         entries.append(convert(src, dst, FACE_SIZE, palette, crop=(0.08, 0.0, 0.92, 0.84), clean=0))
 

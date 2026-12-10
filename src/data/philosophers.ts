@@ -63,6 +63,23 @@ export const PHILOSOPHERS: readonly PhilosopherDefinition[] = [
   P('popper', '포퍼', 'Karl Popper'),
   P('levinas', '레비나스', 'Emmanuel Levinas'),
   P('rawls', '롤스', 'John Rawls'),
+  // Kindred spirits beyond academic philosophy (writers, artists, scientists, musicians)
+  P('tasha_tudor', '타샤 튜더', 'Tasha Tudor', true),
+  P('emily_dickinson', '에밀리 디킨슨', 'Emily Dickinson', true),
+  P('marie_curie', '마리 퀴리', 'Marie Curie', true),
+  P('vermeer', '요하네스 페르메이르', 'Johannes Vermeer', true),
+  P('matsuo_basho', '마쓰오 바쇼', 'Matsuo Basho', true),
+  P('richard_feynman', '리처드 파인만', 'Richard Feynman', true),
+  P('js_bach', '요한 제바스티안 바흐', 'Johann Sebastian Bach', true),
+  P('jane_jacobs', '제인 제이콥스', 'Jane Jacobs', true),
+  P('leonardo_da_vinci', '레오나르도 다 빈치', 'Leonardo da Vinci', true),
+  P('john_cage', '존 케이지', 'John Cage', true),
+  P('saint_exupery', '생텍쥐페리', 'Antoine de Saint-Exupéry', true),
+  P('baek_seok', '백석', 'Baek Seok', true),
+  P('george_orwell', '조지 오웰', 'George Orwell', true),
+  P('rachel_carson', '레이첼 카슨', 'Rachel Carson', true),
+  P('yun_dong_ju', '윤동주', 'Yun Dong-ju', true),
+  P('bill_evans', '빌 에반스', 'Bill Evans', true),
 ] as const;
 
 export const PHILOSOPHERS_BY_ID: Readonly<Record<PhilosopherId, PhilosopherDefinition>> =

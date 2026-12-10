@@ -22,11 +22,11 @@ function Bust({ id }: { readonly id: PhilosopherId }) {
   );
 }
 
-/** Small row of the real philosophers whose tradition the ending resembles (name only). */
+/** Small row of real historical figures (philosophers, writers, artists, scientists, musicians) whose path resembles this ending (name only). */
 export function PhilosopherRow({ ids }: { readonly ids: readonly PhilosopherId[] }) {
   return (
-    <div className="pm-phil-row" aria-label="닮은 길을 걸었던 철학자들">
-      <p className="pm-phil-row__label">닮은 길을 걸었던 철학자들</p>
+    <div className="pm-phil-row" aria-label="닮은 길을 걸었던 사람들">
+      <p className="pm-phil-row__label">닮은 길을 걸었던 사람들</p>
       <div className="pm-phil-row__list">
         {ids.map((id) => (
           <Bust key={id} id={id} />

@@ -14,6 +14,7 @@ interface DialogueBoxProps {
   readonly text: string;
   readonly typedCount: number;
   readonly tag?: string;
+  readonly tagTone?: 'default' | 'pushback';
   readonly footnote?: string;
   readonly extra?: ReactNode;
   readonly showAdvance: boolean;
@@ -22,7 +23,7 @@ interface DialogueBoxProps {
 
 /**
  * Princess Maker-style talk window: framed face illustration on the left, name plate, text window
- * with typewriter reveal and a blinking ▼ advance marker. Appears only while someone is speaking.
+ * with stable-height typewriter reveal and a blinking ▼ advance marker.
  */
 export function DialogueBox({
   speaker,
@@ -30,6 +31,7 @@ export function DialogueBox({
   text,
   typedCount,
   tag,
+  tagTone = 'default',
   footnote,
   extra,
   showAdvance,
@@ -37,7 +39,6 @@ export function DialogueBox({
 }: DialogueBoxProps) {
   const [faceFailed, setFaceFailed] = useState<string | null>(null);
   const src = face ? faceSrc(face.stage, face.expression) : null;
-  // Expressions not yet redrawn fall back to the neutral bust of the same age.
   const resolvedSrc = src && faceFailed === src && face ? faceSrc(face.stage, 'neutral') : src;
   const done = typedCount >= text.length;
 
@@ -65,11 +66,20 @@ export function DialogueBox({
         {(speaker || tag) && (
           <div className="pm-talk__head">
             {speaker && <span className="pm-talk__name">{speaker}</span>}
-            {tag && <span className="pm-talk__tag">{tag}</span>}
+            {tag && (
+              <span className={`pm-talk__tag${tagTone === 'pushback' ? ' pm-talk__tag--pushback' : ''}`}>
+                {tag}
+              </span>
+            )}
           </div>
         )}
         <p className="pm-talk__text" aria-live="polite">
-          <span aria-hidden="true">{text.slice(0, typedCount)}</span>
+          <span className="pm-talk__ghost" aria-hidden="true">
+            {text}
+          </span>
+          <span className="pm-talk__typed" aria-hidden="true">
+            {text.slice(0, typedCount)}
+          </span>
           <span className="pm-sr-only">{text}</span>
         </p>
         {done && footnote && <p className="pm-talk__footnote">{footnote}</p>}

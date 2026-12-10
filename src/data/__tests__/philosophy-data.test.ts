@@ -27,11 +27,11 @@ describe('philosophy-grounded data', () => {
     }
   });
 
-  it('every ending lists 2–3 distinct philosophers that have portraits', () => {
+  it('every ending lists 3–4 distinct figures that have portraits', () => {
     for (const ending of ENDINGS) {
       const ids = ending.philosopherIds;
-      expect(ids.length, ending.id).toBeGreaterThanOrEqual(2);
-      expect(ids.length, ending.id).toBeLessThanOrEqual(3);
+      expect(ids.length, ending.id).toBeGreaterThanOrEqual(3);
+      expect(ids.length, ending.id).toBeLessThanOrEqual(4);
       expect(new Set(ids).size, ending.id).toBe(ids.length);
       for (const id of ids) {
         expect(PHILOSOPHERS_BY_ID[id]?.portraitPath, `${ending.id}:${id}`).toBeTruthy();

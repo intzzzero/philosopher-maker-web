@@ -51,11 +51,13 @@ export function assembleSummary(
 ): readonly string[] {
   const ending = ENDINGS_BY_ID[evaluation.endingId];
 
+  const firstEntry = state.history.find((h) => h.stageId === 'stage_01');
   const bookEntry = state.history.find((h) => h.stageId === 'stage_02');
   const hobbyEntry = state.history.find((h) => h.stageId === 'stage_03');
   const hardshipEntry = state.history.find((h) => h.stageId === 'stage_06');
   const worldEntry = state.history.find((h) => h.stageId === 'stage_07');
 
+  const firstCardLabel = firstEntry ? CHOICES_BY_ID[firstEntry.choiceId]?.cardLabel : undefined;
   const bookFragment = bookEntry ? CHOICES_BY_ID[bookEntry.choiceId]?.summaryFragment : undefined;
   const hobbyFragment = hobbyEntry
     ? CHOICES_BY_ID[hobbyEntry.choiceId]?.summaryFragment
@@ -70,8 +72,9 @@ export function assembleSummary(
   const lines: string[] = [ending.summaryOpening];
 
   if (bookFragment && hobbyFragment) {
+    const firstLead = firstCardLabel ? `여덟 살 봄의 ‘${firstCardLabel}’ 뒤로, ` : '';
     lines.push(
-      `${withGwaWa(bookFragment)} ${withEunNeun(hobbyFragment)} 아직도 마음 한쪽에 남아 있다.`,
+      `${firstLead}${withGwaWa(bookFragment)} ${withEunNeun(hobbyFragment)} 아직도 마음 한쪽에 남아 있다.`,
     );
   }
 
